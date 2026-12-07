@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde abastecer mais barato em Campinas e região | dados ANP</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f2f4f7; color: #191919;
+         font-family: "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
+  .pagina { max-width: 1200px; margin: 0 auto; padding: 36px 40px 28px; background: #fff; }
+  header { border-bottom: 3px solid #257de0; padding-bottom: 16px; margin-bottom: 24px; }
+  .rotulo { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #666; }
+  h1 { margin: 6px 0; font-size: 30px; line-height: 1.2; }
+  h2 { font-size: 18px; margin: 30px 0 10px; }
+  .sub { margin: 0; color: #4a4a4a; font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: #f6f8fb; border-left: 4px solid #257de0; padding: 14px 16px; border-radius: 4px; }
+  .kpi.etanol { border-left-color: #f47230; }
+  .kpi .valor { font-size: 25px; font-weight: 700; }
+  .kpi .nome { font-size: 13.5px; color: #555; margin-top: 4px; }
+  .achados { background: #fbfcfd; border: 1px solid #e3e7ec; border-radius: 6px; padding: 12px 22px; }
+  .achados li { margin: 8px 0; font-size: 15px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .grade .largo { grid-column: 1 / 3; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border: 1px solid #edf0f3; border-radius: 6px; }
+  .tabela { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e6e6e6; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #f6f8fb; font-weight: 600; color: #333; }
+  tr.destaque td { font-weight: 700; }
+  .nota { font-size: 13px; color: #555; margin: 8px 0 0; }
+  footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid #e3e7ec;
+           font-size: 12.5px; color: #555; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  a { color: #1b64be; }
+  @media (max-width: 800px) {
+    .pagina { padding: 22px 16px; }
+    h1 { font-size: 23px; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpi .valor { font-size: 21px; }
+    .grade { grid-template-columns: 1fr; }
+    .grade .largo { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <div class="rotulo">Projeto de análise de dados</div>
+    <h1>Onde abastecer mais barato em Campinas e região</h1>
+    <p class="sub">23.313 preços de gasolina comum e etanol coletados pela ANP em 422 postos de 10 cidades, dez/24 a nov/26</p>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="valor">Paulínia</div><div class="nome">Gasolina mais barata nos últimos 12 meses (R$ 6,21/L)</div></div>
+    <div class="kpi etanol"><div class="valor">Paulínia</div><div class="nome">Etanol mais barato nos últimos 12 meses (R$ 3,99/L)</div></div>
+    <div class="kpi"><div class="valor">cerca de R$ 56</div><div class="nome">Diferença num tanque de 50 L entre o posto mais caro e o mais barato de Campinas</div></div>
+    <div class="kpi etanol"><div class="valor">22 de 24</div><div class="nome">Meses em que o etanol custou até 70% da gasolina (média da região)</div></div>
+  </section>
+
+  <section class="achados">
+    <h2 style="margin-top:6px">O que os dados mostram</h2>
+    <ul>
+      <li>Cidade mais barata: nos últimos 12 meses (dez/25 a nov/26), Paulínia teve a gasolina comum mais barata, R$ 6,21 o litro em média, e Bragança Paulista a mais cara, R$ 6,46 (R$ 0,25 a mais por litro, cerca de R$ 13 num tanque de 50 litros). No etanol, a mais barata foi Paulínia (R$ 3,99).</li>
+      <li>A diferença entre postos da mesma cidade foi bem maior que entre as médias das cidades: em Campinas, entre 82 postos, a média do mais caro ficou R$ 1,12 acima da do mais barato (19,4%, ou cerca de R$ 56 em 50 litros), contra R$ 0,25 entre a cidade mais barata e a mais cara. Em seguida vem Sumaré, com R$ 1,04 por litro (cerca de R$ 52 em 50 litros).</li>
+      <li>Etanol x gasolina: na média da região, o etanol ficou em 70% ou menos do preço da gasolina em 22 dos 24 meses (ficaram de fora: jan/26 e fev/26). O melhor mês foi ago/26 (58,5%) e o pior, fev/26 (72,2%). Olhando cada cidade mês a mês, o etanol compensou em 211 de 235 combinações de cidade e mês.</li>
+      <li>Bairros: entre 16 bairros com 3 postos ou mais pesquisados, a gasolina mais barata foi em Ponte Preta (Campinas), R$ 5,97 o litro, R$ 0,35 abaixo da média da região (R$ 6,32).</li>
+      <li>Variação no período: de dez/24 a nov/26, a gasolina comum subiu 7,1% na região (R$ 5,93 para R$ 6,35) e o etanol subiu 4,6% (R$ 3,93 para R$ 4,11). O mês mais barato da gasolina foi dez/24 (R$ 5,93) e o mais caro, abr/26 (R$ 6,57).</li>
+      <li>Bandeira: os 141 postos de bandeira branca (sem distribuidora exclusiva) cobraram em média R$ 6,16 pela gasolina comum, R$ 0,25 a menos que a média dos postos Ipiranga, Raízen (Shell) e Vibra (BR), R$ 6,41.</li>
+    </ul>
+  </section>
+
+  <h2>Ranking das cidades (dez/25 a nov/26)</h2>
+  <div class="tabela">
+    <table>
+      <thead><tr><th>#</th><th>Cidade</th><th>Postos</th><th>Gasolina (R$/L)</th><th>Etanol (R$/L)</th><th>Etanol / gasolina</th></tr></thead>
+      <tbody>
+        <tr class="destaque"><td>1</td><td>Paulínia</td><td>16</td><td>6,21</td><td>3,99</td><td>64,3%</td></tr>
+        <tr><td>2</td><td>Indaiatuba</td><td>25</td><td>6,26</td><td>4,04</td><td>64,4%</td></tr>
+        <tr><td>3</td><td>Sumaré</td><td>34</td><td>6,27</td><td>4,01</td><td>63,9%</td></tr>
+        <tr><td>4</td><td>Hortolândia</td><td>25</td><td>6,29</td><td>4,05</td><td>64,5%</td></tr>
+        <tr><td>5</td><td>Vinhedo</td><td>13</td><td>6,29</td><td>4,22</td><td>67,1%</td></tr>
+        <tr><td>6</td><td>Campinas</td><td>106</td><td>6,32</td><td>4,14</td><td>65,6%</td></tr>
+        <tr><td>7</td><td>Jundiaí</td><td>62</td><td>6,35</td><td>4,15</td><td>65,4%</td></tr>
+        <tr><td>8</td><td>Valinhos</td><td>25</td><td>6,35</td><td>4,05</td><td>63,9%</td></tr>
+        <tr><td>9</td><td>Americana</td><td>32</td><td>6,35</td><td>4,08</td><td>64,3%</td></tr>
+        <tr><td>10</td><td>Bragança Paulista</td><td>22</td><td>6,46</td><td>4,15</td><td>64,2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Ordenado pela gasolina comum. Abaixo de 70%, o etanol tende a compensar (a regra é aproximada e muda de carro para carro).</p>
+
+  <h2>Gráficos</h2>
+  <section class="grade">
+    <figure class="largo"><img src="graficos/ranking_cidades.png" alt="Preço médio da gasolina comum e do etanol por cidade nos últimos 12 meses"></figure>
+    <figure class="largo"><img src="graficos/preco_mensal.png" alt="Preço médio mensal da gasolina comum e do etanol na região"></figure>
+    <figure class="largo"><img src="graficos/etanol_compensa.png" alt="Etanol como porcentagem do preço da gasolina, por cidade e mês"></figure>
+    <figure><img src="graficos/diferenca_na_cidade.png" alt="Diferença entre o posto mais barato e o mais caro de cada cidade"></figure>
+    <figure><img src="graficos/bairros.png" alt="Preço médio da gasolina comum nos bairros com 3 postos ou mais pesquisados"></figure>
+  </section>
+
+  <footer>
+    <span>Fonte: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis">Série Histórica de Preços de Combustíveis, ANP</a>. Análise de dados históricos; preços de hoje podem ser outros.</span>
+    <span>Luan Carvalho · SQL (SQLite) · Python (pandas, matplotlib)</span>
+  </footer>
+</div>
+</body>
+</html>

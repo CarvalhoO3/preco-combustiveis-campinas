@@ -1,0 +1,11 @@
+﻿posicao_gasolina,posicao_etanol,cidade,postos,gasolina,etanol,etanol_pct_gasolina
+1,1,Paulínia,16,6.208,3.993,64.3
+2,3,Indaiatuba,25,6.264,4.036,64.4
+3,2,Sumaré,34,6.273,4.006,63.9
+4,4,Hortolândia,25,6.287,4.053,64.5
+5,10,Vinhedo,13,6.293,4.22,67.1
+6,7,Campinas,106,6.315,4.143,65.6
+7,9,Jundiaí,62,6.348,4.153,65.4
+8,5,Valinhos,25,6.348,4.054,63.9
+9,6,Americana,32,6.349,4.081,64.3
+10,8,Bragança Paulista,22,6.459,4.147,64.2

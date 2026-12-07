@@ -1,0 +1,6 @@
+# CSVs da ANP (cerca de 190 MB; o analise.py baixa de novo)
+dados/
+__pycache__/
+.venv/
+.playwright-mcp/
+linkedin.txt
