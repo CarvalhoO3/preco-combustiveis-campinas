@@ -40,7 +40,7 @@ Os CSVs não estão no repositório (são cerca de 190 MB). O `analise.py` baixa
    - `06_variacao_periodo.sql`: variação do primeiro para o último mês, por cidade
    - `07_bandeira.sql`: bandeira branca x grandes distribuidoras
 4. Gráficos em [`graficos/`](graficos/), feitos com matplotlib.
-5. Painel de uma página: [`painel.html`](painel.html), com os indicadores principais, o ranking das cidades em tabela e os gráficos. Abre direto no navegador e funciona no celular.
+5. Painel de uma página: [`painel.html`](painel.html), gerado pelo `analise.py` a partir do modelo `painel_modelo.html`, com os resultados dos CSVs embutidos. Dá para escolher a cidade e ver o preço médio, a faixa entre postos e os meses em que o etanol compensou; tem gráficos interativos (desenhados em SVG, sem biblioteca), uma calculadora de quanto se economiza por tanque e tabelas que ordenam por coluna. Funciona no celular e, sem JavaScript, mostra os gráficos em PNG e as tabelas.
 6. O resultado de cada consulta fica em CSV na pasta `resultados/`.
 
 Cuidados nas contas:
@@ -96,4 +96,4 @@ curl.exe -L -o dados\gasolina-etanol-2026-11.csv "https://www.gov.br/anp/pt-br/c
 
 ## Ferramentas
 
-SQL (SQLite), Python, pandas, matplotlib, HTML/CSS.
+SQL (SQLite), Python, pandas, matplotlib, HTML/CSS, JavaScript e SVG.

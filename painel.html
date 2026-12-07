@@ -1,110 +1,1051 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onde abastecer mais barato em Campinas e região | dados ANP</title>
+<title>Onde abastecer mais barato em Campinas e região | Luan Carvalho</title>
+<meta name="description" content="Painel com os preços de gasolina comum e etanol coletados pela ANP em 422 postos de 10 cidades da região de Campinas, dez/24 a nov/26.">
+<meta name="theme-color" content="#ECEEE9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%2318202D'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23F2C230'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%2318202D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<script>document.documentElement.className = "com-js";</script>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #f2f4f7; color: #191919;
-         font-family: "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
-  .pagina { max-width: 1200px; margin: 0 auto; padding: 36px 40px 28px; background: #fff; }
-  header { border-bottom: 3px solid #257de0; padding-bottom: 16px; margin-bottom: 24px; }
-  .rotulo { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #666; }
-  h1 { margin: 6px 0; font-size: 30px; line-height: 1.2; }
-  h2 { font-size: 18px; margin: 30px 0 10px; }
-  .sub { margin: 0; color: #4a4a4a; font-size: 16px; }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
-  .kpi { background: #f6f8fb; border-left: 4px solid #257de0; padding: 14px 16px; border-radius: 4px; }
-  .kpi.etanol { border-left-color: #f47230; }
-  .kpi .valor { font-size: 25px; font-weight: 700; }
-  .kpi .nome { font-size: 13.5px; color: #555; margin-top: 4px; }
-  .achados { background: #fbfcfd; border: 1px solid #e3e7ec; border-radius: 6px; padding: 12px 22px; }
-  .achados li { margin: 8px 0; font-size: 15px; }
-  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .grade .largo { grid-column: 1 / 3; }
-  figure { margin: 0; }
-  figure img { width: 100%; height: auto; border: 1px solid #edf0f3; border-radius: 6px; }
-  .tabela { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid #e6e6e6; text-align: right; white-space: nowrap; }
-  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
-  th { background: #f6f8fb; font-weight: 600; color: #333; }
-  tr.destaque td { font-weight: 700; }
-  .nota { font-size: 13px; color: #555; margin: 8px 0 0; }
-  footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid #e3e7ec;
-           font-size: 12.5px; color: #555; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  a { color: #1b64be; }
-  @media (max-width: 800px) {
-    .pagina { padding: 22px 16px; }
-    h1 { font-size: 23px; }
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .kpi .valor { font-size: 21px; }
-    .grade { grid-template-columns: 1fr; }
-    .grade .largo { grid-column: auto; }
-  }
+/* Mesmo sistema do portfólio (papel frio, grafite, cobalto, marca-texto).
+   Detalhe próprio deste painel: a régua dos 70%, que mostra onde o etanol
+   ficou em relação ao ponto em que ele passa a compensar. */
+:root {
+  --papel: #ECEEE9;
+  --papel-2: #E1E5DE;
+  --cartao: #F7F8F5;
+  --tinta: #18202D;
+  --grafite: #475163;
+  --linha: rgba(24, 32, 45, 0.16);
+  --linha-forte: rgba(24, 32, 45, 0.32);
+  --cobalto: #2B45D8;
+  --cobalto-escuro: #1F34AE;
+  --marca-texto: #F2C230;
+  --gasolina: #2B45D8;
+  --etanol: #C2570C;
+  --regiao: #7A8394;
+
+  --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte-num: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --pequeno: 0.875rem;
+  --titulo: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --h2: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  --numero: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+
+  --margem: clamp(1rem, 0.4rem + 3vw, 3rem);
+  --largura: 76rem;
+  --raio: 6px;
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --rapido: 160ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--fonte); font-size: var(--texto); line-height: 1.55;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+/* Números em coluna e nos eixos: a Schibsted alarga a vírgula no modo tabular,
+   então tabelas e gráficos usam a fonte do sistema com algarismos de largura fixa
+   (mesma solução dos outros painéis). Nos números grandes fica a Schibsted. */
+td, .grafico svg text, .dica-flutuante b { font-family: var(--fonte-num); font-variant-numeric: tabular-nums; }
+::selection { background: var(--marca-texto); color: var(--tinta); }
+a { color: var(--cobalto); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--cobalto-escuro); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 66ch; text-wrap: pretty; }
+.envoltorio { max-width: var(--largura); margin: 0 auto; padding: 0 var(--margem); }
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; }
+.pular:focus { top: 1rem; color: var(--papel); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Barra do topo */
+.barra { border-bottom: 1px solid var(--linha); }
+.barra .envoltorio { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.barra a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; color: var(--tinta); text-decoration: none; font-weight: 650; font-size: var(--pequeno); }
+.barra a:hover { color: var(--cobalto); text-decoration: underline; }
+.barra a.codigo { font-weight: 550; gap: 0; }
+.barra a { white-space: nowrap; }
+@media (max-width: 30rem) { .barra .largo { display: none; } }
+
+/* Abertura */
+.abertura { padding: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) 0 2rem; }
+.chapeu { margin: 0 0 0.9rem; font-weight: 600; color: var(--grafite); font-size: var(--pequeno); }
+.abertura h1 { font-size: var(--titulo); max-width: 24ch; letter-spacing: -0.04em; line-height: 1; margin-bottom: 1.1rem; }
+.abertura .lide { font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem); color: var(--grafite); max-width: 56ch; }
+
+/* Indicadores do topo */
+.indicadores { display: grid; gap: 0; margin: 1.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha-forte); }
+.indicadores li { display: grid; gap: 0.35rem; align-content: start; padding: 1.25rem 0; border-bottom: 1px solid var(--linha); }
+.ind-numero small { display: block; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; color: var(--grafite); margin-bottom: 0.35rem; line-height: 1.2; }
+.ind-numero { font-size: var(--numero); font-weight: 750; line-height: 1; letter-spacing: -0.04em; overflow-wrap: anywhere; }
+.indicadores li:first-child .ind-numero {
+  background: linear-gradient(transparent 60%, var(--marca-texto) 60%, var(--marca-texto) 92%, transparent 92%);
+  justify-self: start; padding: 0 0.08em;
+}
+.ind-texto { font-size: 0.9375rem; line-height: 1.45; max-width: 30ch; text-wrap: pretty; }
+.ind-contexto { font-size: var(--pequeno); color: var(--grafite); max-width: 32ch; }
+
+/* Filtro fixo da cidade */
+.filtro-cidade { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--papel) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-block: 1px solid var(--linha); }
+.filtro-cidade .envoltorio { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block: 0.6rem; }
+.filtro-cidade label { font-weight: 650; }
+.filtro-cidade .dica { font-size: var(--pequeno); color: var(--grafite); margin: 0; }
+@media (max-width: 40rem) { .filtro-cidade .dica { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+select, input[type="number"], input[type="search"] {
+  font: inherit; color: var(--tinta); background: #fff; min-height: 44px;
+  border: 1.5px solid var(--linha-forte); border-radius: var(--raio); padding: 0 0.75rem;
+  transition: border-color var(--rapido) var(--saida);
+}
+select { padding-right: 2rem; font-weight: 600; cursor: pointer; }
+select:hover, input:hover { border-color: var(--tinta); }
+
+/* Seções */
+.secao { padding: clamp(3rem, 2rem + 3vw, 5rem) 0 0; }
+.pergunta { margin: 0 0 0.5rem; font-size: var(--pequeno); font-weight: 650; color: var(--grafite); }
+.secao h2 { font-size: var(--h2); max-width: 30ch; margin-bottom: 0.75rem; }
+.resposta { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); max-width: 62ch; }
+.resposta strong { font-weight: 700; }
+.nota { font-size: var(--pequeno); color: var(--grafite); max-width: 70ch; }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(1rem, 0.6rem + 1.5vw, 1.75rem); }
+
+/* Sua cidade */
+.cidade-resumo { display: grid; gap: 1.25rem 2rem; margin-top: 1.25rem; }
+.mini { display: grid; gap: 0.2rem; align-content: start; }
+.mini .rotulo { font-size: var(--pequeno); color: var(--grafite); font-weight: 550; }
+.mini .valor { font-size: 1.75rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
+.mini .extra { font-size: var(--pequeno); color: var(--grafite); }
+.regua { margin-top: 0.5rem; }
+.regua-trilho { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--etanol) 30%, #fff) 0 50%, color-mix(in srgb, var(--gasolina) 22%, #fff) 50% 100%); }
+.regua-70 { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 2px; background: var(--tinta); }
+.regua-ponto { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--tinta); border: 3px solid var(--marca-texto); transition: left 300ms var(--saida); }
+.regua-legenda { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--grafite); margin-top: 0.4rem; }
+
+/* Gráficos */
+.figura { position: relative; margin: 1.25rem 0 0; }
+.legenda { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0 0 0.75rem; padding: 0; list-style: none; font-size: var(--pequeno); }
+.legenda li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.chave { display: inline-block; width: 18px; height: 0; border-top: 3px solid; border-radius: 2px; }
+.chave.fina { border-top-width: 2px; }
+.chave.caixa { width: 14px; height: 14px; border: 0; border-radius: 3px; }
+.grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grafico svg text { fill: var(--grafite); font-size: 12px; }
+.grafico svg .forte { fill: var(--tinta); font-weight: 650; }
+.grafico svg:focus-visible { outline-offset: 6px; }
+.mapa { display: flex; align-items: flex-start; }
+.mapa .rolagem { flex: 1; min-width: 0; }
+#g-etanol-rotulos { flex: none; }
+.rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.rolagem:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; }
+.dica-toque { font-size: 0.8125rem; color: var(--grafite); margin: 0.5rem 0 0; }
+.reserva-img { width: 100%; height: auto; border-radius: var(--raio); outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
+.com-js .so-sem-js { display: none; }
+.sem-js .so-com-js { display: none; }
+.dica-flutuante {
+  position: absolute; z-index: 5; pointer-events: none; min-width: 10rem; max-width: 17rem;
+  background: var(--tinta); color: var(--papel); border-radius: var(--raio); padding: 0.55rem 0.75rem;
+  font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 8px 24px rgba(24,32,45,.22);
+  opacity: 0; transform: translateY(4px); transition: opacity 120ms var(--saida), transform 120ms var(--saida);
+}
+.dica-flutuante.visivel { opacity: 1; transform: none; }
+.dica-flutuante .t { font-weight: 650; margin-bottom: 0.2rem; color: #fff; }
+.dica-flutuante .l { display: flex; align-items: center; gap: 0.4rem; }
+.dica-flutuante .l b { font-size: 0.9375rem; color: #fff; }
+.dica-flutuante .k { width: 12px; border-top: 2px solid; }
+
+/* Alternância */
+.alternar { display: inline-flex; gap: 0; border: 1.5px solid var(--linha-forte); border-radius: 999px; padding: 3px; margin: 0 0 1rem; }
+.alternar button {
+  font: inherit; font-size: var(--pequeno); font-weight: 600; min-height: 44px; padding: 0 1rem;
+  border: 0; border-radius: 999px; background: transparent; color: var(--tinta); cursor: pointer;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida);
+}
+.alternar button:hover { background: var(--papel-2); }
+.alternar button:active { transform: scale(0.97); }
+.alternar button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+
+/* Faixa + calculadora */
+.faixa-grade { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
+.calc h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+.calc .campo { display: grid; gap: 0.3rem; margin: 1rem 0; }
+.calc label { font-weight: 600; font-size: 0.9375rem; }
+.calc input[type="number"] { width: 8rem; font-size: 1.125rem; font-weight: 650; }
+.calc .erro { color: #A3241B; font-size: var(--pequeno); min-height: 1.3em; margin: 0; }
+.calc input[aria-invalid="true"] { border-color: #A3241B; }
+.resultados { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.resultados li { padding: 0.85rem 0; border-bottom: 1px solid var(--linha); display: grid; gap: 0.15rem; }
+.resultados .quanto { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; }
+.resultados li:first-child .quanto { justify-self: start; background: linear-gradient(transparent 60%, var(--marca-texto) 60%, var(--marca-texto) 92%, transparent 92%); padding: 0 0.06em; }
+.resultados .como { font-size: var(--pequeno); color: var(--grafite); }
+
+/* Tabelas */
+.tabela { max-height: 34rem; overflow: auto; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--cartao); margin-top: 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+caption { text-align: left; padding: 0.85rem 1rem; font-weight: 650; }
+th, td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--linha); text-align: right; white-space: nowrap; }
+th[scope="row"], td.texto, th.texto { text-align: left; font-weight: 550; }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--papel-2); font-size: 0.8125rem; font-weight: 650; color: var(--grafite); padding: 0; }
+thead th .ordenar, thead th .rot {
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem; width: 100%; min-height: 44px;
+  padding: 0 0.85rem; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit;
+}
+thead th.texto .ordenar, thead th.texto .rot { justify-content: flex-start; }
+thead th .ordenar:hover { color: var(--tinta); text-decoration: underline; }
+.ordenar::after { content: ""; width: 0.6em; opacity: 0.5; }
+th[aria-sort="ascending"] .ordenar::after { content: "\2191"; opacity: 1; }
+th[aria-sort="descending"] .ordenar::after { content: "\2193"; opacity: 1; }
+th[aria-sort] .ordenar { color: var(--tinta); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody tr:hover { background: color-mix(in srgb, var(--papel-2) 60%, transparent); }
+tbody tr.escolhida { background: color-mix(in srgb, var(--marca-texto) 32%, var(--cartao)); }
+tbody tr.escolhida > th { font-weight: 750; }
+.busca { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; }
+.busca label { font-weight: 600; }
+.busca input { width: min(100%, 20rem); }
+.busca output { font-size: var(--pequeno); color: var(--grafite); }
+
+/* Como foi feito */
+.metodo { display: grid; gap: 1.5rem 2.5rem; margin-top: 1.25rem; }
+.metodo dl { margin: 0; }
+.metodo dt { font-weight: 700; margin-top: 1rem; }
+.metodo dt:first-child { margin-top: 0; }
+.metodo dd { margin: 0.2rem 0 0; color: var(--grafite); max-width: 60ch; }
+details { margin-top: 1.5rem; border-top: 1px solid var(--linha); }
+summary { cursor: pointer; font-weight: 650; min-height: 48px; display: flex; align-items: center; }
+details ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+details li { margin: 0.5rem 0; max-width: 72ch; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.15rem;
+  border: 1.5px solid var(--cobalto); border-radius: 999px; background: var(--cobalto); color: #fff;
+  font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+  transition: background-color var(--rapido) var(--saida), transform var(--rapido) var(--saida);
+}
+.botao:hover { background: var(--cobalto-escuro); border-color: var(--cobalto-escuro); color: #fff; }
+.botao:active { transform: scale(0.97); }
+.botao.vazado { background: transparent; color: var(--tinta); border-color: var(--tinta); }
+.botao.vazado:hover { background: var(--tinta); color: var(--papel); }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.rodape { margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--linha); color: var(--grafite); font-size: var(--pequeno); }
+.rodape .envoltorio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.rodape p { margin: 0; }
+
+@media (min-width: 40rem) {
+  .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .cidade-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metodo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .indicadores { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .indicadores li { border-bottom: 0; padding-right: 1rem; }
+  .cidade-resumo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .faixa-grade { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+@media print {
+  .filtro-cidade, .alternar, .busca { display: none; }
+  .tabela { max-height: none; overflow: visible; }
+}
 </style>
 </head>
 <body>
-<div class="pagina">
-  <header>
-    <div class="rotulo">Projeto de análise de dados</div>
-    <h1>Onde abastecer mais barato em Campinas e região</h1>
-    <p class="sub">23.313 preços de gasolina comum e etanol coletados pela ANP em 422 postos de 10 cidades, dez/24 a nov/26</p>
-  </header>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <section class="kpis">
-    <div class="kpi"><div class="valor">Paulínia</div><div class="nome">Gasolina mais barata nos últimos 12 meses (R$ 6,21/L)</div></div>
-    <div class="kpi etanol"><div class="valor">Paulínia</div><div class="nome">Etanol mais barato nos últimos 12 meses (R$ 3,99/L)</div></div>
-    <div class="kpi"><div class="valor">cerca de R$ 56</div><div class="nome">Diferença num tanque de 50 L entre o posto mais caro e o mais barato de Campinas</div></div>
-    <div class="kpi etanol"><div class="valor">22 de 24</div><div class="nome">Meses em que o etanol custou até 70% da gasolina (média da região)</div></div>
-  </section>
-
-  <section class="achados">
-    <h2 style="margin-top:6px">O que os dados mostram</h2>
-    <ul>
-      <li>Cidade mais barata: nos últimos 12 meses (dez/25 a nov/26), Paulínia teve a gasolina comum mais barata, R$ 6,21 o litro em média, e Bragança Paulista a mais cara, R$ 6,46 (R$ 0,25 a mais por litro, cerca de R$ 13 num tanque de 50 litros). No etanol, a mais barata foi Paulínia (R$ 3,99).</li>
-      <li>A diferença entre postos da mesma cidade foi bem maior que entre as médias das cidades: em Campinas, entre 82 postos, a média do mais caro ficou R$ 1,12 acima da do mais barato (19,4%, ou cerca de R$ 56 em 50 litros), contra R$ 0,25 entre a cidade mais barata e a mais cara. Em seguida vem Sumaré, com R$ 1,04 por litro (cerca de R$ 52 em 50 litros).</li>
-      <li>Etanol x gasolina: na média da região, o etanol ficou em 70% ou menos do preço da gasolina em 22 dos 24 meses (ficaram de fora: jan/26 e fev/26). O melhor mês foi ago/26 (58,5%) e o pior, fev/26 (72,2%). Olhando cada cidade mês a mês, o etanol compensou em 211 de 235 combinações de cidade e mês.</li>
-      <li>Bairros: entre 16 bairros com 3 postos ou mais pesquisados, a gasolina mais barata foi em Ponte Preta (Campinas), R$ 5,97 o litro, R$ 0,35 abaixo da média da região (R$ 6,32).</li>
-      <li>Variação no período: de dez/24 a nov/26, a gasolina comum subiu 7,1% na região (R$ 5,93 para R$ 6,35) e o etanol subiu 4,6% (R$ 3,93 para R$ 4,11). O mês mais barato da gasolina foi dez/24 (R$ 5,93) e o mais caro, abr/26 (R$ 6,57).</li>
-      <li>Bandeira: os 141 postos de bandeira branca (sem distribuidora exclusiva) cobraram em média R$ 6,16 pela gasolina comum, R$ 0,25 a menos que a média dos postos Ipiranga, Raízen (Shell) e Vibra (BR), R$ 6,41.</li>
-    </ul>
-  </section>
-
-  <h2>Ranking das cidades (dez/25 a nov/26)</h2>
-  <div class="tabela">
-    <table>
-      <thead><tr><th>#</th><th>Cidade</th><th>Postos</th><th>Gasolina (R$/L)</th><th>Etanol (R$/L)</th><th>Etanol / gasolina</th></tr></thead>
-      <tbody>
-        <tr class="destaque"><td>1</td><td>Paulínia</td><td>16</td><td>6,21</td><td>3,99</td><td>64,3%</td></tr>
-        <tr><td>2</td><td>Indaiatuba</td><td>25</td><td>6,26</td><td>4,04</td><td>64,4%</td></tr>
-        <tr><td>3</td><td>Sumaré</td><td>34</td><td>6,27</td><td>4,01</td><td>63,9%</td></tr>
-        <tr><td>4</td><td>Hortolândia</td><td>25</td><td>6,29</td><td>4,05</td><td>64,5%</td></tr>
-        <tr><td>5</td><td>Vinhedo</td><td>13</td><td>6,29</td><td>4,22</td><td>67,1%</td></tr>
-        <tr><td>6</td><td>Campinas</td><td>106</td><td>6,32</td><td>4,14</td><td>65,6%</td></tr>
-        <tr><td>7</td><td>Jundiaí</td><td>62</td><td>6,35</td><td>4,15</td><td>65,4%</td></tr>
-        <tr><td>8</td><td>Valinhos</td><td>25</td><td>6,35</td><td>4,05</td><td>63,9%</td></tr>
-        <tr><td>9</td><td>Americana</td><td>32</td><td>6,35</td><td>4,08</td><td>64,3%</td></tr>
-        <tr><td>10</td><td>Bragança Paulista</td><td>22</td><td>6,46</td><td>4,15</td><td>64,2%</td></tr>
-      </tbody>
-    </table>
+<header class="barra">
+  <div class="envoltorio">
+    <a href="https://carvalhoo3.github.io/">
+      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#F2C230"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
+      Luan Carvalho · portfólio
+    </a>
+    <a class="codigo" href="https://github.com/CarvalhoO3/preco-combustiveis-campinas">Ver o código<span class="largo">&nbsp;no GitHub</span></a>
   </div>
-  <p class="nota">Ordenado pela gasolina comum. Abaixo de 70%, o etanol tende a compensar (a regra é aproximada e muda de carro para carro).</p>
+</header>
 
-  <h2>Gráficos</h2>
-  <section class="grade">
-    <figure class="largo"><img src="graficos/ranking_cidades.png" alt="Preço médio da gasolina comum e do etanol por cidade nos últimos 12 meses"></figure>
-    <figure class="largo"><img src="graficos/preco_mensal.png" alt="Preço médio mensal da gasolina comum e do etanol na região"></figure>
-    <figure class="largo"><img src="graficos/etanol_compensa.png" alt="Etanol como porcentagem do preço da gasolina, por cidade e mês"></figure>
-    <figure><img src="graficos/diferenca_na_cidade.png" alt="Diferença entre o posto mais barato e o mais caro de cada cidade"></figure>
-    <figure><img src="graficos/bairros.png" alt="Preço médio da gasolina comum nos bairros com 3 postos ou mais pesquisados"></figure>
-  </section>
+<main id="conteudo">
+  <div class="envoltorio">
+    <section class="abertura" aria-labelledby="titulo">
+      <p class="chapeu">Análise de dados · preços da ANP · dez/24 a nov/26</p>
+      <h1 id="titulo">Onde abastecer mais barato em Campinas e região</h1>
+      <p class="lide">23.313 preços de gasolina comum e etanol coletados pela ANP em 422 postos de 10 cidades. Escolha a sua cidade logo abaixo e veja o preço médio, a diferença entre postos e os meses em que o etanol compensou.</p>
 
-  <footer>
-    <span>Fonte: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis">Série Histórica de Preços de Combustíveis, ANP</a>. Análise de dados históricos; preços de hoje podem ser outros.</span>
-    <span>Luan Carvalho · SQL (SQLite) · Python (pandas, matplotlib)</span>
-  </footer>
-</div>
+      <ul class="indicadores" aria-label="Principais números">
+        <li>
+          <span class="ind-numero">Paulínia</span>
+          <span class="ind-texto">teve a gasolina comum mais barata nos últimos 12 meses: R$ 6,21 o litro.</span>
+          <span class="ind-contexto">A mais cara foi Bragança Paulista, com R$ 6,46.</span>
+        </li>
+        <li>
+          <span class="ind-numero"><small>cerca de</small>R$ 56</span>
+          <span class="ind-texto">a mais num tanque de 50 litros no posto mais caro de Campinas, em vez do mais barato.</span>
+          <span class="ind-contexto">Entre a cidade mais cara e a mais barata, foram cerca de R$ 13.</span>
+        </li>
+        <li>
+          <span class="ind-numero">22 de 24</span>
+          <span class="ind-texto">meses em que o etanol custou até 70% da gasolina, na média da região.</span>
+          <span class="ind-contexto">Nos últimos 12 meses, ficou em 64,8% da gasolina.</span>
+        </li>
+        <li>
+          <span class="ind-numero">+7,1%</span>
+          <span class="ind-texto">foi a variação da gasolina comum de dez/24 a nov/26 (R$ 5,93 para R$ 6,35).</span>
+          <span class="ind-contexto">No etanol: +4,6% (R$ 3,93 para R$ 4,11).</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="filtro-cidade so-com-js">
+    <div class="envoltorio">
+      <label for="cidade">Sua cidade</label>
+      <select id="cidade" aria-describedby="dica-cidade"></select>
+      <p class="dica" id="dica-cidade">Muda os números da cidade, os gráficos, as tabelas e a calculadora.</p>
+    </div>
+  </div>
+
+  <div class="envoltorio">
+    <section class="secao so-com-js" aria-labelledby="t-cidade">
+      <p class="pergunta">Sua cidade em números, últimos 12 meses (dez/25 a nov/26)</p>
+      <h2 id="t-cidade"><span data-cidade-nome>Campinas</span></h2>
+      <div class="cartao">
+        <div class="cidade-resumo" aria-live="polite">
+          <div class="mini"><span class="rotulo">Gasolina comum</span><span class="valor" id="c-gas"></span><span class="extra" id="c-gas-pos"></span></div>
+          <div class="mini"><span class="rotulo">Etanol</span><span class="valor" id="c-eta"></span><span class="extra" id="c-eta-pos"></span></div>
+          <div class="mini"><span class="rotulo">Faixa entre postos (gasolina)</span><span class="valor" id="c-faixa"></span><span class="extra" id="c-faixa-extra"></span></div>
+          <div class="mini">
+            <span class="rotulo">Etanol em relação à gasolina</span><span class="valor" id="c-pct"></span>
+            <div class="regua" aria-hidden="true">
+              <div class="regua-trilho"><span class="regua-70"></span><span class="regua-ponto" id="c-regua"></span></div>
+              <div class="regua-legenda"><span>etanol compensa</span><span>70%</span><span>gasolina</span></div>
+            </div>
+            <span class="extra" id="c-meses"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="t-mensal">
+      <p class="pergunta">Pergunta 1</p>
+      <h2 id="t-mensal">Quanto custou o litro, mês a mês?</h2>
+      <p class="resposta">A gasolina comum subiu 7,1% na região (R$ 5,93 para R$ 6,35) e o etanol subiu 4,6%. O mês mais caro da gasolina foi abr/26, com R$ 6,57.</p>
+      <figure class="figura">
+        <div class="so-com-js">
+          <ul class="legenda" id="legenda-mensal"></ul>
+          <div class="grafico" id="g-mensal"></div>
+          <p class="dica-toque">Passe o mouse ou toque no gráfico para ver o preço de cada mês. Com o teclado, use as setas.</p>
+        </div>
+        <noscript><img class="reserva-img" src="graficos/preco_mensal.png" alt="Preço médio mensal da gasolina comum e do etanol na região, dez/24 a nov/26" loading="lazy"></noscript>
+        <figcaption class="nota">Média dos postos, em reais por litro. Cada posto conta uma vez por mês, mesmo que tenha sido visitado mais vezes.</figcaption>
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="t-etanol">
+      <p class="pergunta">Pergunta 2</p>
+      <h2 id="t-etanol">Em que meses o etanol compensou?</h2>
+      <p class="resposta">Na maior parte do tempo: na média da região, o etanol custou até 70% da gasolina em 22 dos 24 meses (ficaram de fora: jan/26 e fev/26). Cidade por cidade, compensou em 211 de 235 meses.</p>
+      <figure class="figura">
+        <div class="so-com-js">
+          <ul class="legenda">
+            <li><span class="chave caixa" style="background:#E89A63"></span>Etanol compensou (até 70%, número em negrito)</li>
+            <li><span class="chave caixa" style="background:#9AA8EE"></span>Gasolina compensou (acima de 70%)</li>
+            <li><span class="chave caixa" style="background:repeating-linear-gradient(135deg,#D3D7CF 0 3px,#F7F8F5 3px 6px)"></span>Sem coleta no mês</li>
+          </ul>
+          <div class="mapa">
+            <div class="grafico" id="g-etanol-rotulos" aria-hidden="true"></div>
+            <div class="grafico rolagem" id="g-etanol" tabindex="0" role="region" aria-label="Etanol como porcentagem da gasolina, por cidade e mês. Use as setas para andar pelas células."></div>
+          </div>
+          <p class="dica-toque">Cada quadrado é uma cidade num mês. No celular, arraste os meses para o lado; o mapa abre nos meses mais recentes.</p>
+        </div>
+        <noscript><img class="reserva-img" src="graficos/etanol_compensa.png" alt="Etanol como porcentagem do preço da gasolina, por cidade e mês" loading="lazy"></noscript>
+        <figcaption class="nota">Regra dos 70%: o etanol rende cerca de 70% da gasolina, então compensa quando custa até 70% do preço dela. É aproximada e muda de carro para carro.</figcaption>
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="t-faixa">
+      <p class="pergunta">Pergunta 3</p>
+      <h2 id="t-faixa">Quanto muda de um posto para outro na mesma cidade?</h2>
+      <p class="resposta">Bem mais do que entre cidades: em Campinas, a média do posto mais caro ficou R$ 1,12 por litro acima da do mais barato, cerca de R$ 56 num tanque de 50 litros. Entre a cidade mais barata e a mais cara, a diferença foi de R$ 0,25 por litro.</p>
+      <div class="faixa-grade">
+        <figure class="figura" style="margin-top:0">
+          <div class="so-com-js">
+            <div class="alternar" role="group" aria-label="Combustível do gráfico">
+              <button type="button" data-produto="gasolina" aria-pressed="true">Gasolina comum</button>
+              <button type="button" data-produto="etanol" aria-pressed="false">Etanol</button>
+            </div>
+            <ul class="legenda" id="legenda-faixa"></ul>
+            <div class="grafico" id="g-faixa"></div>
+          </div>
+          <noscript><img class="reserva-img" src="graficos/diferenca_na_cidade.png" alt="Gasolina comum: média do posto mais barato e do mais caro de cada cidade" loading="lazy"></noscript>
+          <figcaption class="nota">Últimos 12 meses. Média de cada posto no período; só entram postos com 3 coletas ou mais. Os postos não são identificados.</figcaption>
+        </figure>
+
+        <div class="cartao calc so-com-js" aria-labelledby="t-calc">
+          <h3 id="t-calc">Quanto eu economizo por tanque?</h3>
+          <p class="nota" style="margin:0">Conta feita com as médias da análise para <strong data-cidade-nome>Campinas</strong>. Valores aproximados.</p>
+          <div class="campo">
+            <label for="litros">Litros que você coloca</label>
+            <input id="litros" type="number" inputmode="numeric" min="1" max="200" step="1" value="50" aria-describedby="litros-erro">
+            <p class="erro" id="litros-erro" aria-live="polite"></p>
+          </div>
+          <div class="alternar" role="group" aria-label="Combustível da calculadora">
+            <button type="button" data-calc="gasolina" aria-pressed="true">Gasolina comum</button>
+            <button type="button" data-calc="etanol" aria-pressed="false">Etanol</button>
+          </div>
+          <ul class="resultados" id="calc-resultados" aria-live="polite"></ul>
+        </div>
+      </div>
+      <div class="tabela so-sem-js">
+        <table>
+          <caption>Gasolina comum: posto mais barato x mais caro, por cidade</caption>
+          <thead><tr><th class="texto" scope="col"><span class="rot">Cidade</span></th><th scope="col"><span class="rot">Postos</span></th><th scope="col"><span class="rot">Mais barato</span></th><th scope="col"><span class="rot">Mais caro</span></th><th scope="col"><span class="rot">Diferença por litro</span></th><th scope="col"><span class="rot">Em 50 litros</span></th></tr></thead>
+          <tbody>
+<tr data-cidade="Campinas"><th scope="row" data-valor="Campinas">Campinas</th><td data-valor="82">82</td><td data-valor="5.792">R$ 5,79</td><td data-valor="6.917">R$ 6,92</td><td data-valor="1.125">R$ 1,12</td><td data-valor="56.25">cerca de R$ 56</td></tr>
+<tr data-cidade="Sumaré"><th scope="row" data-valor="Sumaré">Sumaré</th><td data-valor="33">33</td><td data-valor="5.731">R$ 5,73</td><td data-valor="6.775">R$ 6,78</td><td data-valor="1.043">R$ 1,04</td><td data-valor="52.17">cerca de R$ 52</td></tr>
+<tr data-cidade="Valinhos"><th scope="row" data-valor="Valinhos">Valinhos</th><td data-valor="22">22</td><td data-valor="5.949">R$ 5,95</td><td data-valor="6.928">R$ 6,93</td><td data-valor="0.978">R$ 0,98</td><td data-valor="48.91">cerca de R$ 49</td></tr>
+<tr data-cidade="Americana"><th scope="row" data-valor="Americana">Americana</th><td data-valor="29">29</td><td data-valor="5.731">R$ 5,73</td><td data-valor="6.666">R$ 6,67</td><td data-valor="0.936">R$ 0,94</td><td data-valor="46.78">cerca de R$ 47</td></tr>
+<tr data-cidade="Jundiaí"><th scope="row" data-valor="Jundiaí">Jundiaí</th><td data-valor="47">47</td><td data-valor="5.946">R$ 5,95</td><td data-valor="6.88">R$ 6,88</td><td data-valor="0.934">R$ 0,93</td><td data-valor="46.72">cerca de R$ 47</td></tr>
+<tr data-cidade="Indaiatuba"><th scope="row" data-valor="Indaiatuba">Indaiatuba</th><td data-valor="23">23</td><td data-valor="5.81">R$ 5,81</td><td data-valor="6.536">R$ 6,54</td><td data-valor="0.726">R$ 0,73</td><td data-valor="36.32">cerca de R$ 36</td></tr>
+<tr data-cidade="Bragança Paulista"><th scope="row" data-valor="Bragança Paulista">Bragança Paulista</th><td data-valor="22">22</td><td data-valor="6.123">R$ 6,12</td><td data-valor="6.823">R$ 6,82</td><td data-valor="0.7">R$ 0,70</td><td data-valor="35.0">cerca de R$ 35</td></tr>
+<tr data-cidade="Hortolândia"><th scope="row" data-valor="Hortolândia">Hortolândia</th><td data-valor="25">25</td><td data-valor="5.897">R$ 5,90</td><td data-valor="6.519">R$ 6,52</td><td data-valor="0.621">R$ 0,62</td><td data-valor="31.05">cerca de R$ 31</td></tr>
+<tr data-cidade="Paulínia"><th scope="row" data-valor="Paulínia">Paulínia</th><td data-valor="14">14</td><td data-valor="6.011">R$ 6,01</td><td data-valor="6.59">R$ 6,59</td><td data-valor="0.579">R$ 0,58</td><td data-valor="28.93">cerca de R$ 29</td></tr>
+<tr data-cidade="Vinhedo"><th scope="row" data-valor="Vinhedo">Vinhedo</th><td data-valor="12">12</td><td data-valor="6.087">R$ 6,09</td><td data-valor="6.509">R$ 6,51</td><td data-valor="0.422">R$ 0,42</td><td data-valor="21.12">cerca de R$ 21</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="t-ranking">
+      <p class="pergunta">Pergunta 4</p>
+      <h2 id="t-ranking">Qual cidade teve o litro mais barato?</h2>
+      <p class="resposta">Paulínia, com a gasolina comum a R$ 6,21 em média nos últimos 12 meses. A mais cara foi Bragança Paulista, com R$ 6,46.</p>
+      <div class="tabela" role="region" aria-labelledby="cap-ranking" tabindex="0">
+        <table class="ordenavel">
+          <caption id="cap-ranking">Ranking das cidades, dez/25 a nov/26. Clique no título de uma coluna para ordenar.</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="ascending"><button type="button" class="ordenar" data-tipo="num">#</button></th>
+            <th scope="col" class="texto"><button type="button" class="ordenar" data-tipo="texto">Cidade</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Postos</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Gasolina (R$/L)</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Etanol (R$/L)</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Etanol / gasolina</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Gasolina, dez/24 a nov/26</button></th>
+          </tr></thead>
+          <tbody>
+<tr data-cidade="Paulínia"><td data-valor="1">1</td><th scope="row" data-valor="Paulínia">Paulínia</th><td data-valor="16">16</td><td data-valor="6.208">R$ 6,21</td><td data-valor="3.993">R$ 3,99</td><td data-valor="64.3">64,3%</td><td data-valor="4.0">+4,0%</td></tr>
+<tr data-cidade="Indaiatuba"><td data-valor="2">2</td><th scope="row" data-valor="Indaiatuba">Indaiatuba</th><td data-valor="25">25</td><td data-valor="6.264">R$ 6,26</td><td data-valor="4.036">R$ 4,04</td><td data-valor="64.4">64,4%</td><td data-valor="5.4">+5,4%</td></tr>
+<tr data-cidade="Sumaré"><td data-valor="3">3</td><th scope="row" data-valor="Sumaré">Sumaré</th><td data-valor="34">34</td><td data-valor="6.273">R$ 6,27</td><td data-valor="4.006">R$ 4,01</td><td data-valor="63.9">63,9%</td><td data-valor="6.6">+6,6%</td></tr>
+<tr data-cidade="Hortolândia"><td data-valor="4">4</td><th scope="row" data-valor="Hortolândia">Hortolândia</th><td data-valor="25">25</td><td data-valor="6.287">R$ 6,29</td><td data-valor="4.053">R$ 4,05</td><td data-valor="64.5">64,5%</td><td data-valor="8.5">+8,5%</td></tr>
+<tr data-cidade="Vinhedo"><td data-valor="5">5</td><th scope="row" data-valor="Vinhedo">Vinhedo</th><td data-valor="13">13</td><td data-valor="6.293">R$ 6,29</td><td data-valor="4.22">R$ 4,22</td><td data-valor="67.1">67,1%</td><td data-valor="7.5">+7,5%</td></tr>
+<tr data-cidade="Campinas"><td data-valor="6">6</td><th scope="row" data-valor="Campinas">Campinas</th><td data-valor="106">106</td><td data-valor="6.315">R$ 6,32</td><td data-valor="4.143">R$ 4,14</td><td data-valor="65.6">65,6%</td><td data-valor="7.2">+7,2%</td></tr>
+<tr data-cidade="Jundiaí"><td data-valor="7">7</td><th scope="row" data-valor="Jundiaí">Jundiaí</th><td data-valor="62">62</td><td data-valor="6.348">R$ 6,35</td><td data-valor="4.153">R$ 4,15</td><td data-valor="65.4">65,4%</td><td data-valor="7.0">+7,0%</td></tr>
+<tr data-cidade="Valinhos"><td data-valor="8">8</td><th scope="row" data-valor="Valinhos">Valinhos</th><td data-valor="25">25</td><td data-valor="6.348">R$ 6,35</td><td data-valor="4.054">R$ 4,05</td><td data-valor="63.9">63,9%</td><td data-valor="7.7">+7,7%</td></tr>
+<tr data-cidade="Americana"><td data-valor="9">9</td><th scope="row" data-valor="Americana">Americana</th><td data-valor="32">32</td><td data-valor="6.349">R$ 6,35</td><td data-valor="4.081">R$ 4,08</td><td data-valor="64.3">64,3%</td><td data-valor="8.9">+8,9%</td></tr>
+<tr data-cidade="Bragança Paulista"><td data-valor="10">10</td><th scope="row" data-valor="Bragança Paulista">Bragança Paulista</th><td data-valor="22">22</td><td data-valor="6.459">R$ 6,46</td><td data-valor="4.147">R$ 4,15</td><td data-valor="64.2">64,2%</td><td data-valor="7.1">+7,1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Posição pela gasolina comum. A última coluna compara o primeiro e o último mês da série. Amparo foi pedida, mas não aparece na pesquisa da ANP.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="t-bairros">
+      <p class="pergunta">Pergunta 5</p>
+      <h2 id="t-bairros">Quais bairros tiveram a gasolina mais barata?</h2>
+      <p class="resposta">Ponte Preta (Campinas), com R$ 5,97 o litro, R$ 0,35 abaixo da média da região (R$ 6,32), entre 16 bairros com 3 postos ou mais pesquisados.</p>
+      <div class="busca so-com-js">
+        <label for="busca-bairro">Procurar bairro ou cidade</label>
+        <input id="busca-bairro" type="search" autocomplete="off" placeholder="Ex.: Cambuí, Sumaré">
+        <output id="busca-total" for="busca-bairro" aria-live="polite"></output>
+      </div>
+      <div class="tabela" role="region" aria-labelledby="cap-bairros" tabindex="0">
+        <table class="ordenavel" id="tabela-bairros">
+          <caption id="cap-bairros">Gasolina comum nos bairros com 3 postos ou mais pesquisados, dez/25 a nov/26</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="ascending"><button type="button" class="ordenar" data-tipo="num">#</button></th>
+            <th scope="col" class="texto"><button type="button" class="ordenar" data-tipo="texto">Bairro</button></th>
+            <th scope="col" class="texto"><button type="button" class="ordenar" data-tipo="texto">Cidade</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Postos</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Gasolina (R$/L)</button></th>
+            <th scope="col"><button type="button" class="ordenar" data-tipo="num">Em relação à média da região</button></th>
+          </tr></thead>
+          <tbody>
+<tr data-cidade="Campinas" data-busca="ponte preta campinas"><td data-valor="1">1</td><th scope="row" data-valor="Ponte Preta">Ponte Preta</th><td data-valor="Campinas">Campinas</td><td data-valor="3">3</td><td data-valor="5.971">R$ 5,97</td><td data-valor="-0.348">R$ 0,35 abaixo</td></tr>
+<tr data-cidade="Campinas" data-busca="parque industrial campinas"><td data-valor="2">2</td><th scope="row" data-valor="Parque Industrial">Parque Industrial</th><td data-valor="Campinas">Campinas</td><td data-valor="3">3</td><td data-valor="6.087">R$ 6,09</td><td data-valor="-0.232">R$ 0,23 abaixo</td></tr>
+<tr data-cidade="Campinas" data-busca="guanabara campinas"><td data-valor="3">3</td><th scope="row" data-valor="Guanabara">Guanabara</th><td data-valor="Campinas">Campinas</td><td data-valor="4">4</td><td data-valor="6.094">R$ 6,09</td><td data-valor="-0.224">R$ 0,22 abaixo</td></tr>
+<tr data-cidade="Sumaré" data-busca="nova veneza sumare"><td data-valor="4">4</td><th scope="row" data-valor="Nova Veneza">Nova Veneza</th><td data-valor="Sumaré">Sumaré</td><td data-valor="3">3</td><td data-valor="6.137">R$ 6,14</td><td data-valor="-0.182">R$ 0,18 abaixo</td></tr>
+<tr data-cidade="Campinas" data-busca="bonfim campinas"><td data-valor="5">5</td><th scope="row" data-valor="Bonfim">Bonfim</th><td data-valor="Campinas">Campinas</td><td data-valor="4">4</td><td data-valor="6.14">R$ 6,14</td><td data-valor="-0.179">R$ 0,18 abaixo</td></tr>
+<tr data-cidade="Campinas" data-busca="taquaral campinas"><td data-valor="6">6</td><th scope="row" data-valor="Taquaral">Taquaral</th><td data-valor="Campinas">Campinas</td><td data-valor="4">4</td><td data-valor="6.294">R$ 6,29</td><td data-valor="-0.025">R$ 0,03 abaixo</td></tr>
+<tr data-cidade="Jundiaí" data-busca="retiro jundiai"><td data-valor="7">7</td><th scope="row" data-valor="Retiro">Retiro</th><td data-valor="Jundiaí">Jundiaí</td><td data-valor="3">3</td><td data-valor="6.332">R$ 6,33</td><td data-valor="0.013">R$ 0,01 acima</td></tr>
+<tr data-cidade="Indaiatuba" data-busca="jardim morada do sol indaiatuba"><td data-valor="8">8</td><th scope="row" data-valor="Jardim Morada do Sol">Jardim Morada do Sol</th><td data-valor="Indaiatuba">Indaiatuba</td><td data-valor="3">3</td><td data-valor="6.334">R$ 6,33</td><td data-valor="0.015">R$ 0,01 acima</td></tr>
+<tr data-cidade="Jundiaí" data-busca="anhangabau jundiai"><td data-valor="9">9</td><th scope="row" data-valor="Anhangabaú">Anhangabaú</th><td data-valor="Jundiaí">Jundiaí</td><td data-valor="5">5</td><td data-valor="6.337">R$ 6,34</td><td data-valor="0.018">R$ 0,02 acima</td></tr>
+<tr data-cidade="Jundiaí" data-busca="vila rami jundiai"><td data-valor="10">10</td><th scope="row" data-valor="Vila Rami">Vila Rami</th><td data-valor="Jundiaí">Jundiaí</td><td data-valor="3">3</td><td data-valor="6.343">R$ 6,34</td><td data-valor="0.024">R$ 0,02 acima</td></tr>
+<tr data-cidade="Hortolândia" data-busca="jardim amanda hortolandia"><td data-valor="11">11</td><th scope="row" data-valor="Jardim Amanda">Jardim Amanda</th><td data-valor="Hortolândia">Hortolândia</td><td data-valor="4">4</td><td data-valor="6.365">R$ 6,37</td><td data-valor="0.046">R$ 0,05 acima</td></tr>
+<tr data-cidade="Sumaré" data-busca="jardim alvorada sumare"><td data-valor="12">12</td><th scope="row" data-valor="Jardim Alvorada">Jardim Alvorada</th><td data-valor="Sumaré">Sumaré</td><td data-valor="3">3</td><td data-valor="6.399">R$ 6,40</td><td data-valor="0.08">R$ 0,08 acima</td></tr>
+<tr data-cidade="Bragança Paulista" data-busca="centro braganca paulista"><td data-valor="13">13</td><th scope="row" data-valor="Centro">Centro</th><td data-valor="Bragança Paulista">Bragança Paulista</td><td data-valor="4">4</td><td data-valor="6.435">R$ 6,43</td><td data-valor="0.116">R$ 0,12 acima</td></tr>
+<tr data-cidade="Jundiaí" data-busca="engordadouro jundiai"><td data-valor="14">14</td><th scope="row" data-valor="Engordadouro">Engordadouro</th><td data-valor="Jundiaí">Jundiaí</td><td data-valor="4">4</td><td data-valor="6.443">R$ 6,44</td><td data-valor="0.124">R$ 0,12 acima</td></tr>
+<tr data-cidade="Campinas" data-busca="cambui campinas"><td data-valor="15">15</td><th scope="row" data-valor="Cambuí">Cambuí</th><td data-valor="Campinas">Campinas</td><td data-valor="3">3</td><td data-valor="6.533">R$ 6,53</td><td data-valor="0.215">R$ 0,21 acima</td></tr>
+<tr data-cidade="Bragança Paulista" data-busca="matadouro braganca paulista"><td data-valor="16">16</td><th scope="row" data-valor="Matadouro">Matadouro</th><td data-valor="Bragança Paulista">Bragança Paulista</td><td data-valor="3">3</td><td data-valor="6.583">R$ 6,58</td><td data-valor="0.264">R$ 0,26 acima</td></tr>
+            <tr class="vazio" hidden><td colspan="6" style="text-align:left">Nenhum bairro com 3 postos ou mais combina com a busca. Tente só o nome da cidade.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Média da região: R$ 6,32. Os nomes de bairro vêm escritos de vários jeitos na base; o script juntou as grafias que só mudam em abreviação ou acento.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="t-bandeira">
+      <p class="pergunta">Pergunta 6</p>
+      <h2 id="t-bandeira">Posto de bandeira branca cobra menos?</h2>
+      <p class="resposta">Sim, na média: os 141 postos de bandeira branca cobraram R$ 6,16 pela gasolina comum, contra R$ 6,41 na média dos postos Ipiranga, Raízen (Shell) e Vibra (BR).</p>
+      <p class="nota">Bandeira branca é o posto sem contrato exclusivo com uma distribuidora. Um posto que trocou de bandeira no período conta nos dois grupos.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="t-metodo">
+      <h2 id="t-metodo">Como foi feito</h2>
+      <div class="metodo">
+        <dl>
+          <dt>Fonte</dt>
+          <dd><a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis">Série Histórica de Preços de Combustíveis</a>, da ANP. Uma empresa contratada pela ANP pesquisa os preços toda semana numa amostra de postos.</dd>
+          <dt>Licença</dt>
+          <dd>Creative Commons Atribuição (CC BY), conforme a <a href="https://dados.gov.br/dados/conjuntos-dados/serie-historica-de-precos-de-combustiveis-e-de-glp">página do conjunto no dados.gov.br</a>. Crédito: ANP.</dd>
+          <dt>Período e filtro</dt>
+          <dd>dez/24 a nov/26 (24 arquivos mensais). Estado de SP, 10 cidades da região, gasolina comum e etanol. Depois do filtro: 23.313 preços em 422 postos.</dd>
+        </dl>
+        <dl>
+          <dt>Como as contas foram feitas</dt>
+          <dd>Os CSVs viram um banco SQLite, e as perguntas são respondidas por 7 consultas SQL. Primeiro sai a média de cada posto, depois a média entre postos, para um posto visitado muitas vezes não pesar mais.</dd>
+          <dt>Cuidados</dt>
+          <dd>Ranking, bairros, faixa entre postos e bandeira usam os últimos 12 meses (dez/25 a nov/26). A pesquisa é uma amostra: em alguns meses faltou coleta em Bragança Paulista e Paulínia. O nome e o CNPJ dos postos não aparecem em nenhum resultado.</dd>
+          <dt>Limite</dt>
+          <dd>São dados históricos. O preço de hoje no posto pode ser outro.</dd>
+        </dl>
+      </div>
+      <details>
+        <summary>Ler as seis conclusões completas</summary>
+        <ol>
+<li>Cidade mais barata: nos últimos 12 meses (dez/25 a nov/26), Paulínia teve a gasolina comum mais barata, R$ 6,21 o litro em média, e Bragança Paulista a mais cara, R$ 6,46 (R$ 0,25 a mais por litro, cerca de R$ 13 num tanque de 50 litros). No etanol, a mais barata foi Paulínia (R$ 3,99).</li>
+<li>A diferença entre postos da mesma cidade foi bem maior que entre as médias das cidades: em Campinas, entre 82 postos, a média do mais caro ficou R$ 1,12 acima da do mais barato (19,4%, ou cerca de R$ 56 em 50 litros), contra R$ 0,25 entre a cidade mais barata e a mais cara. Em seguida vem Sumaré, com R$ 1,04 por litro (cerca de R$ 52 em 50 litros).</li>
+<li>Etanol x gasolina: na média da região, o etanol ficou em 70% ou menos do preço da gasolina em 22 dos 24 meses (ficaram de fora: jan/26 e fev/26). O melhor mês foi ago/26 (58,5%) e o pior, fev/26 (72,2%). Olhando cada cidade mês a mês, o etanol compensou em 211 de 235 combinações de cidade e mês.</li>
+<li>Bairros: entre 16 bairros com 3 postos ou mais pesquisados, a gasolina mais barata foi em Ponte Preta (Campinas), R$ 5,97 o litro, R$ 0,35 abaixo da média da região (R$ 6,32).</li>
+<li>Variação no período: de dez/24 a nov/26, a gasolina comum subiu 7,1% na região (R$ 5,93 para R$ 6,35) e o etanol subiu 4,6% (R$ 3,93 para R$ 4,11). O mês mais barato da gasolina foi dez/24 (R$ 5,93) e o mais caro, abr/26 (R$ 6,57).</li>
+<li>Bandeira: os 141 postos de bandeira branca (sem distribuidora exclusiva) cobraram em média R$ 6,16 pela gasolina comum, R$ 0,25 a menos que a média dos postos Ipiranga, Raízen (Shell) e Vibra (BR), R$ 6,41.</li>
+        </ol>
+      </details>
+      <div class="acoes">
+        <a class="botao" href="https://github.com/CarvalhoO3/preco-combustiveis-campinas">Ver o código no GitHub</a>
+        <a class="botao vazado" href="https://carvalhoo3.github.io/">Voltar ao portfólio</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="envoltorio">
+    <p>Dados: ANP, licença CC BY. Painel gerado pelo analise.py a partir de resultados/*.csv.</p>
+    <p>Luan Carvalho · SQL (SQLite), Python (pandas, matplotlib), HTML, CSS e SVG</p>
+  </div>
+</footer>
+
+<script type="application/json" id="dados">{"meses":["dez/24","jan/25","fev/25","mar/25","abr/25","mai/25","jun/25","jul/25","ago/25","set/25","out/25","nov/25","dez/25","jan/26","fev/26","mar/26","abr/26","mai/26","jun/26","jul/26","ago/26","set/26","out/26","nov/26"],"regiao":[{"mes":"2024-12","gasolina":5.929,"etanol":3.933,"etanol_pct_gasolina":66.3,"postos_gasolina":184,"postos_etanol":178,"gasolina_txt":"5,93","etanol_txt":"3,93","etanol_pct_gasolina_txt":"66,3"},{"mes":"2025-01","gasolina":5.955,"etanol":3.996,"etanol_pct_gasolina":67.1,"postos_gasolina":214,"postos_etanol":206,"gasolina_txt":"5,96","etanol_txt":"4,00","etanol_pct_gasolina_txt":"67,1"},{"mes":"2025-02","gasolina":6.109,"etanol":4.157,"etanol_pct_gasolina":68.1,"postos_gasolina":197,"postos_etanol":192,"gasolina_txt":"6,11","etanol_txt":"4,16","etanol_pct_gasolina_txt":"68,1"},{"mes":"2025-03","gasolina":6.109,"etanol":4.153,"etanol_pct_gasolina":68.0,"postos_gasolina":219,"postos_etanol":215,"gasolina_txt":"6,11","etanol_txt":"4,15","etanol_pct_gasolina_txt":"68,0"},{"mes":"2025-04","gasolina":6.079,"etanol":4.109,"etanol_pct_gasolina":67.6,"postos_gasolina":228,"postos_etanol":224,"gasolina_txt":"6,08","etanol_txt":"4,11","etanol_pct_gasolina_txt":"67,6"},{"mes":"2025-05","gasolina":6.056,"etanol":4.089,"etanol_pct_gasolina":67.5,"postos_gasolina":233,"postos_etanol":227,"gasolina_txt":"6,06","etanol_txt":"4,09","etanol_pct_gasolina_txt":"67,5"},{"mes":"2025-06","gasolina":6.01,"etanol":4.011,"etanol_pct_gasolina":66.7,"postos_gasolina":213,"postos_etanol":208,"gasolina_txt":"6,01","etanol_txt":"4,01","etanol_pct_gasolina_txt":"66,7"},{"mes":"2025-07","gasolina":5.97,"etanol":3.953,"etanol_pct_gasolina":66.2,"postos_gasolina":210,"postos_etanol":205,"gasolina_txt":"5,97","etanol_txt":"3,95","etanol_pct_gasolina_txt":"66,2"},{"mes":"2025-08","gasolina":5.95,"etanol":3.95,"etanol_pct_gasolina":66.4,"postos_gasolina":204,"postos_etanol":200,"gasolina_txt":"5,95","etanol_txt":"3,95","etanol_pct_gasolina_txt":"66,4"},{"mes":"2025-09","gasolina":6.006,"etanol":4.055,"etanol_pct_gasolina":67.5,"postos_gasolina":194,"postos_etanol":190,"gasolina_txt":"6,01","etanol_txt":"4,05","etanol_pct_gasolina_txt":"67,5"},{"mes":"2025-10","gasolina":5.99,"etanol":4.053,"etanol_pct_gasolina":67.7,"postos_gasolina":199,"postos_etanol":195,"gasolina_txt":"5,99","etanol_txt":"4,05","etanol_pct_gasolina_txt":"67,7"},{"mes":"2025-11","gasolina":6.003,"etanol":4.095,"etanol_pct_gasolina":68.2,"postos_gasolina":210,"postos_etanol":206,"gasolina_txt":"6,00","etanol_txt":"4,09","etanol_pct_gasolina_txt":"68,2"},{"mes":"2025-12","gasolina":6.03,"etanol":4.188,"etanol_pct_gasolina":69.4,"postos_gasolina":202,"postos_etanol":196,"gasolina_txt":"6,03","etanol_txt":"4,19","etanol_pct_gasolina_txt":"69,4"},{"mes":"2026-01","gasolina":6.144,"etanol":4.361,"etanol_pct_gasolina":71.0,"postos_gasolina":201,"postos_etanol":195,"gasolina_txt":"6,14","etanol_txt":"4,36","etanol_pct_gasolina_txt":"71,0"},{"mes":"2026-02","gasolina":6.143,"etanol":4.435,"etanol_pct_gasolina":72.2,"postos_gasolina":181,"postos_etanol":175,"gasolina_txt":"6,14","etanol_txt":"4,43","etanol_pct_gasolina_txt":"72,2"},{"mes":"2026-03","gasolina":6.439,"etanol":4.494,"etanol_pct_gasolina":69.8,"postos_gasolina":201,"postos_etanol":197,"gasolina_txt":"6,44","etanol_txt":"4,49","etanol_pct_gasolina_txt":"69,8"},{"mes":"2026-04","gasolina":6.571,"etanol":4.399,"etanol_pct_gasolina":66.9,"postos_gasolina":219,"postos_etanol":212,"gasolina_txt":"6,57","etanol_txt":"4,40","etanol_pct_gasolina_txt":"66,9"},{"mes":"2026-05","gasolina":6.427,"etanol":4.046,"etanol_pct_gasolina":63.0,"postos_gasolina":229,"postos_etanol":225,"gasolina_txt":"6,43","etanol_txt":"4,05","etanol_pct_gasolina_txt":"63,0"},{"mes":"2026-06","gasolina":6.397,"etanol":3.876,"etanol_pct_gasolina":60.6,"postos_gasolina":223,"postos_etanol":218,"gasolina_txt":"6,40","etanol_txt":"3,88","etanol_pct_gasolina_txt":"60,6"},{"mes":"2026-07","gasolina":6.369,"etanol":3.786,"etanol_pct_gasolina":59.4,"postos_gasolina":200,"postos_etanol":194,"gasolina_txt":"6,37","etanol_txt":"3,79","etanol_pct_gasolina_txt":"59,4"},{"mes":"2026-08","gasolina":6.338,"etanol":3.706,"etanol_pct_gasolina":58.5,"postos_gasolina":184,"postos_etanol":180,"gasolina_txt":"6,34","etanol_txt":"3,71","etanol_pct_gasolina_txt":"58,5"},{"mes":"2026-09","gasolina":6.338,"etanol":3.833,"etanol_pct_gasolina":60.5,"postos_gasolina":224,"postos_etanol":217,"gasolina_txt":"6,34","etanol_txt":"3,83","etanol_pct_gasolina_txt":"60,5"},{"mes":"2026-10","gasolina":6.353,"etanol":3.929,"etanol_pct_gasolina":61.8,"postos_gasolina":223,"postos_etanol":219,"gasolina_txt":"6,35","etanol_txt":"3,93","etanol_pct_gasolina_txt":"61,8"},{"mes":"2026-11","gasolina":6.348,"etanol":4.113,"etanol_pct_gasolina":64.8,"postos_gasolina":206,"postos_etanol":202,"gasolina_txt":"6,35","etanol_txt":"4,11","etanol_pct_gasolina_txt":"64,8"}],"cidades":[{"posicao_gasolina":1,"posicao_etanol":1,"cidade":"Paulínia","postos":16,"gasolina":6.208,"etanol":3.993,"etanol_pct_gasolina":64.3,"gasolina_txt":"6,21","etanol_txt":"3,99","etanol_pct_gasolina_txt":"64,3"},{"posicao_gasolina":2,"posicao_etanol":3,"cidade":"Indaiatuba","postos":25,"gasolina":6.264,"etanol":4.036,"etanol_pct_gasolina":64.4,"gasolina_txt":"6,26","etanol_txt":"4,04","etanol_pct_gasolina_txt":"64,4"},{"posicao_gasolina":3,"posicao_etanol":2,"cidade":"Sumaré","postos":34,"gasolina":6.273,"etanol":4.006,"etanol_pct_gasolina":63.9,"gasolina_txt":"6,27","etanol_txt":"4,01","etanol_pct_gasolina_txt":"63,9"},{"posicao_gasolina":4,"posicao_etanol":4,"cidade":"Hortolândia","postos":25,"gasolina":6.287,"etanol":4.053,"etanol_pct_gasolina":64.5,"gasolina_txt":"6,29","etanol_txt":"4,05","etanol_pct_gasolina_txt":"64,5"},{"posicao_gasolina":5,"posicao_etanol":10,"cidade":"Vinhedo","postos":13,"gasolina":6.293,"etanol":4.22,"etanol_pct_gasolina":67.1,"gasolina_txt":"6,29","etanol_txt":"4,22","etanol_pct_gasolina_txt":"67,1"},{"posicao_gasolina":6,"posicao_etanol":7,"cidade":"Campinas","postos":106,"gasolina":6.315,"etanol":4.143,"etanol_pct_gasolina":65.6,"gasolina_txt":"6,32","etanol_txt":"4,14","etanol_pct_gasolina_txt":"65,6"},{"posicao_gasolina":7,"posicao_etanol":9,"cidade":"Jundiaí","postos":62,"gasolina":6.348,"etanol":4.153,"etanol_pct_gasolina":65.4,"gasolina_txt":"6,35","etanol_txt":"4,15","etanol_pct_gasolina_txt":"65,4"},{"posicao_gasolina":8,"posicao_etanol":5,"cidade":"Valinhos","postos":25,"gasolina":6.348,"etanol":4.054,"etanol_pct_gasolina":63.9,"gasolina_txt":"6,35","etanol_txt":"4,05","etanol_pct_gasolina_txt":"63,9"},{"posicao_gasolina":9,"posicao_etanol":6,"cidade":"Americana","postos":32,"gasolina":6.349,"etanol":4.081,"etanol_pct_gasolina":64.3,"gasolina_txt":"6,35","etanol_txt":"4,08","etanol_pct_gasolina_txt":"64,3"},{"posicao_gasolina":10,"posicao_etanol":8,"cidade":"Bragança Paulista","postos":22,"gasolina":6.459,"etanol":4.147,"etanol_pct_gasolina":64.2,"gasolina_txt":"6,46","etanol_txt":"4,15","etanol_pct_gasolina_txt":"64,2"}],"serie":{"Americana":[{"mes":"2024-12","gasolina":5.909,"etanol":3.879,"etanol_pct_gasolina":65.7,"etanol_compensou":1,"gasolina_txt":"5,91","etanol_txt":"3,88","etanol_pct_gasolina_txt":"65,7"},{"mes":"2025-01","gasolina":5.892,"etanol":3.911,"etanol_pct_gasolina":66.4,"etanol_compensou":1,"gasolina_txt":"5,89","etanol_txt":"3,91","etanol_pct_gasolina_txt":"66,4"},{"mes":"2025-02","gasolina":6.077,"etanol":4.12,"etanol_pct_gasolina":67.8,"etanol_compensou":1,"gasolina_txt":"6,08","etanol_txt":"4,12","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-03","gasolina":6.093,"etanol":4.112,"etanol_pct_gasolina":67.5,"etanol_compensou":1,"gasolina_txt":"6,09","etanol_txt":"4,11","etanol_pct_gasolina_txt":"67,5"},{"mes":"2025-04","gasolina":6.068,"etanol":4.08,"etanol_pct_gasolina":67.2,"etanol_compensou":1,"gasolina_txt":"6,07","etanol_txt":"4,08","etanol_pct_gasolina_txt":"67,2"},{"mes":"2025-05","gasolina":6.032,"etanol":4.024,"etanol_pct_gasolina":66.7,"etanol_compensou":1,"gasolina_txt":"6,03","etanol_txt":"4,02","etanol_pct_gasolina_txt":"66,7"},{"mes":"2025-06","gasolina":5.997,"etanol":3.949,"etanol_pct_gasolina":65.9,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"3,95","etanol_pct_gasolina_txt":"65,9"},{"mes":"2025-07","gasolina":5.938,"etanol":3.867,"etanol_pct_gasolina":65.1,"etanol_compensou":1,"gasolina_txt":"5,94","etanol_txt":"3,87","etanol_pct_gasolina_txt":"65,1"},{"mes":"2025-08","gasolina":5.914,"etanol":3.874,"etanol_pct_gasolina":65.5,"etanol_compensou":1,"gasolina_txt":"5,91","etanol_txt":"3,87","etanol_pct_gasolina_txt":"65,5"},{"mes":"2025-09","gasolina":5.995,"etanol":4.023,"etanol_pct_gasolina":67.1,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"4,02","etanol_pct_gasolina_txt":"67,1"},{"mes":"2025-10","gasolina":6.004,"etanol":4.037,"etanol_pct_gasolina":67.2,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"4,04","etanol_pct_gasolina_txt":"67,2"},{"mes":"2025-11","gasolina":6.015,"etanol":4.093,"etanol_pct_gasolina":68.0,"etanol_compensou":1,"gasolina_txt":"6,01","etanol_txt":"4,09","etanol_pct_gasolina_txt":"68,0"},{"mes":"2025-12","gasolina":6.04,"etanol":4.208,"etanol_pct_gasolina":69.7,"etanol_compensou":1,"gasolina_txt":"6,04","etanol_txt":"4,21","etanol_pct_gasolina_txt":"69,7"},{"mes":"2026-01","gasolina":6.179,"etanol":4.337,"etanol_pct_gasolina":70.2,"etanol_compensou":0,"gasolina_txt":"6,18","etanol_txt":"4,34","etanol_pct_gasolina_txt":"70,2"},{"mes":"2026-02","gasolina":6.155,"etanol":4.42,"etanol_pct_gasolina":71.8,"etanol_compensou":0,"gasolina_txt":"6,16","etanol_txt":"4,42","etanol_pct_gasolina_txt":"71,8"},{"mes":"2026-03","gasolina":6.468,"etanol":4.444,"etanol_pct_gasolina":68.7,"etanol_compensou":1,"gasolina_txt":"6,47","etanol_txt":"4,44","etanol_pct_gasolina_txt":"68,7"},{"mes":"2026-04","gasolina":6.623,"etanol":4.389,"etanol_pct_gasolina":66.3,"etanol_compensou":1,"gasolina_txt":"6,62","etanol_txt":"4,39","etanol_pct_gasolina_txt":"66,3"},{"mes":"2026-05","gasolina":6.454,"etanol":4.007,"etanol_pct_gasolina":62.1,"etanol_compensou":1,"gasolina_txt":"6,45","etanol_txt":"4,01","etanol_pct_gasolina_txt":"62,1"},{"mes":"2026-06","gasolina":6.45,"etanol":3.867,"etanol_pct_gasolina":60.0,"etanol_compensou":1,"gasolina_txt":"6,45","etanol_txt":"3,87","etanol_pct_gasolina_txt":"60,0"},{"mes":"2026-07","gasolina":6.44,"etanol":3.77,"etanol_pct_gasolina":58.5,"etanol_compensou":1,"gasolina_txt":"6,44","etanol_txt":"3,77","etanol_pct_gasolina_txt":"58,5"},{"mes":"2026-08","gasolina":6.391,"etanol":3.697,"etanol_pct_gasolina":57.8,"etanol_compensou":1,"gasolina_txt":"6,39","etanol_txt":"3,70","etanol_pct_gasolina_txt":"57,8"},{"mes":"2026-09","gasolina":6.389,"etanol":3.794,"etanol_pct_gasolina":59.4,"etanol_compensou":1,"gasolina_txt":"6,39","etanol_txt":"3,79","etanol_pct_gasolina_txt":"59,4"},{"mes":"2026-10","gasolina":6.407,"etanol":3.886,"etanol_pct_gasolina":60.7,"etanol_compensou":1,"gasolina_txt":"6,41","etanol_txt":"3,89","etanol_pct_gasolina_txt":"60,7"},{"mes":"2026-11","gasolina":6.436,"etanol":4.169,"etanol_pct_gasolina":64.8,"etanol_compensou":1,"gasolina_txt":"6,44","etanol_txt":"4,17","etanol_pct_gasolina_txt":"64,8"}],"Bragança Paulista":[{"mes":"2024-12","gasolina":5.927,"etanol":3.994,"etanol_pct_gasolina":67.4,"etanol_compensou":1.0,"gasolina_txt":"5,93","etanol_txt":"3,99","etanol_pct_gasolina_txt":"67,4"},{"mes":"2025-01","gasolina":5.943,"etanol":3.994,"etanol_pct_gasolina":67.2,"etanol_compensou":1.0,"gasolina_txt":"5,94","etanol_txt":"3,99","etanol_pct_gasolina_txt":"67,2"},{"mes":"2025-02","gasolina":6.148,"etanol":4.173,"etanol_pct_gasolina":67.9,"etanol_compensou":1.0,"gasolina_txt":"6,15","etanol_txt":"4,17","etanol_pct_gasolina_txt":"67,9"},{"mes":"2025-03","gasolina":6.102,"etanol":4.136,"etanol_pct_gasolina":67.8,"etanol_compensou":1.0,"gasolina_txt":"6,10","etanol_txt":"4,14","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-04","gasolina":6.13,"etanol":4.152,"etanol_pct_gasolina":67.7,"etanol_compensou":1.0,"gasolina_txt":"6,13","etanol_txt":"4,15","etanol_pct_gasolina_txt":"67,7"},{"mes":"2025-05","gasolina":6.168,"etanol":4.202,"etanol_pct_gasolina":68.1,"etanol_compensou":1.0,"gasolina_txt":"6,17","etanol_txt":"4,20","etanol_pct_gasolina_txt":"68,1"},{"mes":"2025-06","gasolina":5.962,"etanol":3.981,"etanol_pct_gasolina":66.8,"etanol_compensou":1.0,"gasolina_txt":"5,96","etanol_txt":"3,98","etanol_pct_gasolina_txt":"66,8"},{"mes":"2025-07","gasolina":5.969,"etanol":3.965,"etanol_pct_gasolina":66.4,"etanol_compensou":1.0,"gasolina_txt":"5,97","etanol_txt":"3,96","etanol_pct_gasolina_txt":"66,4"},{"mes":"2025-08","gasolina":6.0,"etanol":4.0,"etanol_pct_gasolina":66.7,"etanol_compensou":1.0,"gasolina_txt":"6,00","etanol_txt":"4,00","etanol_pct_gasolina_txt":"66,7"},{"mes":"2025-09","gasolina":null,"etanol":null,"etanol_pct_gasolina":null,"etanol_compensou":null,"gasolina_txt":null,"etanol_txt":null,"etanol_pct_gasolina_txt":null},{"mes":"2025-10","gasolina":null,"etanol":null,"etanol_pct_gasolina":null,"etanol_compensou":null,"gasolina_txt":null,"etanol_txt":null,"etanol_pct_gasolina_txt":null},{"mes":"2025-11","gasolina":6.025,"etanol":4.122,"etanol_pct_gasolina":68.4,"etanol_compensou":1.0,"gasolina_txt":"6,03","etanol_txt":"4,12","etanol_pct_gasolina_txt":"68,4"},{"mes":"2025-12","gasolina":5.99,"etanol":4.09,"etanol_pct_gasolina":68.3,"etanol_compensou":1.0,"gasolina_txt":"5,99","etanol_txt":"4,09","etanol_pct_gasolina_txt":"68,3"},{"mes":"2026-01","gasolina":null,"etanol":null,"etanol_pct_gasolina":null,"etanol_compensou":null,"gasolina_txt":null,"etanol_txt":null,"etanol_pct_gasolina_txt":null},{"mes":"2026-02","gasolina":null,"etanol":null,"etanol_pct_gasolina":null,"etanol_compensou":null,"gasolina_txt":null,"etanol_txt":null,"etanol_pct_gasolina_txt":null},{"mes":"2026-03","gasolina":6.696,"etanol":4.645,"etanol_pct_gasolina":69.4,"etanol_compensou":1.0,"gasolina_txt":"6,70","etanol_txt":"4,64","etanol_pct_gasolina_txt":"69,4"},{"mes":"2026-04","gasolina":6.672,"etanol":4.526,"etanol_pct_gasolina":67.8,"etanol_compensou":1.0,"gasolina_txt":"6,67","etanol_txt":"4,53","etanol_pct_gasolina_txt":"67,8"},{"mes":"2026-05","gasolina":6.47,"etanol":4.095,"etanol_pct_gasolina":63.3,"etanol_compensou":1.0,"gasolina_txt":"6,47","etanol_txt":"4,09","etanol_pct_gasolina_txt":"63,3"},{"mes":"2026-06","gasolina":6.451,"etanol":3.958,"etanol_pct_gasolina":61.4,"etanol_compensou":1.0,"gasolina_txt":"6,45","etanol_txt":"3,96","etanol_pct_gasolina_txt":"61,4"},{"mes":"2026-07","gasolina":6.398,"etanol":3.925,"etanol_pct_gasolina":61.3,"etanol_compensou":1.0,"gasolina_txt":"6,40","etanol_txt":"3,92","etanol_pct_gasolina_txt":"61,3"},{"mes":"2026-08","gasolina":6.376,"etanol":3.936,"etanol_pct_gasolina":61.7,"etanol_compensou":1.0,"gasolina_txt":"6,38","etanol_txt":"3,94","etanol_pct_gasolina_txt":"61,7"},{"mes":"2026-09","gasolina":6.402,"etanol":4.033,"etanol_pct_gasolina":63.0,"etanol_compensou":1.0,"gasolina_txt":"6,40","etanol_txt":"4,03","etanol_pct_gasolina_txt":"63,0"},{"mes":"2026-10","gasolina":6.364,"etanol":4.024,"etanol_pct_gasolina":63.2,"etanol_compensou":1.0,"gasolina_txt":"6,36","etanol_txt":"4,02","etanol_pct_gasolina_txt":"63,2"},{"mes":"2026-11","gasolina":6.349,"etanol":4.251,"etanol_pct_gasolina":67.0,"etanol_compensou":1.0,"gasolina_txt":"6,35","etanol_txt":"4,25","etanol_pct_gasolina_txt":"67,0"}],"Campinas":[{"mes":"2024-12","gasolina":5.986,"etanol":3.97,"etanol_pct_gasolina":66.3,"etanol_compensou":1,"gasolina_txt":"5,99","etanol_txt":"3,97","etanol_pct_gasolina_txt":"66,3"},{"mes":"2025-01","gasolina":5.998,"etanol":4.022,"etanol_pct_gasolina":67.1,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"4,02","etanol_pct_gasolina_txt":"67,1"},{"mes":"2025-02","gasolina":6.157,"etanol":4.178,"etanol_pct_gasolina":67.9,"etanol_compensou":1,"gasolina_txt":"6,16","etanol_txt":"4,18","etanol_pct_gasolina_txt":"67,9"},{"mes":"2025-03","gasolina":6.158,"etanol":4.182,"etanol_pct_gasolina":67.9,"etanol_compensou":1,"gasolina_txt":"6,16","etanol_txt":"4,18","etanol_pct_gasolina_txt":"67,9"},{"mes":"2025-04","gasolina":6.117,"etanol":4.137,"etanol_pct_gasolina":67.6,"etanol_compensou":1,"gasolina_txt":"6,12","etanol_txt":"4,14","etanol_pct_gasolina_txt":"67,6"},{"mes":"2025-05","gasolina":6.063,"etanol":4.074,"etanol_pct_gasolina":67.2,"etanol_compensou":1,"gasolina_txt":"6,06","etanol_txt":"4,07","etanol_pct_gasolina_txt":"67,2"},{"mes":"2025-06","gasolina":6.046,"etanol":4.043,"etanol_pct_gasolina":66.9,"etanol_compensou":1,"gasolina_txt":"6,05","etanol_txt":"4,04","etanol_pct_gasolina_txt":"66,9"},{"mes":"2025-07","gasolina":6.011,"etanol":3.988,"etanol_pct_gasolina":66.3,"etanol_compensou":1,"gasolina_txt":"6,01","etanol_txt":"3,99","etanol_pct_gasolina_txt":"66,3"},{"mes":"2025-08","gasolina":5.982,"etanol":3.981,"etanol_pct_gasolina":66.5,"etanol_compensou":1,"gasolina_txt":"5,98","etanol_txt":"3,98","etanol_pct_gasolina_txt":"66,5"},{"mes":"2025-09","gasolina":6.071,"etanol":4.105,"etanol_pct_gasolina":67.6,"etanol_compensou":1,"gasolina_txt":"6,07","etanol_txt":"4,11","etanol_pct_gasolina_txt":"67,6"},{"mes":"2025-10","gasolina":5.996,"etanol":4.063,"etanol_pct_gasolina":67.8,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"4,06","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-11","gasolina":6.015,"etanol":4.102,"etanol_pct_gasolina":68.2,"etanol_compensou":1,"gasolina_txt":"6,01","etanol_txt":"4,10","etanol_pct_gasolina_txt":"68,2"},{"mes":"2025-12","gasolina":6.03,"etanol":4.191,"etanol_pct_gasolina":69.5,"etanol_compensou":1,"gasolina_txt":"6,03","etanol_txt":"4,19","etanol_pct_gasolina_txt":"69,5"},{"mes":"2026-01","gasolina":6.158,"etanol":4.351,"etanol_pct_gasolina":70.7,"etanol_compensou":0,"gasolina_txt":"6,16","etanol_txt":"4,35","etanol_pct_gasolina_txt":"70,7"},{"mes":"2026-02","gasolina":6.164,"etanol":4.442,"etanol_pct_gasolina":72.1,"etanol_compensou":0,"gasolina_txt":"6,16","etanol_txt":"4,44","etanol_pct_gasolina_txt":"72,1"},{"mes":"2026-03","gasolina":6.447,"etanol":4.49,"etanol_pct_gasolina":69.6,"etanol_compensou":1,"gasolina_txt":"6,45","etanol_txt":"4,49","etanol_pct_gasolina_txt":"69,6"},{"mes":"2026-04","gasolina":6.584,"etanol":4.371,"etanol_pct_gasolina":66.4,"etanol_compensou":1,"gasolina_txt":"6,58","etanol_txt":"4,37","etanol_pct_gasolina_txt":"66,4"},{"mes":"2026-05","gasolina":6.466,"etanol":4.079,"etanol_pct_gasolina":63.1,"etanol_compensou":1,"gasolina_txt":"6,47","etanol_txt":"4,08","etanol_pct_gasolina_txt":"63,1"},{"mes":"2026-06","gasolina":6.374,"etanol":3.821,"etanol_pct_gasolina":59.9,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"3,82","etanol_pct_gasolina_txt":"59,9"},{"mes":"2026-07","gasolina":6.385,"etanol":3.783,"etanol_pct_gasolina":59.3,"etanol_compensou":1,"gasolina_txt":"6,38","etanol_txt":"3,78","etanol_pct_gasolina_txt":"59,3"},{"mes":"2026-08","gasolina":6.342,"etanol":3.697,"etanol_pct_gasolina":58.3,"etanol_compensou":1,"gasolina_txt":"6,34","etanol_txt":"3,70","etanol_pct_gasolina_txt":"58,3"},{"mes":"2026-09","gasolina":6.33,"etanol":3.831,"etanol_pct_gasolina":60.5,"etanol_compensou":1,"gasolina_txt":"6,33","etanol_txt":"3,83","etanol_pct_gasolina_txt":"60,5"},{"mes":"2026-10","gasolina":6.369,"etanol":3.942,"etanol_pct_gasolina":61.9,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"3,94","etanol_pct_gasolina_txt":"61,9"},{"mes":"2026-11","gasolina":6.414,"etanol":4.14,"etanol_pct_gasolina":64.5,"etanol_compensou":1,"gasolina_txt":"6,41","etanol_txt":"4,14","etanol_pct_gasolina_txt":"64,5"}],"Hortolândia":[{"mes":"2024-12","gasolina":5.866,"etanol":3.89,"etanol_pct_gasolina":66.3,"etanol_compensou":1,"gasolina_txt":"5,87","etanol_txt":"3,89","etanol_pct_gasolina_txt":"66,3"},{"mes":"2025-01","gasolina":5.898,"etanol":3.951,"etanol_pct_gasolina":67.0,"etanol_compensou":1,"gasolina_txt":"5,90","etanol_txt":"3,95","etanol_pct_gasolina_txt":"67,0"},{"mes":"2025-02","gasolina":6.061,"etanol":4.119,"etanol_pct_gasolina":68.0,"etanol_compensou":1,"gasolina_txt":"6,06","etanol_txt":"4,12","etanol_pct_gasolina_txt":"68,0"},{"mes":"2025-03","gasolina":6.074,"etanol":4.134,"etanol_pct_gasolina":68.1,"etanol_compensou":1,"gasolina_txt":"6,07","etanol_txt":"4,13","etanol_pct_gasolina_txt":"68,1"},{"mes":"2025-04","gasolina":6.031,"etanol":4.083,"etanol_pct_gasolina":67.7,"etanol_compensou":1,"gasolina_txt":"6,03","etanol_txt":"4,08","etanol_pct_gasolina_txt":"67,7"},{"mes":"2025-05","gasolina":6.028,"etanol":4.085,"etanol_pct_gasolina":67.8,"etanol_compensou":1,"gasolina_txt":"6,03","etanol_txt":"4,08","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-06","gasolina":6.015,"etanol":4.036,"etanol_pct_gasolina":67.1,"etanol_compensou":1,"gasolina_txt":"6,01","etanol_txt":"4,04","etanol_pct_gasolina_txt":"67,1"},{"mes":"2025-07","gasolina":5.903,"etanol":3.915,"etanol_pct_gasolina":66.3,"etanol_compensou":1,"gasolina_txt":"5,90","etanol_txt":"3,92","etanol_pct_gasolina_txt":"66,3"},{"mes":"2025-08","gasolina":5.831,"etanol":3.854,"etanol_pct_gasolina":66.1,"etanol_compensou":1,"gasolina_txt":"5,83","etanol_txt":"3,85","etanol_pct_gasolina_txt":"66,1"},{"mes":"2025-09","gasolina":5.912,"etanol":3.938,"etanol_pct_gasolina":66.6,"etanol_compensou":1,"gasolina_txt":"5,91","etanol_txt":"3,94","etanol_pct_gasolina_txt":"66,6"},{"mes":"2025-10","gasolina":5.925,"etanol":3.966,"etanol_pct_gasolina":66.9,"etanol_compensou":1,"gasolina_txt":"5,92","etanol_txt":"3,97","etanol_pct_gasolina_txt":"66,9"},{"mes":"2025-11","gasolina":5.959,"etanol":4.029,"etanol_pct_gasolina":67.6,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,03","etanol_pct_gasolina_txt":"67,6"},{"mes":"2025-12","gasolina":5.95,"etanol":4.088,"etanol_pct_gasolina":68.7,"etanol_compensou":1,"gasolina_txt":"5,95","etanol_txt":"4,09","etanol_pct_gasolina_txt":"68,7"},{"mes":"2026-01","gasolina":6.095,"etanol":4.318,"etanol_pct_gasolina":70.9,"etanol_compensou":0,"gasolina_txt":"6,09","etanol_txt":"4,32","etanol_pct_gasolina_txt":"70,9"},{"mes":"2026-02","gasolina":6.061,"etanol":4.344,"etanol_pct_gasolina":71.7,"etanol_compensou":0,"gasolina_txt":"6,06","etanol_txt":"4,34","etanol_pct_gasolina_txt":"71,7"},{"mes":"2026-03","gasolina":6.308,"etanol":4.416,"etanol_pct_gasolina":70.0,"etanol_compensou":0,"gasolina_txt":"6,31","etanol_txt":"4,42","etanol_pct_gasolina_txt":"70,0"},{"mes":"2026-04","gasolina":6.511,"etanol":4.41,"etanol_pct_gasolina":67.7,"etanol_compensou":1,"gasolina_txt":"6,51","etanol_txt":"4,41","etanol_pct_gasolina_txt":"67,7"},{"mes":"2026-05","gasolina":6.374,"etanol":4.091,"etanol_pct_gasolina":64.2,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"4,09","etanol_pct_gasolina_txt":"64,2"},{"mes":"2026-06","gasolina":6.325,"etanol":3.906,"etanol_pct_gasolina":61.7,"etanol_compensou":1,"gasolina_txt":"6,33","etanol_txt":"3,91","etanol_pct_gasolina_txt":"61,7"},{"mes":"2026-07","gasolina":6.317,"etanol":3.839,"etanol_pct_gasolina":60.8,"etanol_compensou":1,"gasolina_txt":"6,32","etanol_txt":"3,84","etanol_pct_gasolina_txt":"60,8"},{"mes":"2026-08","gasolina":6.346,"etanol":3.763,"etanol_pct_gasolina":59.3,"etanol_compensou":1,"gasolina_txt":"6,35","etanol_txt":"3,76","etanol_pct_gasolina_txt":"59,3"},{"mes":"2026-09","gasolina":6.279,"etanol":3.752,"etanol_pct_gasolina":59.8,"etanol_compensou":1,"gasolina_txt":"6,28","etanol_txt":"3,75","etanol_pct_gasolina_txt":"59,8"},{"mes":"2026-10","gasolina":6.336,"etanol":3.895,"etanol_pct_gasolina":61.5,"etanol_compensou":1,"gasolina_txt":"6,34","etanol_txt":"3,90","etanol_pct_gasolina_txt":"61,5"},{"mes":"2026-11","gasolina":6.362,"etanol":4.013,"etanol_pct_gasolina":63.1,"etanol_compensou":1,"gasolina_txt":"6,36","etanol_txt":"4,01","etanol_pct_gasolina_txt":"63,1"}],"Indaiatuba":[{"mes":"2024-12","gasolina":5.965,"etanol":4.002,"etanol_pct_gasolina":67.1,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,00","etanol_pct_gasolina_txt":"67,1"},{"mes":"2025-01","gasolina":5.995,"etanol":4.057,"etanol_pct_gasolina":67.7,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"4,06","etanol_pct_gasolina_txt":"67,7"},{"mes":"2025-02","gasolina":6.143,"etanol":4.188,"etanol_pct_gasolina":68.2,"etanol_compensou":1,"gasolina_txt":"6,14","etanol_txt":"4,19","etanol_pct_gasolina_txt":"68,2"},{"mes":"2025-03","gasolina":6.126,"etanol":4.186,"etanol_pct_gasolina":68.3,"etanol_compensou":1,"gasolina_txt":"6,13","etanol_txt":"4,19","etanol_pct_gasolina_txt":"68,3"},{"mes":"2025-04","gasolina":6.075,"etanol":4.108,"etanol_pct_gasolina":67.6,"etanol_compensou":1,"gasolina_txt":"6,08","etanol_txt":"4,11","etanol_pct_gasolina_txt":"67,6"},{"mes":"2025-05","gasolina":6.046,"etanol":4.09,"etanol_pct_gasolina":67.7,"etanol_compensou":1,"gasolina_txt":"6,05","etanol_txt":"4,09","etanol_pct_gasolina_txt":"67,7"},{"mes":"2025-06","gasolina":6.008,"etanol":3.994,"etanol_pct_gasolina":66.5,"etanol_compensou":1,"gasolina_txt":"6,01","etanol_txt":"3,99","etanol_pct_gasolina_txt":"66,5"},{"mes":"2025-07","gasolina":5.941,"etanol":3.917,"etanol_pct_gasolina":65.9,"etanol_compensou":1,"gasolina_txt":"5,94","etanol_txt":"3,92","etanol_pct_gasolina_txt":"65,9"},{"mes":"2025-08","gasolina":6.001,"etanol":4.016,"etanol_pct_gasolina":66.9,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"4,02","etanol_pct_gasolina_txt":"66,9"},{"mes":"2025-09","gasolina":6.025,"etanol":4.098,"etanol_pct_gasolina":68.0,"etanol_compensou":1,"gasolina_txt":"6,03","etanol_txt":"4,10","etanol_pct_gasolina_txt":"68,0"},{"mes":"2025-10","gasolina":6.068,"etanol":4.124,"etanol_pct_gasolina":68.0,"etanol_compensou":1,"gasolina_txt":"6,07","etanol_txt":"4,12","etanol_pct_gasolina_txt":"68,0"},{"mes":"2025-11","gasolina":6.033,"etanol":4.11,"etanol_pct_gasolina":68.1,"etanol_compensou":1,"gasolina_txt":"6,03","etanol_txt":"4,11","etanol_pct_gasolina_txt":"68,1"},{"mes":"2025-12","gasolina":6.06,"etanol":4.222,"etanol_pct_gasolina":69.7,"etanol_compensou":1,"gasolina_txt":"6,06","etanol_txt":"4,22","etanol_pct_gasolina_txt":"69,7"},{"mes":"2026-01","gasolina":6.203,"etanol":4.407,"etanol_pct_gasolina":71.0,"etanol_compensou":0,"gasolina_txt":"6,20","etanol_txt":"4,41","etanol_pct_gasolina_txt":"71,0"},{"mes":"2026-02","gasolina":6.159,"etanol":4.45,"etanol_pct_gasolina":72.3,"etanol_compensou":0,"gasolina_txt":"6,16","etanol_txt":"4,45","etanol_pct_gasolina_txt":"72,3"},{"mes":"2026-03","gasolina":6.437,"etanol":4.484,"etanol_pct_gasolina":69.7,"etanol_compensou":1,"gasolina_txt":"6,44","etanol_txt":"4,48","etanol_pct_gasolina_txt":"69,7"},{"mes":"2026-04","gasolina":6.543,"etanol":4.422,"etanol_pct_gasolina":67.6,"etanol_compensou":1,"gasolina_txt":"6,54","etanol_txt":"4,42","etanol_pct_gasolina_txt":"67,6"},{"mes":"2026-05","gasolina":6.364,"etanol":3.898,"etanol_pct_gasolina":61.3,"etanol_compensou":1,"gasolina_txt":"6,36","etanol_txt":"3,90","etanol_pct_gasolina_txt":"61,3"},{"mes":"2026-06","gasolina":6.313,"etanol":3.765,"etanol_pct_gasolina":59.6,"etanol_compensou":1,"gasolina_txt":"6,31","etanol_txt":"3,77","etanol_pct_gasolina_txt":"59,6"},{"mes":"2026-07","gasolina":6.338,"etanol":3.694,"etanol_pct_gasolina":58.3,"etanol_compensou":1,"gasolina_txt":"6,34","etanol_txt":"3,69","etanol_pct_gasolina_txt":"58,3"},{"mes":"2026-08","gasolina":6.195,"etanol":3.449,"etanol_pct_gasolina":55.7,"etanol_compensou":1,"gasolina_txt":"6,20","etanol_txt":"3,45","etanol_pct_gasolina_txt":"55,7"},{"mes":"2026-09","gasolina":6.34,"etanol":3.792,"etanol_pct_gasolina":59.8,"etanol_compensou":1,"gasolina_txt":"6,34","etanol_txt":"3,79","etanol_pct_gasolina_txt":"59,8"},{"mes":"2026-10","gasolina":6.34,"etanol":3.897,"etanol_pct_gasolina":61.5,"etanol_compensou":1,"gasolina_txt":"6,34","etanol_txt":"3,90","etanol_pct_gasolina_txt":"61,5"},{"mes":"2026-11","gasolina":6.287,"etanol":4.042,"etanol_pct_gasolina":64.3,"etanol_compensou":1,"gasolina_txt":"6,29","etanol_txt":"4,04","etanol_pct_gasolina_txt":"64,3"}],"Jundiaí":[{"mes":"2024-12","gasolina":5.9,"etanol":3.964,"etanol_pct_gasolina":67.2,"etanol_compensou":1,"gasolina_txt":"5,90","etanol_txt":"3,96","etanol_pct_gasolina_txt":"67,2"},{"mes":"2025-01","gasolina":5.955,"etanol":4.041,"etanol_pct_gasolina":67.9,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,04","etanol_pct_gasolina_txt":"67,9"},{"mes":"2025-02","gasolina":6.105,"etanol":4.193,"etanol_pct_gasolina":68.7,"etanol_compensou":1,"gasolina_txt":"6,11","etanol_txt":"4,19","etanol_pct_gasolina_txt":"68,7"},{"mes":"2025-03","gasolina":6.084,"etanol":4.176,"etanol_pct_gasolina":68.6,"etanol_compensou":1,"gasolina_txt":"6,08","etanol_txt":"4,18","etanol_pct_gasolina_txt":"68,6"},{"mes":"2025-04","gasolina":6.061,"etanol":4.136,"etanol_pct_gasolina":68.2,"etanol_compensou":1,"gasolina_txt":"6,06","etanol_txt":"4,14","etanol_pct_gasolina_txt":"68,2"},{"mes":"2025-05","gasolina":6.067,"etanol":4.143,"etanol_pct_gasolina":68.3,"etanol_compensou":1,"gasolina_txt":"6,07","etanol_txt":"4,14","etanol_pct_gasolina_txt":"68,3"},{"mes":"2025-06","gasolina":5.981,"etanol":4.026,"etanol_pct_gasolina":67.3,"etanol_compensou":1,"gasolina_txt":"5,98","etanol_txt":"4,03","etanol_pct_gasolina_txt":"67,3"},{"mes":"2025-07","gasolina":5.965,"etanol":3.981,"etanol_pct_gasolina":66.7,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"3,98","etanol_pct_gasolina_txt":"66,7"},{"mes":"2025-08","gasolina":5.963,"etanol":3.985,"etanol_pct_gasolina":66.8,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"3,98","etanol_pct_gasolina_txt":"66,8"},{"mes":"2025-09","gasolina":5.956,"etanol":4.077,"etanol_pct_gasolina":68.4,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,08","etanol_pct_gasolina_txt":"68,4"},{"mes":"2025-10","gasolina":5.966,"etanol":4.099,"etanol_pct_gasolina":68.7,"etanol_compensou":1,"gasolina_txt":"5,97","etanol_txt":"4,10","etanol_pct_gasolina_txt":"68,7"},{"mes":"2025-11","gasolina":5.97,"etanol":4.133,"etanol_pct_gasolina":69.2,"etanol_compensou":1,"gasolina_txt":"5,97","etanol_txt":"4,13","etanol_pct_gasolina_txt":"69,2"},{"mes":"2025-12","gasolina":6.05,"etanol":4.269,"etanol_pct_gasolina":70.6,"etanol_compensou":0,"gasolina_txt":"6,05","etanol_txt":"4,27","etanol_pct_gasolina_txt":"70,6"},{"mes":"2026-01","gasolina":6.08,"etanol":4.382,"etanol_pct_gasolina":72.1,"etanol_compensou":0,"gasolina_txt":"6,08","etanol_txt":"4,38","etanol_pct_gasolina_txt":"72,1"},{"mes":"2026-02","gasolina":6.153,"etanol":4.514,"etanol_pct_gasolina":73.4,"etanol_compensou":0,"gasolina_txt":"6,15","etanol_txt":"4,51","etanol_pct_gasolina_txt":"73,4"},{"mes":"2026-03","gasolina":6.514,"etanol":4.556,"etanol_pct_gasolina":69.9,"etanol_compensou":1,"gasolina_txt":"6,51","etanol_txt":"4,56","etanol_pct_gasolina_txt":"69,9"},{"mes":"2026-04","gasolina":6.631,"etanol":4.458,"etanol_pct_gasolina":67.2,"etanol_compensou":1,"gasolina_txt":"6,63","etanol_txt":"4,46","etanol_pct_gasolina_txt":"67,2"},{"mes":"2026-05","gasolina":6.525,"etanol":4.114,"etanol_pct_gasolina":63.0,"etanol_compensou":1,"gasolina_txt":"6,53","etanol_txt":"4,11","etanol_pct_gasolina_txt":"63,0"},{"mes":"2026-06","gasolina":6.513,"etanol":4.002,"etanol_pct_gasolina":61.4,"etanol_compensou":1,"gasolina_txt":"6,51","etanol_txt":"4,00","etanol_pct_gasolina_txt":"61,4"},{"mes":"2026-07","gasolina":6.457,"etanol":3.874,"etanol_pct_gasolina":60.0,"etanol_compensou":1,"gasolina_txt":"6,46","etanol_txt":"3,87","etanol_pct_gasolina_txt":"60,0"},{"mes":"2026-08","gasolina":6.442,"etanol":3.826,"etanol_pct_gasolina":59.4,"etanol_compensou":1,"gasolina_txt":"6,44","etanol_txt":"3,83","etanol_pct_gasolina_txt":"59,4"},{"mes":"2026-09","gasolina":6.374,"etanol":3.907,"etanol_pct_gasolina":61.3,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"3,91","etanol_pct_gasolina_txt":"61,3"},{"mes":"2026-10","gasolina":6.367,"etanol":4.008,"etanol_pct_gasolina":62.9,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"4,01","etanol_pct_gasolina_txt":"62,9"},{"mes":"2026-11","gasolina":6.316,"etanol":4.17,"etanol_pct_gasolina":66.0,"etanol_compensou":1,"gasolina_txt":"6,32","etanol_txt":"4,17","etanol_pct_gasolina_txt":"66,0"}],"Paulínia":[{"mes":"2024-12","gasolina":5.984,"etanol":3.914,"etanol_pct_gasolina":65.4,"etanol_compensou":1.0,"gasolina_txt":"5,98","etanol_txt":"3,91","etanol_pct_gasolina_txt":"65,4"},{"mes":"2025-01","gasolina":5.961,"etanol":3.936,"etanol_pct_gasolina":66.0,"etanol_compensou":1.0,"gasolina_txt":"5,96","etanol_txt":"3,94","etanol_pct_gasolina_txt":"66,0"},{"mes":"2025-02","gasolina":null,"etanol":null,"etanol_pct_gasolina":null,"etanol_compensou":null,"gasolina_txt":null,"etanol_txt":null,"etanol_pct_gasolina_txt":null},{"mes":"2025-03","gasolina":6.065,"etanol":4.092,"etanol_pct_gasolina":67.5,"etanol_compensou":1.0,"gasolina_txt":"6,07","etanol_txt":"4,09","etanol_pct_gasolina_txt":"67,5"},{"mes":"2025-04","gasolina":6.075,"etanol":4.071,"etanol_pct_gasolina":67.0,"etanol_compensou":1.0,"gasolina_txt":"6,08","etanol_txt":"4,07","etanol_pct_gasolina_txt":"67,0"},{"mes":"2025-05","gasolina":6.04,"etanol":3.976,"etanol_pct_gasolina":65.8,"etanol_compensou":1.0,"gasolina_txt":"6,04","etanol_txt":"3,98","etanol_pct_gasolina_txt":"65,8"},{"mes":"2025-06","gasolina":5.968,"etanol":3.932,"etanol_pct_gasolina":65.9,"etanol_compensou":1.0,"gasolina_txt":"5,97","etanol_txt":"3,93","etanol_pct_gasolina_txt":"65,9"},{"mes":"2025-07","gasolina":5.944,"etanol":3.894,"etanol_pct_gasolina":65.5,"etanol_compensou":1.0,"gasolina_txt":"5,94","etanol_txt":"3,89","etanol_pct_gasolina_txt":"65,5"},{"mes":"2025-08","gasolina":5.908,"etanol":3.898,"etanol_pct_gasolina":66.0,"etanol_compensou":1.0,"gasolina_txt":"5,91","etanol_txt":"3,90","etanol_pct_gasolina_txt":"66,0"},{"mes":"2025-09","gasolina":5.987,"etanol":4.059,"etanol_pct_gasolina":67.8,"etanol_compensou":1.0,"gasolina_txt":"5,99","etanol_txt":"4,06","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-10","gasolina":5.929,"etanol":3.966,"etanol_pct_gasolina":66.9,"etanol_compensou":1.0,"gasolina_txt":"5,93","etanol_txt":"3,97","etanol_pct_gasolina_txt":"66,9"},{"mes":"2025-11","gasolina":5.954,"etanol":4.034,"etanol_pct_gasolina":67.8,"etanol_compensou":1.0,"gasolina_txt":"5,95","etanol_txt":"4,03","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-12","gasolina":5.98,"etanol":4.093,"etanol_pct_gasolina":68.5,"etanol_compensou":1.0,"gasolina_txt":"5,98","etanol_txt":"4,09","etanol_pct_gasolina_txt":"68,5"},{"mes":"2026-01","gasolina":6.048,"etanol":4.29,"etanol_pct_gasolina":70.9,"etanol_compensou":0.0,"gasolina_txt":"6,05","etanol_txt":"4,29","etanol_pct_gasolina_txt":"70,9"},{"mes":"2026-02","gasolina":6.03,"etanol":4.33,"etanol_pct_gasolina":71.8,"etanol_compensou":0.0,"gasolina_txt":"6,03","etanol_txt":"4,33","etanol_pct_gasolina_txt":"71,8"},{"mes":"2026-03","gasolina":6.343,"etanol":4.338,"etanol_pct_gasolina":68.4,"etanol_compensou":1.0,"gasolina_txt":"6,34","etanol_txt":"4,34","etanol_pct_gasolina_txt":"68,4"},{"mes":"2026-04","gasolina":6.446,"etanol":4.269,"etanol_pct_gasolina":66.2,"etanol_compensou":1.0,"gasolina_txt":"6,45","etanol_txt":"4,27","etanol_pct_gasolina_txt":"66,2"},{"mes":"2026-05","gasolina":6.262,"etanol":3.884,"etanol_pct_gasolina":62.0,"etanol_compensou":1.0,"gasolina_txt":"6,26","etanol_txt":"3,88","etanol_pct_gasolina_txt":"62,0"},{"mes":"2026-06","gasolina":6.265,"etanol":3.778,"etanol_pct_gasolina":60.3,"etanol_compensou":1.0,"gasolina_txt":"6,26","etanol_txt":"3,78","etanol_pct_gasolina_txt":"60,3"},{"mes":"2026-07","gasolina":6.24,"etanol":3.658,"etanol_pct_gasolina":58.6,"etanol_compensou":1.0,"gasolina_txt":"6,24","etanol_txt":"3,66","etanol_pct_gasolina_txt":"58,6"},{"mes":"2026-08","gasolina":6.226,"etanol":3.563,"etanol_pct_gasolina":57.2,"etanol_compensou":1.0,"gasolina_txt":"6,23","etanol_txt":"3,56","etanol_pct_gasolina_txt":"57,2"},{"mes":"2026-09","gasolina":6.187,"etanol":3.66,"etanol_pct_gasolina":59.2,"etanol_compensou":1.0,"gasolina_txt":"6,19","etanol_txt":"3,66","etanol_pct_gasolina_txt":"59,2"},{"mes":"2026-10","gasolina":6.202,"etanol":3.775,"etanol_pct_gasolina":60.9,"etanol_compensou":1.0,"gasolina_txt":"6,20","etanol_txt":"3,77","etanol_pct_gasolina_txt":"60,9"},{"mes":"2026-11","gasolina":6.223,"etanol":4.014,"etanol_pct_gasolina":64.5,"etanol_compensou":1.0,"gasolina_txt":"6,22","etanol_txt":"4,01","etanol_pct_gasolina_txt":"64,5"}],"Sumaré":[{"mes":"2024-12","gasolina":5.842,"etanol":3.861,"etanol_pct_gasolina":66.1,"etanol_compensou":1,"gasolina_txt":"5,84","etanol_txt":"3,86","etanol_pct_gasolina_txt":"66,1"},{"mes":"2025-01","gasolina":5.897,"etanol":3.939,"etanol_pct_gasolina":66.8,"etanol_compensou":1,"gasolina_txt":"5,90","etanol_txt":"3,94","etanol_pct_gasolina_txt":"66,8"},{"mes":"2025-02","gasolina":6.015,"etanol":4.096,"etanol_pct_gasolina":68.1,"etanol_compensou":1,"gasolina_txt":"6,01","etanol_txt":"4,10","etanol_pct_gasolina_txt":"68,1"},{"mes":"2025-03","gasolina":5.996,"etanol":4.084,"etanol_pct_gasolina":68.1,"etanol_compensou":1,"gasolina_txt":"6,00","etanol_txt":"4,08","etanol_pct_gasolina_txt":"68,1"},{"mes":"2025-04","gasolina":6.017,"etanol":4.062,"etanol_pct_gasolina":67.5,"etanol_compensou":1,"gasolina_txt":"6,02","etanol_txt":"4,06","etanol_pct_gasolina_txt":"67,5"},{"mes":"2025-05","gasolina":5.963,"etanol":4.037,"etanol_pct_gasolina":67.7,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,04","etanol_pct_gasolina_txt":"67,7"},{"mes":"2025-06","gasolina":5.933,"etanol":3.99,"etanol_pct_gasolina":67.2,"etanol_compensou":1,"gasolina_txt":"5,93","etanol_txt":"3,99","etanol_pct_gasolina_txt":"67,2"},{"mes":"2025-07","gasolina":5.951,"etanol":3.991,"etanol_pct_gasolina":67.1,"etanol_compensou":1,"gasolina_txt":"5,95","etanol_txt":"3,99","etanol_pct_gasolina_txt":"67,1"},{"mes":"2025-08","gasolina":5.894,"etanol":3.944,"etanol_pct_gasolina":66.9,"etanol_compensou":1,"gasolina_txt":"5,89","etanol_txt":"3,94","etanol_pct_gasolina_txt":"66,9"},{"mes":"2025-09","gasolina":5.922,"etanol":4.009,"etanol_pct_gasolina":67.7,"etanol_compensou":1,"gasolina_txt":"5,92","etanol_txt":"4,01","etanol_pct_gasolina_txt":"67,7"},{"mes":"2025-10","gasolina":5.945,"etanol":4.034,"etanol_pct_gasolina":67.9,"etanol_compensou":1,"gasolina_txt":"5,95","etanol_txt":"4,03","etanol_pct_gasolina_txt":"67,9"},{"mes":"2025-11","gasolina":5.961,"etanol":4.051,"etanol_pct_gasolina":68.0,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,05","etanol_pct_gasolina_txt":"68,0"},{"mes":"2025-12","gasolina":5.984,"etanol":4.128,"etanol_pct_gasolina":69.0,"etanol_compensou":1,"gasolina_txt":"5,98","etanol_txt":"4,13","etanol_pct_gasolina_txt":"69,0"},{"mes":"2026-01","gasolina":6.099,"etanol":4.325,"etanol_pct_gasolina":70.9,"etanol_compensou":0,"gasolina_txt":"6,10","etanol_txt":"4,33","etanol_pct_gasolina_txt":"70,9"},{"mes":"2026-02","gasolina":6.076,"etanol":4.362,"etanol_pct_gasolina":71.8,"etanol_compensou":0,"gasolina_txt":"6,08","etanol_txt":"4,36","etanol_pct_gasolina_txt":"71,8"},{"mes":"2026-03","gasolina":6.374,"etanol":4.439,"etanol_pct_gasolina":69.6,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"4,44","etanol_pct_gasolina_txt":"69,6"},{"mes":"2026-04","gasolina":6.529,"etanol":4.355,"etanol_pct_gasolina":66.7,"etanol_compensou":1,"gasolina_txt":"6,53","etanol_txt":"4,36","etanol_pct_gasolina_txt":"66,7"},{"mes":"2026-05","gasolina":6.38,"etanol":4.011,"etanol_pct_gasolina":62.9,"etanol_compensou":1,"gasolina_txt":"6,38","etanol_txt":"4,01","etanol_pct_gasolina_txt":"62,9"},{"mes":"2026-06","gasolina":6.326,"etanol":3.8,"etanol_pct_gasolina":60.1,"etanol_compensou":1,"gasolina_txt":"6,33","etanol_txt":"3,80","etanol_pct_gasolina_txt":"60,1"},{"mes":"2026-07","gasolina":6.283,"etanol":3.666,"etanol_pct_gasolina":58.3,"etanol_compensou":1,"gasolina_txt":"6,28","etanol_txt":"3,67","etanol_pct_gasolina_txt":"58,3"},{"mes":"2026-08","gasolina":6.283,"etanol":3.616,"etanol_pct_gasolina":57.6,"etanol_compensou":1,"gasolina_txt":"6,28","etanol_txt":"3,62","etanol_pct_gasolina_txt":"57,6"},{"mes":"2026-09","gasolina":6.295,"etanol":3.795,"etanol_pct_gasolina":60.3,"etanol_compensou":1,"gasolina_txt":"6,29","etanol_txt":"3,79","etanol_pct_gasolina_txt":"60,3"},{"mes":"2026-10","gasolina":6.313,"etanol":3.859,"etanol_pct_gasolina":61.1,"etanol_compensou":1,"gasolina_txt":"6,31","etanol_txt":"3,86","etanol_pct_gasolina_txt":"61,1"},{"mes":"2026-11","gasolina":6.23,"etanol":3.943,"etanol_pct_gasolina":63.3,"etanol_compensou":1,"gasolina_txt":"6,23","etanol_txt":"3,94","etanol_pct_gasolina_txt":"63,3"}],"Valinhos":[{"mes":"2024-12","gasolina":5.906,"etanol":3.816,"etanol_pct_gasolina":64.6,"etanol_compensou":1,"gasolina_txt":"5,91","etanol_txt":"3,82","etanol_pct_gasolina_txt":"64,6"},{"mes":"2025-01","gasolina":5.958,"etanol":3.967,"etanol_pct_gasolina":66.6,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"3,97","etanol_pct_gasolina_txt":"66,6"},{"mes":"2025-02","gasolina":6.087,"etanol":4.108,"etanol_pct_gasolina":67.5,"etanol_compensou":1,"gasolina_txt":"6,09","etanol_txt":"4,11","etanol_pct_gasolina_txt":"67,5"},{"mes":"2025-03","gasolina":6.163,"etanol":4.13,"etanol_pct_gasolina":67.0,"etanol_compensou":1,"gasolina_txt":"6,16","etanol_txt":"4,13","etanol_pct_gasolina_txt":"67,0"},{"mes":"2025-04","gasolina":6.152,"etanol":4.086,"etanol_pct_gasolina":66.4,"etanol_compensou":1,"gasolina_txt":"6,15","etanol_txt":"4,09","etanol_pct_gasolina_txt":"66,4"},{"mes":"2025-05","gasolina":6.106,"etanol":4.121,"etanol_pct_gasolina":67.5,"etanol_compensou":1,"gasolina_txt":"6,11","etanol_txt":"4,12","etanol_pct_gasolina_txt":"67,5"},{"mes":"2025-06","gasolina":6.15,"etanol":4.026,"etanol_pct_gasolina":65.5,"etanol_compensou":1,"gasolina_txt":"6,15","etanol_txt":"4,03","etanol_pct_gasolina_txt":"65,5"},{"mes":"2025-07","gasolina":6.117,"etanol":3.96,"etanol_pct_gasolina":64.7,"etanol_compensou":1,"gasolina_txt":"6,12","etanol_txt":"3,96","etanol_pct_gasolina_txt":"64,7"},{"mes":"2025-08","gasolina":6.124,"etanol":3.983,"etanol_pct_gasolina":65.0,"etanol_compensou":1,"gasolina_txt":"6,12","etanol_txt":"3,98","etanol_pct_gasolina_txt":"65,0"},{"mes":"2025-09","gasolina":6.141,"etanol":4.06,"etanol_pct_gasolina":66.1,"etanol_compensou":1,"gasolina_txt":"6,14","etanol_txt":"4,06","etanol_pct_gasolina_txt":"66,1"},{"mes":"2025-10","gasolina":6.116,"etanol":4.091,"etanol_pct_gasolina":66.9,"etanol_compensou":1,"gasolina_txt":"6,12","etanol_txt":"4,09","etanol_pct_gasolina_txt":"66,9"},{"mes":"2025-11","gasolina":6.09,"etanol":4.073,"etanol_pct_gasolina":66.9,"etanol_compensou":1,"gasolina_txt":"6,09","etanol_txt":"4,07","etanol_pct_gasolina_txt":"66,9"},{"mes":"2025-12","gasolina":6.142,"etanol":4.225,"etanol_pct_gasolina":68.8,"etanol_compensou":1,"gasolina_txt":"6,14","etanol_txt":"4,22","etanol_pct_gasolina_txt":"68,8"},{"mes":"2026-01","gasolina":6.225,"etanol":4.389,"etanol_pct_gasolina":70.5,"etanol_compensou":0,"gasolina_txt":"6,22","etanol_txt":"4,39","etanol_pct_gasolina_txt":"70,5"},{"mes":"2026-02","gasolina":6.217,"etanol":4.43,"etanol_pct_gasolina":71.3,"etanol_compensou":0,"gasolina_txt":"6,22","etanol_txt":"4,43","etanol_pct_gasolina_txt":"71,3"},{"mes":"2026-03","gasolina":6.405,"etanol":4.565,"etanol_pct_gasolina":71.3,"etanol_compensou":0,"gasolina_txt":"6,41","etanol_txt":"4,57","etanol_pct_gasolina_txt":"71,3"},{"mes":"2026-04","gasolina":6.463,"etanol":4.291,"etanol_pct_gasolina":66.4,"etanol_compensou":1,"gasolina_txt":"6,46","etanol_txt":"4,29","etanol_pct_gasolina_txt":"66,4"},{"mes":"2026-05","gasolina":6.363,"etanol":3.97,"etanol_pct_gasolina":62.4,"etanol_compensou":1,"gasolina_txt":"6,36","etanol_txt":"3,97","etanol_pct_gasolina_txt":"62,4"},{"mes":"2026-06","gasolina":6.444,"etanol":3.866,"etanol_pct_gasolina":60.0,"etanol_compensou":1,"gasolina_txt":"6,44","etanol_txt":"3,87","etanol_pct_gasolina_txt":"60,0"},{"mes":"2026-07","gasolina":6.377,"etanol":3.694,"etanol_pct_gasolina":57.9,"etanol_compensou":1,"gasolina_txt":"6,38","etanol_txt":"3,69","etanol_pct_gasolina_txt":"57,9"},{"mes":"2026-08","gasolina":6.35,"etanol":3.556,"etanol_pct_gasolina":56.0,"etanol_compensou":1,"gasolina_txt":"6,35","etanol_txt":"3,56","etanol_pct_gasolina_txt":"56,0"},{"mes":"2026-09","gasolina":6.371,"etanol":3.814,"etanol_pct_gasolina":59.9,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"3,81","etanol_pct_gasolina_txt":"59,9"},{"mes":"2026-10","gasolina":6.389,"etanol":3.924,"etanol_pct_gasolina":61.4,"etanol_compensou":1,"gasolina_txt":"6,39","etanol_txt":"3,92","etanol_pct_gasolina_txt":"61,4"},{"mes":"2026-11","gasolina":6.362,"etanol":4.149,"etanol_pct_gasolina":65.2,"etanol_compensou":1,"gasolina_txt":"6,36","etanol_txt":"4,15","etanol_pct_gasolina_txt":"65,2"}],"Vinhedo":[{"mes":"2024-12","gasolina":5.924,"etanol":3.933,"etanol_pct_gasolina":66.4,"etanol_compensou":1,"gasolina_txt":"5,92","etanol_txt":"3,93","etanol_pct_gasolina_txt":"66,4"},{"mes":"2025-01","gasolina":5.96,"etanol":4.026,"etanol_pct_gasolina":67.6,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,03","etanol_pct_gasolina_txt":"67,6"},{"mes":"2025-02","gasolina":6.056,"etanol":4.134,"etanol_pct_gasolina":68.3,"etanol_compensou":1,"gasolina_txt":"6,06","etanol_txt":"4,13","etanol_pct_gasolina_txt":"68,3"},{"mes":"2025-03","gasolina":6.038,"etanol":4.123,"etanol_pct_gasolina":68.3,"etanol_compensou":1,"gasolina_txt":"6,04","etanol_txt":"4,12","etanol_pct_gasolina_txt":"68,3"},{"mes":"2025-04","gasolina":6.024,"etanol":4.085,"etanol_pct_gasolina":67.8,"etanol_compensou":1,"gasolina_txt":"6,02","etanol_txt":"4,08","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-05","gasolina":6.039,"etanol":4.096,"etanol_pct_gasolina":67.8,"etanol_compensou":1,"gasolina_txt":"6,04","etanol_txt":"4,10","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-06","gasolina":5.972,"etanol":3.977,"etanol_pct_gasolina":66.6,"etanol_compensou":1,"gasolina_txt":"5,97","etanol_txt":"3,98","etanol_pct_gasolina_txt":"66,6"},{"mes":"2025-07","gasolina":5.912,"etanol":3.924,"etanol_pct_gasolina":66.4,"etanol_compensou":1,"gasolina_txt":"5,91","etanol_txt":"3,92","etanol_pct_gasolina_txt":"66,4"},{"mes":"2025-08","gasolina":5.926,"etanol":3.923,"etanol_pct_gasolina":66.2,"etanol_compensou":1,"gasolina_txt":"5,93","etanol_txt":"3,92","etanol_pct_gasolina_txt":"66,2"},{"mes":"2025-09","gasolina":5.924,"etanol":4.014,"etanol_pct_gasolina":67.8,"etanol_compensou":1,"gasolina_txt":"5,92","etanol_txt":"4,01","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-10","gasolina":5.965,"etanol":4.046,"etanol_pct_gasolina":67.8,"etanol_compensou":1,"gasolina_txt":"5,96","etanol_txt":"4,05","etanol_pct_gasolina_txt":"67,8"},{"mes":"2025-11","gasolina":6.04,"etanol":4.24,"etanol_pct_gasolina":70.2,"etanol_compensou":0,"gasolina_txt":"6,04","etanol_txt":"4,24","etanol_pct_gasolina_txt":"70,2"},{"mes":"2025-12","gasolina":6.09,"etanol":4.265,"etanol_pct_gasolina":70.0,"etanol_compensou":0,"gasolina_txt":"6,09","etanol_txt":"4,26","etanol_pct_gasolina_txt":"70,0"},{"mes":"2026-01","gasolina":6.253,"etanol":4.603,"etanol_pct_gasolina":73.6,"etanol_compensou":0,"gasolina_txt":"6,25","etanol_txt":"4,60","etanol_pct_gasolina_txt":"73,6"},{"mes":"2026-02","gasolina":6.265,"etanol":4.609,"etanol_pct_gasolina":73.6,"etanol_compensou":0,"gasolina_txt":"6,26","etanol_txt":"4,61","etanol_pct_gasolina_txt":"73,6"},{"mes":"2026-03","gasolina":6.274,"etanol":4.561,"etanol_pct_gasolina":72.7,"etanol_compensou":0,"gasolina_txt":"6,27","etanol_txt":"4,56","etanol_pct_gasolina_txt":"72,7"},{"mes":"2026-04","gasolina":6.617,"etanol":4.544,"etanol_pct_gasolina":68.7,"etanol_compensou":1,"gasolina_txt":"6,62","etanol_txt":"4,54","etanol_pct_gasolina_txt":"68,7"},{"mes":"2026-05","gasolina":6.492,"etanol":4.268,"etanol_pct_gasolina":65.7,"etanol_compensou":1,"gasolina_txt":"6,49","etanol_txt":"4,27","etanol_pct_gasolina_txt":"65,7"},{"mes":"2026-06","gasolina":6.407,"etanol":4.012,"etanol_pct_gasolina":62.6,"etanol_compensou":1,"gasolina_txt":"6,41","etanol_txt":"4,01","etanol_pct_gasolina_txt":"62,6"},{"mes":"2026-07","gasolina":6.347,"etanol":3.947,"etanol_pct_gasolina":62.2,"etanol_compensou":1,"gasolina_txt":"6,35","etanol_txt":"3,95","etanol_pct_gasolina_txt":"62,2"},{"mes":"2026-08","gasolina":6.316,"etanol":3.822,"etanol_pct_gasolina":60.5,"etanol_compensou":1,"gasolina_txt":"6,32","etanol_txt":"3,82","etanol_pct_gasolina_txt":"60,5"},{"mes":"2026-09","gasolina":6.297,"etanol":3.881,"etanol_pct_gasolina":61.6,"etanol_compensou":1,"gasolina_txt":"6,30","etanol_txt":"3,88","etanol_pct_gasolina_txt":"61,6"},{"mes":"2026-10","gasolina":6.321,"etanol":3.978,"etanol_pct_gasolina":62.9,"etanol_compensou":1,"gasolina_txt":"6,32","etanol_txt":"3,98","etanol_pct_gasolina_txt":"62,9"},{"mes":"2026-11","gasolina":6.368,"etanol":4.158,"etanol_pct_gasolina":65.3,"etanol_compensou":1,"gasolina_txt":"6,37","etanol_txt":"4,16","etanol_pct_gasolina_txt":"65,3"}]},"faixa":{"etanol":[{"cidade":"Valinhos","produto":"ETANOL","postos":22,"posto_mais_barato":3.565,"media_cidade":4.052,"posto_mais_caro":4.79,"diferenca":1.225,"diferenca_pct":34.4,"economia_tanque_50l":61.25,"posto_mais_barato_txt":"3,56","media_cidade_txt":"4,05","posto_mais_caro_txt":"4,79","diferenca_txt":"1,23","diferenca_pct_txt":"34,4"},{"cidade":"Jundiaí","produto":"ETANOL","postos":46,"posto_mais_barato":3.747,"media_cidade":4.162,"posto_mais_caro":4.97,"diferenca":1.223,"diferenca_pct":32.6,"economia_tanque_50l":61.14,"posto_mais_barato_txt":"3,75","media_cidade_txt":"4,16","posto_mais_caro_txt":"4,97","diferenca_txt":"1,22","diferenca_pct_txt":"32,6"},{"cidade":"Campinas","produto":"ETANOL","postos":82,"posto_mais_barato":3.553,"media_cidade":4.113,"posto_mais_caro":4.732,"diferenca":1.178,"diferenca_pct":33.2,"economia_tanque_50l":58.92,"posto_mais_barato_txt":"3,55","media_cidade_txt":"4,11","posto_mais_caro_txt":"4,73","diferenca_txt":"1,18","diferenca_pct_txt":"33,2"},{"cidade":"Indaiatuba","produto":"ETANOL","postos":21,"posto_mais_barato":3.21,"media_cidade":3.992,"posto_mais_caro":4.29,"diferenca":1.08,"diferenca_pct":33.6,"economia_tanque_50l":53.98,"posto_mais_barato_txt":"3,21","media_cidade_txt":"3,99","posto_mais_caro_txt":"4,29","diferenca_txt":"1,08","diferenca_pct_txt":"33,6"},{"cidade":"Paulínia","produto":"ETANOL","postos":14,"posto_mais_barato":3.556,"media_cidade":4.008,"posto_mais_caro":4.59,"diferenca":1.034,"diferenca_pct":29.1,"economia_tanque_50l":51.72,"posto_mais_barato_txt":"3,56","media_cidade_txt":"4,01","posto_mais_caro_txt":"4,59","diferenca_txt":"1,03","diferenca_pct_txt":"29,1"},{"cidade":"Sumaré","produto":"ETANOL","postos":33,"posto_mais_barato":3.434,"media_cidade":4.005,"posto_mais_caro":4.444,"diferenca":1.009,"diferenca_pct":29.4,"economia_tanque_50l":50.47,"posto_mais_barato_txt":"3,43","media_cidade_txt":"4,00","posto_mais_caro_txt":"4,44","diferenca_txt":"1,01","diferenca_pct_txt":"29,4"},{"cidade":"Bragança Paulista","produto":"ETANOL","postos":22,"posto_mais_barato":3.767,"media_cidade":4.147,"posto_mais_caro":4.74,"diferenca":0.973,"diferenca_pct":25.8,"economia_tanque_50l":48.64,"posto_mais_barato_txt":"3,77","media_cidade_txt":"4,15","posto_mais_caro_txt":"4,74","diferenca_txt":"0,97","diferenca_pct_txt":"25,8"},{"cidade":"Hortolândia","produto":"ETANOL","postos":25,"posto_mais_barato":3.73,"media_cidade":4.053,"posto_mais_caro":4.568,"diferenca":0.838,"diferenca_pct":22.5,"economia_tanque_50l":41.89,"posto_mais_barato_txt":"3,73","media_cidade_txt":"4,05","posto_mais_caro_txt":"4,57","diferenca_txt":"0,84","diferenca_pct_txt":"22,5"},{"cidade":"Americana","produto":"ETANOL","postos":27,"posto_mais_barato":3.79,"media_cidade":4.077,"posto_mais_caro":4.423,"diferenca":0.633,"diferenca_pct":16.7,"economia_tanque_50l":31.67,"posto_mais_barato_txt":"3,79","media_cidade_txt":"4,08","posto_mais_caro_txt":"4,42","diferenca_txt":"0,63","diferenca_pct_txt":"16,7"},{"cidade":"Vinhedo","produto":"ETANOL","postos":12,"posto_mais_barato":3.893,"media_cidade":4.189,"posto_mais_caro":4.47,"diferenca":0.577,"diferenca_pct":14.8,"economia_tanque_50l":28.83,"posto_mais_barato_txt":"3,89","media_cidade_txt":"4,19","posto_mais_caro_txt":"4,47","diferenca_txt":"0,58","diferenca_pct_txt":"14,8"}],"gasolina":[{"cidade":"Campinas","produto":"GASOLINA","postos":82,"posto_mais_barato":5.792,"media_cidade":6.33,"posto_mais_caro":6.917,"diferenca":1.125,"diferenca_pct":19.4,"economia_tanque_50l":56.25,"posto_mais_barato_txt":"5,79","media_cidade_txt":"6,33","posto_mais_caro_txt":"6,92","diferenca_txt":"1,12","diferenca_pct_txt":"19,4"},{"cidade":"Sumaré","produto":"GASOLINA","postos":33,"posto_mais_barato":5.731,"media_cidade":6.291,"posto_mais_caro":6.775,"diferenca":1.043,"diferenca_pct":18.2,"economia_tanque_50l":52.17,"posto_mais_barato_txt":"5,73","media_cidade_txt":"6,29","posto_mais_caro_txt":"6,78","diferenca_txt":"1,04","diferenca_pct_txt":"18,2"},{"cidade":"Valinhos","produto":"GASOLINA","postos":22,"posto_mais_barato":5.949,"media_cidade":6.353,"posto_mais_caro":6.928,"diferenca":0.978,"diferenca_pct":16.4,"economia_tanque_50l":48.91,"posto_mais_barato_txt":"5,95","media_cidade_txt":"6,35","posto_mais_caro_txt":"6,93","diferenca_txt":"0,98","diferenca_pct_txt":"16,4"},{"cidade":"Americana","produto":"GASOLINA","postos":29,"posto_mais_barato":5.731,"media_cidade":6.346,"posto_mais_caro":6.666,"diferenca":0.936,"diferenca_pct":16.3,"economia_tanque_50l":46.78,"posto_mais_barato_txt":"5,73","media_cidade_txt":"6,35","posto_mais_caro_txt":"6,67","diferenca_txt":"0,94","diferenca_pct_txt":"16,3"},{"cidade":"Jundiaí","produto":"GASOLINA","postos":47,"posto_mais_barato":5.946,"media_cidade":6.345,"posto_mais_caro":6.88,"diferenca":0.934,"diferenca_pct":15.7,"economia_tanque_50l":46.72,"posto_mais_barato_txt":"5,95","media_cidade_txt":"6,34","posto_mais_caro_txt":"6,88","diferenca_txt":"0,93","diferenca_pct_txt":"15,7"},{"cidade":"Indaiatuba","produto":"GASOLINA","postos":23,"posto_mais_barato":5.81,"media_cidade":6.273,"posto_mais_caro":6.536,"diferenca":0.726,"diferenca_pct":12.5,"economia_tanque_50l":36.32,"posto_mais_barato_txt":"5,81","media_cidade_txt":"6,27","posto_mais_caro_txt":"6,54","diferenca_txt":"0,73","diferenca_pct_txt":"12,5"},{"cidade":"Bragança Paulista","produto":"GASOLINA","postos":22,"posto_mais_barato":6.123,"media_cidade":6.459,"posto_mais_caro":6.823,"diferenca":0.7,"diferenca_pct":11.4,"economia_tanque_50l":35.0,"posto_mais_barato_txt":"6,12","media_cidade_txt":"6,46","posto_mais_caro_txt":"6,82","diferenca_txt":"0,70","diferenca_pct_txt":"11,4"},{"cidade":"Hortolândia","produto":"GASOLINA","postos":25,"posto_mais_barato":5.897,"media_cidade":6.287,"posto_mais_caro":6.519,"diferenca":0.621,"diferenca_pct":10.5,"economia_tanque_50l":31.05,"posto_mais_barato_txt":"5,90","media_cidade_txt":"6,29","posto_mais_caro_txt":"6,52","diferenca_txt":"0,62","diferenca_pct_txt":"10,5"},{"cidade":"Paulínia","produto":"GASOLINA","postos":14,"posto_mais_barato":6.011,"media_cidade":6.24,"posto_mais_caro":6.59,"diferenca":0.579,"diferenca_pct":9.6,"economia_tanque_50l":28.93,"posto_mais_barato_txt":"6,01","media_cidade_txt":"6,24","posto_mais_caro_txt":"6,59","diferenca_txt":"0,58","diferenca_pct_txt":"9,6"},{"cidade":"Vinhedo","produto":"GASOLINA","postos":12,"posto_mais_barato":6.087,"media_cidade":6.302,"posto_mais_caro":6.509,"diferenca":0.422,"diferenca_pct":6.9,"economia_tanque_50l":21.12,"posto_mais_barato_txt":"6,09","media_cidade_txt":"6,30","posto_mais_caro_txt":"6,51","diferenca_txt":"0,42","diferenca_pct_txt":"6,9"}]},"variacao":{"Paulínia":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":4.0,"pct_txt":"4,0"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":2.5,"pct_txt":"2,5"}},"Indaiatuba":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":5.4,"pct_txt":"5,4"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":1.0,"pct_txt":"1,0"}},"Sumaré":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":6.6,"pct_txt":"6,6"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":2.1,"pct_txt":"2,1"}},"Jundiaí":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":7.0,"pct_txt":"7,0"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":5.2,"pct_txt":"5,2"}},"Bragança Paulista":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":7.1,"pct_txt":"7,1"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":6.4,"pct_txt":"6,4"}},"Campinas":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":7.2,"pct_txt":"7,2"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":4.3,"pct_txt":"4,3"}},"Vinhedo":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":7.5,"pct_txt":"7,5"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":5.7,"pct_txt":"5,7"}},"Valinhos":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":7.7,"pct_txt":"7,7"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":8.7,"pct_txt":"8,7"}},"Hortolândia":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":8.5,"pct_txt":"8,5"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":3.2,"pct_txt":"3,2"}},"Americana":{"gasolina":{"inicio":"dez/24","fim":"nov/26","pct":8.9,"pct_txt":"8,9"},"etanol":{"inicio":"dez/24","fim":"nov/26","pct":7.5,"pct_txt":"7,5"}}}}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("dados").textContent);
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var COR = { gasolina: "#2B45D8", etanol: "#C2570C", regiao: "#7A8394", linha: "rgba(24,32,45,0.12)", tinta: "#18202D", grafite: "#475163" };
+  var estado = { cidade: "Campinas", produtoFaixa: "gasolina", produtoCalc: "gasolina" };
+  var cidadesPorNome = {};
+  D.cidades.forEach(function (c) { cidadesPorNome[c.cidade] = c; });
+
+  /* ---------- utilidades ---------- */
+  function el(tag, attrs, pai) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (pai) pai.appendChild(n);
+    return n;
+  }
+  function texto(pai, x, y, conteudo, attrs) {
+    var t = el("text", Object.assign({ x: x, y: y }, attrs || {}), pai);
+    t.textContent = conteudo;
+    return t;
+  }
+  function reais(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
+  function cerca(v) { return "cerca de R$ " + Math.round(v).toLocaleString("pt-BR"); }
+  function limpar(no) { while (no.firstChild) no.removeChild(no.firstChild); }
+  function escala(d0, d1, r0, r1) { return function (v) { return r0 + (v - d0) / (d1 - d0) * (r1 - r0); }; }
+  function chaveLegenda(lista, cor, rotulo, classe) {
+    var li = document.createElement("li");
+    var k = document.createElement("span");
+    k.className = "chave " + (classe || "");
+    k.style.borderColor = cor;
+    if (classe === "caixa") k.style.background = cor;
+    li.appendChild(k);
+    li.appendChild(document.createTextNode(rotulo));
+    lista.appendChild(li);
+  }
+
+  /* dica flutuante: uma por figura, conteúdo sempre por textContent */
+  function criarDica(figura) {
+    var d = document.createElement("div");
+    d.className = "dica-flutuante";
+    d.setAttribute("aria-hidden", "true");
+    figura.appendChild(d);
+    return {
+      mostrar: function (titulo, linhas, x, y) {
+        limpar(d);
+        var t = document.createElement("div"); t.className = "t"; t.textContent = titulo; d.appendChild(t);
+        linhas.forEach(function (l) {
+          var row = document.createElement("div"); row.className = "l";
+          if (l.cor) { var k = document.createElement("span"); k.className = "k"; k.style.borderColor = l.cor; row.appendChild(k); }
+          var b = document.createElement("b"); b.textContent = l.valor; row.appendChild(b);
+          if (l.rotulo) row.appendChild(document.createTextNode(" " + l.rotulo));
+          d.appendChild(row);
+        });
+        d.classList.add("visivel");
+        var largura = figura.clientWidth, w = d.offsetWidth, h = d.offsetHeight;
+        var left = Math.min(Math.max(x + 14, 0), largura - w);
+        if (x + 14 + w > largura) left = Math.max(0, x - w - 14);
+        d.style.left = left + "px";
+        // sem espaço acima do ponto, a dica desce para baixo dele
+        d.style.top = (y - h - 12 < 0 ? y + 40 : y - h - 12) + "px";
+      },
+      esconder: function () { d.classList.remove("visivel"); }
+    };
+  }
+
+  /* ---------- 1. linha mês a mês ---------- */
+  var gMensal = document.getElementById("g-mensal");
+  var dicaMensal = criarDica(gMensal.parentNode);
+  var idxMensal = null;
+  var anuncioMensal = document.createElement("p");
+  anuncioMensal.className = "so-leitor"; anuncioMensal.setAttribute("aria-live", "polite");
+  gMensal.parentNode.appendChild(anuncioMensal);
+
+  function desenharMensal() {
+    var serie = D.serie[estado.cidade];
+    var largura = gMensal.clientWidth || 800;
+    var estreito = largura < 560;
+    var altura = estreito ? 260 : 340;
+    var m = { t: 12, r: estreito ? 12 : 128, b: 30, l: 56 };
+    var n = D.meses.length;
+    var valores = [];
+    serie.concat(D.regiao).forEach(function (p) {
+      if (p.gasolina != null) valores.push(p.gasolina);
+      if (p.etanol != null) valores.push(p.etanol);
+    });
+    var vmin = Math.floor((Math.min.apply(null, valores) - 0.1) * 2) / 2;
+    var vmax = Math.ceil((Math.max.apply(null, valores) + 0.1) * 2) / 2;
+    var x = escala(0, n - 1, m.l, largura - m.r);
+    var y = escala(vmin, vmax, altura - m.b, m.t);
+
+    limpar(gMensal);
+    var svg = el("svg", { viewBox: "0 0 " + largura + " " + altura, width: largura, height: altura, tabindex: "0", role: "img",
+      "aria-label": "Preço médio mensal da gasolina comum e do etanol em " + estado.cidade + " e na média da região, " + D.meses[0] + " a " + D.meses[n - 1] + ". Use as setas para ler cada mês." }, gMensal);
+
+    for (var v = vmin; v <= vmax + 1e-9; v += 0.5) {
+      el("line", { x1: m.l, x2: largura - m.r, y1: y(v), y2: y(v), stroke: COR.linha }, svg);
+      texto(svg, m.l - 8, y(v) + 4, reais(v), { "text-anchor": "end" });
+    }
+    var passo = estreito ? 6 : 3;
+    for (var i = 0; i < n; i += passo) texto(svg, x(i), altura - 8, D.meses[i], { "text-anchor": "middle" });
+
+    function caminho(pontos, campo) {
+      var d = "", aberto = false;
+      pontos.forEach(function (p, i) {
+        if (p[campo] == null) { aberto = false; return; }
+        d += (aberto ? "L" : "M") + x(i).toFixed(1) + " " + y(p[campo]).toFixed(1);
+        aberto = true;
+      });
+      return d;
+    }
+    var linhas = [
+      { pts: D.regiao, campo: "gasolina", cor: COR.regiao, w: 1.5 },
+      { pts: D.regiao, campo: "etanol", cor: COR.regiao, w: 1.5 },
+      { pts: serie, campo: "gasolina", cor: COR.gasolina, w: 2.5 },
+      { pts: serie, campo: "etanol", cor: COR.etanol, w: 2.5 }
+    ];
+    linhas.forEach(function (l) {
+      el("path", { d: caminho(l.pts, l.campo), fill: "none", stroke: l.cor, "stroke-width": l.w, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    });
+    // meses isolados (sem vizinhos) ganham um ponto para não sumirem
+    [["gasolina", COR.gasolina], ["etanol", COR.etanol]].forEach(function (par) {
+      serie.forEach(function (p, i) {
+        var antes = i > 0 ? serie[i - 1][par[0]] : null, depois = i < n - 1 ? serie[i + 1][par[0]] : null;
+        if (p[par[0]] != null && antes == null && depois == null) el("circle", { cx: x(i), cy: y(p[par[0]]), r: 3.5, fill: par[1] }, svg);
+      });
+    });
+    if (!estreito) {
+      ["gasolina", "etanol"].forEach(function (campo) {
+        var ult = null;
+        for (var j = n - 1; j >= 0; j--) if (serie[j][campo] != null) { ult = j; break; }
+        if (ult == null) return;
+        texto(svg, x(ult) + 8, y(serie[ult][campo]) + 4, (campo === "gasolina" ? "Gasolina R$ " : "Etanol R$ ") + serie[ult][campo + "_txt"], { "class": "forte" });
+      });
+    }
+
+    var mira = el("line", { y1: m.t, y2: altura - m.b, stroke: COR.tinta, "stroke-width": 1, opacity: 0 }, svg);
+    var marcas = [el("circle", { r: 5, fill: COR.gasolina, stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg),
+                  el("circle", { r: 5, fill: COR.etanol, stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg)];
+    el("rect", { x: m.l, y: 0, width: largura - m.l - m.r, height: altura, fill: "transparent" }, svg);
+
+    function mostrar(i, porTeclado) {
+      idxMensal = i;
+      var p = serie[i], r = D.regiao[i];
+      mira.setAttribute("x1", x(i)); mira.setAttribute("x2", x(i)); mira.setAttribute("opacity", 0.35);
+      ["gasolina", "etanol"].forEach(function (c, k) {
+        if (p[c] == null) { marcas[k].setAttribute("opacity", 0); return; }
+        marcas[k].setAttribute("cx", x(i)); marcas[k].setAttribute("cy", y(p[c])); marcas[k].setAttribute("opacity", 1);
+      });
+      var lin = [];
+      if (p.gasolina != null) {
+        lin.push({ cor: COR.gasolina, valor: "R$ " + p.gasolina_txt, rotulo: "gasolina" });
+        lin.push({ cor: COR.etanol, valor: "R$ " + p.etanol_txt, rotulo: "etanol (" + p.etanol_pct_gasolina_txt + "%)" });
+      } else {
+        lin.push({ valor: "Sem coleta da ANP neste mês" });
+      }
+      lin.push({ cor: COR.regiao, valor: "R$ " + r.gasolina_txt + " e R$ " + r.etanol_txt, rotulo: "região" });
+      if (porTeclado) anuncioMensal.textContent = estado.cidade + ", " + D.meses[i] + ": " + lin.map(function (l) { return l.valor + (l.rotulo ? " " + l.rotulo : ""); }).join("; ");
+      var yTopo = p.gasolina != null ? y(p.gasolina) : y(r.gasolina);
+      dicaMensal.mostrar(estado.cidade + ", " + D.meses[i], lin, x(i) * gMensal.clientWidth / largura, yTopo);
+    }
+    function esconder() { mira.setAttribute("opacity", 0); marcas.forEach(function (c) { c.setAttribute("opacity", 0); }); dicaMensal.esconder(); }
+    function indiceDoPonteiro(ev) {
+      var caixa = svg.getBoundingClientRect();
+      var px = (ev.clientX - caixa.left) * largura / caixa.width;
+      return Math.max(0, Math.min(n - 1, Math.round((px - m.l) / ((largura - m.l - m.r) / (n - 1)))));
+    }
+    svg.addEventListener("pointermove", function (ev) { mostrar(indiceDoPonteiro(ev)); });
+    svg.addEventListener("pointerdown", function (ev) { mostrar(indiceDoPonteiro(ev)); });
+    svg.addEventListener("pointerleave", esconder);
+    svg.addEventListener("blur", esconder);
+    svg.addEventListener("focus", function () { mostrar(idxMensal == null ? n - 1 : idxMensal, true); });
+    svg.addEventListener("keydown", function (ev) {
+      var i = idxMensal == null ? n - 1 : idxMensal;
+      if (ev.key === "ArrowLeft") i = Math.max(0, i - 1);
+      else if (ev.key === "ArrowRight") i = Math.min(n - 1, i + 1);
+      else if (ev.key === "Home") i = 0;
+      else if (ev.key === "End") i = n - 1;
+      else if (ev.key === "Escape") { esconder(); return; }
+      else return;
+      ev.preventDefault(); mostrar(i, true);
+    });
+
+    var leg = document.getElementById("legenda-mensal");
+    limpar(leg);
+    chaveLegenda(leg, COR.gasolina, "Gasolina comum, " + estado.cidade);
+    chaveLegenda(leg, COR.etanol, "Etanol, " + estado.cidade);
+    chaveLegenda(leg, COR.regiao, "Média da região (as duas linhas cinza)", "fina");
+  }
+
+  /* ---------- 2. mapa de calor do etanol ---------- */
+  var gEtanol = document.getElementById("g-etanol");
+  var dicaEtanol = criarDica(gEtanol.parentNode);
+  var celEtanol = { r: 0, c: 0 };
+
+  function corEtanol(pct) {
+    // laranja abaixo de 70 (etanol compensa), azul acima; intensidade pela distância de 70
+    var t = Math.min(Math.abs(pct - 70) / 10, 1);
+    var neutro = [228, 230, 225];
+    var alvo = pct <= 70 ? [232, 154, 99] : [154, 168, 238];
+    var c = neutro.map(function (v, i) { return Math.round(v + (alvo[i] - v) * (0.35 + 0.65 * t)); });
+    return "rgb(" + c.join(",") + ")";
+  }
+
+  function desenharEtanol() {
+    var ordem = D.cidades.map(function (c) { return c.cidade; });
+    var n = D.meses.length;
+    var estreito = gEtanol.parentNode.clientWidth < 600;
+    var rotuloL = estreito ? 92 : 128, celW = 40, celH = 30, topo = 8, baixo = 44;
+    var largura = n * celW, altura = topo + ordem.length * celH + baixo;
+    var gRot = document.getElementById("g-etanol-rotulos");
+    limpar(gRot); limpar(gEtanol);
+    var svgR = el("svg", { viewBox: "0 0 " + rotuloL + " " + altura, width: rotuloL, height: altura, style: "width:" + rotuloL + "px" }, gRot);
+    var svg = el("svg", { viewBox: "0 0 " + largura + " " + altura, width: largura, height: altura, "aria-hidden": "true", style: "width:" + largura + "px;max-width:none" }, gEtanol);
+    var defs = el("defs", {}, svg);
+    var pad = el("pattern", { id: "hachura", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("rect", { width: 6, height: 6, fill: "#F7F8F5" }, pad);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#C9CEC5", "stroke-width": 3 }, pad);
+
+    ordem.forEach(function (cidade, r) {
+      var linhaY = topo + r * celH;
+      var escolhida = cidade === estado.cidade;
+      if (escolhida) {
+        el("rect", { x: 0, y: linhaY, width: rotuloL, height: celH, fill: "#F2C230", opacity: 0.45 }, svgR);
+        el("rect", { x: 0, y: linhaY, width: largura, height: celH, fill: "#F2C230", opacity: 0.45 }, svg);
+      }
+      var nome = estreito && cidade.length > 11 ? cidade.replace("Bragança Paulista", "Bragança P.") : cidade;
+      texto(svgR, rotuloL - 8, linhaY + celH / 2 + 4, nome, { "text-anchor": "end", "class": escolhida ? "forte" : "" });
+      D.serie[cidade].forEach(function (p, c) {
+        var x0 = c * celW;
+        var temDado = p.etanol_pct_gasolina != null;
+        el("rect", { x: x0 + 1, y: linhaY + 1, width: celW - 2, height: celH - 2, rx: 3,
+          fill: temDado ? corEtanol(p.etanol_pct_gasolina) : "url(#hachura)" }, svg);
+        if (temDado) {
+          texto(svg, x0 + celW / 2, linhaY + celH / 2 + 4, p.etanol_pct_gasolina_txt,
+            { "text-anchor": "middle", style: "font-size:11px;fill:#18202D;font-weight:" + (p.etanol_pct_gasolina <= 70 ? 700 : 400) });
+        }
+      });
+    });
+    for (var c = 0; c < n; c++) {
+      texto(svg, c * celW + celW / 2, topo + ordem.length * celH + 16, D.meses[c].split("/")[0], { "text-anchor": "middle", style: "font-size:11px" });
+      if (c === 0 || D.meses[c].indexOf("jan") === 0) texto(svg, c * celW + 4, topo + ordem.length * celH + 32, "20" + D.meses[c].split("/")[1], { style: "font-size:11px;font-weight:650" });
+    }
+    var foco = el("rect", { width: celW, height: celH, rx: 4, fill: "none", stroke: COR.tinta, "stroke-width": 2.5, opacity: 0 }, svg);
+
+    function mostrar(r, c, porTeclado) {
+      celEtanol = { r: r, c: c };
+      var cidade = ordem[r], p = D.serie[cidade][c];
+      foco.setAttribute("x", c * celW); foco.setAttribute("y", topo + r * celH); foco.setAttribute("opacity", 1);
+      var linhas;
+      if (p.etanol_pct_gasolina == null) linhas = [{ valor: "Sem coleta da ANP neste mês" }];
+      else linhas = [
+        { valor: p.etanol_pct_gasolina_txt + "%", rotulo: "da gasolina: " + (p.etanol_compensou ? "etanol compensou" : "gasolina compensou") },
+        { cor: COR.etanol, valor: "R$ " + p.etanol_txt, rotulo: "etanol" },
+        { cor: COR.gasolina, valor: "R$ " + p.gasolina_txt, rotulo: "gasolina" }
+      ];
+      if (porTeclado) {
+        var alvoX = c * celW;
+        if (alvoX + celW > gEtanol.scrollLeft + gEtanol.clientWidth) gEtanol.scrollLeft = alvoX + celW - gEtanol.clientWidth + 8;
+        else if (alvoX < gEtanol.scrollLeft) gEtanol.scrollLeft = Math.max(0, alvoX - 8);
+        anuncio.textContent = cidade + ", " + D.meses[c] + ": " + linhas.map(function (l) { return l.valor + (l.rotulo ? " " + l.rotulo : ""); }).join("; ");
+      }
+      var px = rotuloL + c * celW + celW / 2 - gEtanol.scrollLeft;
+      dicaEtanol.mostrar(cidade + ", " + D.meses[c], linhas, px, topo + r * celH);
+    }
+    function esconder() { foco.setAttribute("opacity", 0); dicaEtanol.esconder(); }
+    function celulaDoPonteiro(ev) {
+      var caixa = svg.getBoundingClientRect();
+      var c = Math.floor((ev.clientX - caixa.left) / celW), r = Math.floor((ev.clientY - caixa.top - topo) / celH);
+      if (c < 0 || c >= n || r < 0 || r >= ordem.length) return null;
+      return [r, c];
+    }
+    svg.addEventListener("pointermove", function (ev) { var rc = celulaDoPonteiro(ev); if (rc) mostrar(rc[0], rc[1]); else esconder(); });
+    svg.addEventListener("pointerleave", esconder);
+    gEtanol.onfocus = function () { mostrar(celEtanol.r, celEtanol.c, true); };
+    gEtanol.onblur = esconder;
+    gEtanol.onscroll = function () { dicaEtanol.esconder(); };
+    gEtanol.onkeydown = function (ev) {
+      var r = celEtanol.r, c = celEtanol.c;
+      if (ev.key === "ArrowLeft") c = Math.max(0, c - 1);
+      else if (ev.key === "ArrowRight") c = Math.min(n - 1, c + 1);
+      else if (ev.key === "ArrowUp") r = Math.max(0, r - 1);
+      else if (ev.key === "ArrowDown") r = Math.min(ordem.length - 1, r + 1);
+      else if (ev.key === "Escape") { esconder(); return; }
+      else return;
+      ev.preventDefault(); mostrar(r, c, true);
+    };
+    celEtanol = { r: ordem.indexOf(estado.cidade), c: n - 1 };
+    gEtanol.scrollLeft = gEtanol.scrollWidth;  // abre nos meses mais recentes
+  }
+  var anuncio = document.createElement("p");
+  anuncio.className = "so-leitor"; anuncio.setAttribute("aria-live", "polite");
+  gEtanol.parentNode.appendChild(anuncio);
+
+  /* ---------- 3. faixa entre postos ---------- */
+  var gFaixa = document.getElementById("g-faixa");
+  var dicaFaixa = criarDica(gFaixa.parentNode);
+
+  function desenharFaixa() {
+    var dados = D.faixa[estado.produtoFaixa];
+    var cor = COR[estado.produtoFaixa];
+    var largura = gFaixa.clientWidth || 700;
+    var estreito = largura < 520;
+    var linhaH = 38, m = { t: 8, r: estreito ? 64 : 84, b: 30, l: estreito ? 104 : 136 };
+    var altura = m.t + dados.length * linhaH + m.b;
+    var vals = [];
+    dados.forEach(function (d) { vals.push(d.posto_mais_barato, d.posto_mais_caro); });
+    var vmin = Math.floor(Math.min.apply(null, vals) * 4) / 4, vmax = Math.ceil(Math.max.apply(null, vals) * 4) / 4;
+    var x = escala(vmin, vmax, m.l, largura - m.r);
+    limpar(gFaixa);
+    var svg = el("svg", { viewBox: "0 0 " + largura + " " + altura, width: largura, height: altura }, gFaixa);
+    var passo = (vmax - vmin) > 1.6 ? 0.5 : 0.25;
+    if (estreito) passo = 0.5;
+    for (var v = vmin; v <= vmax + 1e-9; v += passo) {
+      el("line", { x1: x(v), x2: x(v), y1: m.t, y2: altura - m.b, stroke: COR.linha }, svg);
+      texto(svg, x(v), altura - 8, reais(v), { "text-anchor": "middle" });
+    }
+    dados.forEach(function (d, i) {
+      var yc = m.t + i * linhaH + linhaH / 2;
+      var escolhida = d.cidade === estado.cidade;
+      var g = el("g", { tabindex: "0", role: "img", "class": "linha-faixa",
+        "aria-label": d.cidade + ": posto mais barato R$ " + d.posto_mais_barato_txt + ", média R$ " + d.media_cidade_txt + ", mais caro R$ " + d.posto_mais_caro_txt + ". Diferença de R$ " + d.diferenca_txt + " por litro, entre " + d.postos + " postos." }, svg);
+      el("rect", { x: 0, y: yc - linhaH / 2, width: largura, height: linhaH, fill: escolhida ? "#F2C230" : "transparent", opacity: escolhida ? 0.45 : 1 }, g);
+      texto(g, m.l - 10, yc + 4, d.cidade, { "text-anchor": "end", "class": escolhida ? "forte" : "" });
+      var corLinha = escolhida ? cor : "#B7BDC7";
+      el("line", { x1: x(d.posto_mais_barato), x2: x(d.posto_mais_caro), y1: yc, y2: yc, stroke: corLinha, "stroke-width": 4, "stroke-linecap": "round", opacity: escolhida ? 0.45 : 1 }, g);
+      el("line", { x1: x(d.media_cidade), x2: x(d.media_cidade), y1: yc - 7, y2: yc + 7, stroke: COR.tinta, "stroke-width": 2 }, g);
+      el("circle", { cx: x(d.posto_mais_barato), cy: yc, r: 6, fill: escolhida ? cor : "#6B7383", stroke: "#fff", "stroke-width": 2 }, g);
+      el("circle", { cx: x(d.posto_mais_caro), cy: yc, r: 6, fill: "#fff", stroke: escolhida ? cor : "#6B7383", "stroke-width": 2.5 }, g);
+      texto(g, largura - m.r + 10, yc + 4, "R$ " + d.diferenca_txt, { "class": escolhida ? "forte" : "" });
+      function mostrar() {
+        dicaFaixa.mostrar(d.cidade + " (" + d.postos + " postos)", [
+          { valor: "R$ " + d.posto_mais_barato_txt, rotulo: "posto mais barato" },
+          { valor: "R$ " + d.media_cidade_txt, rotulo: "média da cidade" },
+          { valor: "R$ " + d.posto_mais_caro_txt, rotulo: "posto mais caro" },
+          { valor: "R$ " + d.diferenca_txt + " (" + d.diferenca_pct_txt + "%)", rotulo: "de diferença por litro" }
+        ], x(d.posto_mais_caro) * gFaixa.clientWidth / largura, yc - 8);
+      }
+      g.addEventListener("pointerenter", mostrar);
+      g.addEventListener("pointerdown", mostrar);
+      g.addEventListener("pointerleave", dicaFaixa.esconder);
+      g.addEventListener("focus", mostrar);
+      g.addEventListener("blur", dicaFaixa.esconder);
+    });
+    var leg = document.getElementById("legenda-faixa");
+    limpar(leg);
+    var itens = [["posto mais barato", "cheio"], ["média da cidade", "traco"], ["posto mais caro", "vazio"]];
+    itens.forEach(function (it) {
+      var li = document.createElement("li");
+      var s = document.createElementNS(SVGNS, "svg"); s.setAttribute("width", 16); s.setAttribute("height", 16); s.setAttribute("aria-hidden", "true");
+      if (it[1] === "cheio") el("circle", { cx: 8, cy: 8, r: 5.5, fill: cor }, s);
+      if (it[1] === "vazio") el("circle", { cx: 8, cy: 8, r: 5, fill: "#fff", stroke: cor, "stroke-width": 2.5 }, s);
+      if (it[1] === "traco") el("line", { x1: 8, x2: 8, y1: 1, y2: 15, stroke: COR.tinta, "stroke-width": 2 }, s);
+      li.appendChild(s); li.appendChild(document.createTextNode(it[0]));
+      leg.appendChild(li);
+    });
+    var li = document.createElement("li"); li.textContent = "Número à direita: diferença por litro"; leg.appendChild(li);
+  }
+
+  /* ---------- calculadora ---------- */
+  var campoLitros = document.getElementById("litros");
+  var erroLitros = document.getElementById("litros-erro");
+  var listaCalc = document.getElementById("calc-resultados");
+
+  function itemCalc(quanto, como) {
+    var li = document.createElement("li");
+    var a = document.createElement("span"); a.className = "quanto"; a.textContent = quanto;
+    var b = document.createElement("span"); b.className = "como"; b.textContent = como;
+    li.appendChild(a); li.appendChild(b); listaCalc.appendChild(li);
+  }
+  function calcular() {
+    var litros = Number(campoLitros.value);
+    var valido = campoLitros.value !== "" && Number.isFinite(litros) && litros >= 1 && litros <= 200;
+    campoLitros.setAttribute("aria-invalid", valido ? "false" : "true");
+    erroLitros.textContent = valido ? "" : "Digite um número de 1 a 200 litros.";
+    limpar(listaCalc);
+    if (!valido) return;
+    var produto = estado.produtoCalc, nomeProduto = produto === "gasolina" ? "gasolina comum" : "etanol";
+    var faixa = D.faixa[produto].filter(function (d) { return d.cidade === estado.cidade; })[0];
+    var ordenadas = D.cidades.slice().sort(function (a, b) { return a[produto] - b[produto]; });
+    var barata = ordenadas[0], cara = ordenadas[ordenadas.length - 1];
+    var minha = cidadesPorNome[estado.cidade];
+    var unidade = litros === 1 ? " litro" : " litros";
+    if (faixa) itemCalc(cerca(litros * faixa.diferenca),
+      "por " + litros + unidade + " de " + nomeProduto + ", indo ao posto mais barato de " + estado.cidade + " em vez do mais caro (R$ " + faixa.diferenca_txt + " por litro, entre " + faixa.postos + " postos).");
+    if (minha === barata) itemCalc("A mais barata", estado.cidade + " teve o " + nomeProduto + " mais barato da região na média dos últimos 12 meses.");
+    else itemCalc(cerca(litros * (minha[produto] - barata[produto])),
+      "é quanto " + estado.cidade + " (R$ " + minha[produto + "_txt"] + ") cobrou a mais que " + barata.cidade + " (R$ " + barata[produto + "_txt"] + ") por " + litros + unidade + ", na média.");
+    itemCalc(cerca(litros * (cara[produto] - barata[produto])),
+      "separa a cidade mais cara (" + cara.cidade + ") da mais barata (" + barata.cidade + ") por " + litros + unidade + ". Nestes dados, escolher o posto pesou mais que escolher a cidade.");
+  }
+  campoLitros.addEventListener("input", calcular);
+
+  /* ---------- sua cidade ---------- */
+  function atualizarCidade() {
+    var c = cidadesPorNome[estado.cidade];
+    var fx = D.faixa.gasolina.filter(function (d) { return d.cidade === estado.cidade; })[0];
+    var serie = D.serie[estado.cidade];
+    var comDado = serie.filter(function (p) { return p.etanol_pct_gasolina != null; });
+    var compensou = comDado.filter(function (p) { return p.etanol_compensou; }).length;
+    var total = D.cidades.length;
+    var vg = D.variacao[estado.cidade].gasolina;
+    document.querySelectorAll("[data-cidade-nome]").forEach(function (n) { n.textContent = estado.cidade; });
+    document.getElementById("c-gas").textContent = "R$ " + c.gasolina_txt;
+    document.getElementById("c-gas-pos").textContent = c.posicao_gasolina + "ª mais barata de " + total + " · " + (vg.pct >= 0 ? "+" : "-") + vg.pct_txt + "% de " + vg.inicio + " a " + vg.fim;
+    document.getElementById("c-eta").textContent = "R$ " + c.etanol_txt;
+    document.getElementById("c-eta-pos").textContent = c.posicao_etanol + "ª mais barata de " + total;
+    document.getElementById("c-faixa").textContent = "R$ " + fx.posto_mais_barato_txt + " a " + fx.posto_mais_caro_txt;
+    document.getElementById("c-faixa-extra").textContent = "Entre " + fx.postos + " postos: " + cerca(fx.diferenca * 50) + " num tanque de 50 litros.";
+    document.getElementById("c-pct").textContent = c.etanol_pct_gasolina_txt + "%";
+    var pos = Math.max(2, Math.min(98, 50 + (c.etanol_pct_gasolina - 70) * 2.5));
+    document.getElementById("c-regua").style.left = pos + "%";
+    document.getElementById("c-meses").textContent = "Etanol compensou em " + compensou + " dos " + comDado.length + " meses com coleta (" + D.meses[0] + " a " + D.meses[D.meses.length - 1] + ").";
+    document.querySelectorAll("tr[data-cidade]").forEach(function (tr) { tr.classList.toggle("escolhida", tr.getAttribute("data-cidade") === estado.cidade); });
+    desenharMensal(); desenharEtanol(); desenharFaixa(); calcular();
+  }
+
+  var seletor = document.getElementById("cidade");
+  D.cidades.map(function (c) { return c.cidade; }).sort(function (a, b) { return a.localeCompare(b, "pt-BR"); }).forEach(function (nome) {
+    var o = document.createElement("option"); o.value = nome; o.textContent = nome; seletor.appendChild(o);
+  });
+  var pedida = decodeURIComponent((location.hash || "").replace("#cidade=", ""));
+  if (cidadesPorNome[pedida]) estado.cidade = pedida;
+  seletor.value = estado.cidade;
+  seletor.addEventListener("change", function () {
+    estado.cidade = seletor.value;
+    history.replaceState(null, "", "#cidade=" + encodeURIComponent(estado.cidade));
+    atualizarCidade();
+  });
+
+  /* alternâncias de combustível */
+  function ligarAlternar(atributo, chave, depois) {
+    var botoes = document.querySelectorAll("[" + atributo + "]");
+    botoes.forEach(function (b) {
+      b.addEventListener("click", function () {
+        estado[chave] = b.getAttribute(atributo);
+        botoes.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        depois();
+      });
+    });
+  }
+  ligarAlternar("data-produto", "produtoFaixa", desenharFaixa);
+  ligarAlternar("data-calc", "produtoCalc", calcular);
+
+  /* ---------- tabelas ordenáveis ---------- */
+  document.querySelectorAll("table.ordenavel").forEach(function (tabela) {
+    var corpo = tabela.tBodies[0];
+    tabela.querySelectorAll("th .ordenar").forEach(function (botao) {
+      var th = botao.parentNode;
+      var coluna = Array.prototype.indexOf.call(th.parentNode.children, th);
+      botao.addEventListener("click", function () {
+        var subir = th.getAttribute("aria-sort") !== "ascending";
+        tabela.querySelectorAll("thead th").forEach(function (o) { o.removeAttribute("aria-sort"); });
+        th.setAttribute("aria-sort", subir ? "ascending" : "descending");
+        var num = botao.getAttribute("data-tipo") === "num";
+        var linhas = Array.prototype.filter.call(corpo.rows, function (r) { return !r.classList.contains("vazio"); });
+        linhas.sort(function (a, b) {
+          var va = a.children[coluna].getAttribute("data-valor"), vb = b.children[coluna].getAttribute("data-valor");
+          var cmp = num ? Number(va) - Number(vb) : va.localeCompare(vb, "pt-BR");
+          return subir ? cmp : -cmp;
+        });
+        linhas.forEach(function (r) { corpo.insertBefore(r, corpo.querySelector("tr.vazio")); });
+      });
+    });
+  });
+
+  /* busca de bairros */
+  var busca = document.getElementById("busca-bairro");
+  var totalBusca = document.getElementById("busca-total");
+  var linhasBairro = document.querySelectorAll("#tabela-bairros tbody tr[data-busca]");
+  function semAcento(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function filtrarBairros() {
+    var termo = semAcento(busca.value.trim()), vistos = 0;
+    linhasBairro.forEach(function (tr) {
+      var ok = !termo || tr.getAttribute("data-busca").indexOf(termo) >= 0;
+      tr.hidden = !ok; if (ok) vistos++;
+    });
+    document.querySelector("#tabela-bairros tr.vazio").hidden = vistos > 0;
+    totalBusca.textContent = vistos + " de " + linhasBairro.length + " bairros";
+  }
+  busca.addEventListener("input", filtrarBairros);
+  filtrarBairros();
+
+  /* redesenha ao mudar a largura (sem refazer a cada pixel) */
+  var ultimaLargura = 0, espera;
+  new ResizeObserver(function () {
+    var w = gMensal.clientWidth;
+    if (Math.abs(w - ultimaLargura) < 4) return;
+    ultimaLargura = w;
+    clearTimeout(espera);
+    espera = setTimeout(function () { desenharMensal(); desenharEtanol(); desenharFaixa(); }, 80);
+  }).observe(document.body);
+
+  atualizarCidade();
+})();
+</script>
 </body>
 </html>

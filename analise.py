@@ -7,16 +7,17 @@ O que faz:
 2. Confere os dados, filtra as cidades da região e monta um banco SQLite em memória.
 3. Roda as consultas da pasta sql/ e salva cada resultado em resultados/.
 4. Gera os gráficos em graficos/.
-5. Escreve resultados/numeros.json, resultados/conclusoes.md e painel.html.
+5. Escreve resultados/numeros.json, resultados/conclusoes.md e painel.html
+   (a partir do modelo painel_modelo.html, com os dados dos CSVs embutidos em JSON).
 
 Como rodar:  python -I analise.py
 """
 import html
 import json
+import re
 import sqlite3
 import unicodedata
 from pathlib import Path
-from string import Template
 
 import matplotlib
 
@@ -386,7 +387,7 @@ def grafico_bairros(df: pd.DataFrame, media_regiao: float) -> None:
 
 # ---------- 3. números e conclusões ----------
 
-def calcular_numeros(r: dict, info: dict) -> tuple[dict, list, dict]:
+def calcular_numeros(r: dict, info: dict) -> tuple[dict, list]:
     men = r["01_preco_mensal_regiao"]
     cid = r["02_ranking_cidades"]
     eta = r["03_etanol_compensa"]
@@ -537,123 +538,171 @@ def calcular_numeros(r: dict, info: dict) -> tuple[dict, list, dict]:
         f"a menos que a média dos postos Ipiranga, Raízen (Shell) e Vibra (BR), "
         f"{t['bandeiradas_gas']}.",
     ]
-    tabela = cid[["cidade", "postos", "gasolina", "etanol", "etanol_pct_gasolina"]]
-    return t, conclusoes, tabela
+    return t, conclusoes
 
 
 # ---------- 4. painel ----------
 
-PAINEL = Template("""<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onde abastecer mais barato em Campinas e região | dados ANP</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #f2f4f7; color: #191919;
-         font-family: "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
-  .pagina { max-width: 1200px; margin: 0 auto; padding: 36px 40px 28px; background: #fff; }
-  header { border-bottom: 3px solid #257de0; padding-bottom: 16px; margin-bottom: 24px; }
-  .rotulo { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #666; }
-  h1 { margin: 6px 0; font-size: 30px; line-height: 1.2; }
-  h2 { font-size: 18px; margin: 30px 0 10px; }
-  .sub { margin: 0; color: #4a4a4a; font-size: 16px; }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
-  .kpi { background: #f6f8fb; border-left: 4px solid #257de0; padding: 14px 16px; border-radius: 4px; }
-  .kpi.etanol { border-left-color: #f47230; }
-  .kpi .valor { font-size: 25px; font-weight: 700; }
-  .kpi .nome { font-size: 13.5px; color: #555; margin-top: 4px; }
-  .achados { background: #fbfcfd; border: 1px solid #e3e7ec; border-radius: 6px; padding: 12px 22px; }
-  .achados li { margin: 8px 0; font-size: 15px; }
-  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .grade .largo { grid-column: 1 / 3; }
-  figure { margin: 0; }
-  figure img { width: 100%; height: auto; border: 1px solid #edf0f3; border-radius: 6px; }
-  .tabela { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid #e6e6e6; text-align: right; white-space: nowrap; }
-  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
-  th { background: #f6f8fb; font-weight: 600; color: #333; }
-  tr.destaque td { font-weight: 700; }
-  .nota { font-size: 13px; color: #555; margin: 8px 0 0; }
-  footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid #e3e7ec;
-           font-size: 12.5px; color: #555; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  a { color: #1b64be; }
-  @media (max-width: 800px) {
-    .pagina { padding: 22px 16px; }
-    h1 { font-size: 23px; }
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .kpi .valor { font-size: 21px; }
-    .grade { grid-template-columns: 1fr; }
-    .grade .largo { grid-column: auto; }
-  }
-</style>
-</head>
-<body>
-<div class="pagina">
-  <header>
-    <div class="rotulo">Projeto de análise de dados</div>
-    <h1>Onde abastecer mais barato em Campinas e região</h1>
-    <p class="sub">$coletas preços de gasolina comum e etanol coletados pela ANP em $postos postos de $cidades cidades, $periodo</p>
-  </header>
-
-  <section class="kpis">
-    <div class="kpi"><div class="valor">$gas_cidade_barata</div><div class="nome">Gasolina mais barata nos últimos 12 meses ($gas_cidade_barata_valor/L)</div></div>
-    <div class="kpi etanol"><div class="valor">$eta_cidade_barata</div><div class="nome">Etanol mais barato nos últimos 12 meses ($eta_cidade_barata_valor/L)</div></div>
-    <div class="kpi"><div class="valor">$dif_tanque</div><div class="nome">Diferença num tanque de 50 L entre o posto mais caro e o mais barato de $dif_cidade</div></div>
-    <div class="kpi etanol"><div class="valor">$meses_etanol de $meses</div><div class="nome">Meses em que o etanol custou até 70% da gasolina (média da região)</div></div>
-  </section>
-
-  <section class="achados">
-    <h2 style="margin-top:6px">O que os dados mostram</h2>
-    <ul>
-      $achados
-    </ul>
-  </section>
-
-  <h2>Ranking das cidades ($periodo12)</h2>
-  <div class="tabela">
-    <table>
-      <thead><tr><th>#</th><th>Cidade</th><th>Postos</th><th>Gasolina (R$$/L)</th><th>Etanol (R$$/L)</th><th>Etanol / gasolina</th></tr></thead>
-      <tbody>
-        $linhas_tabela
-      </tbody>
-    </table>
-  </div>
-  <p class="nota">Ordenado pela gasolina comum. Abaixo de 70%, o etanol tende a compensar (a regra é aproximada e muda de carro para carro).</p>
-
-  <h2>Gráficos</h2>
-  <section class="grade">
-    <figure class="largo"><img src="graficos/ranking_cidades.png" alt="Preço médio da gasolina comum e do etanol por cidade nos últimos 12 meses"></figure>
-    <figure class="largo"><img src="graficos/preco_mensal.png" alt="Preço médio mensal da gasolina comum e do etanol na região"></figure>
-    <figure class="largo"><img src="graficos/etanol_compensa.png" alt="Etanol como porcentagem do preço da gasolina, por cidade e mês"></figure>
-    <figure><img src="graficos/diferenca_na_cidade.png" alt="Diferença entre o posto mais barato e o mais caro de cada cidade"></figure>
-    <figure><img src="graficos/bairros.png" alt="Preço médio da gasolina comum nos bairros com 3 postos ou mais pesquisados"></figure>
-  </section>
-
-  <footer>
-    <span>Fonte: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis">Série Histórica de Preços de Combustíveis, ANP</a>. Análise de dados históricos; preços de hoje podem ser outros.</span>
-    <span>Luan Carvalho · SQL (SQLite) · Python (pandas, matplotlib)</span>
-  </footer>
-</div>
-</body>
-</html>
-""")
+# O painel é montado a partir do modelo painel_modelo.html: o script troca cada
+# {{marcador}} por um texto ou trecho de HTML e embute os dados dos CSVs em JSON.
+MODELO = PASTA / "painel_modelo.html"
 
 
-def gerar_painel(t: dict, conclusoes: list, tabela: pd.DataFrame) -> None:
-    valores = {chave: html.escape(str(valor)) for chave, valor in t.items()}
-    valores["achados"] = "\n      ".join(f"<li>{html.escape(c)}</li>" for c in conclusoes)
+def com_texto(df: pd.DataFrame, casas: dict) -> list:
+    """Linhas do CSV como dicionários; cada número ganha também a versão em texto
+    (vírgula decimal), para o painel mostrar exatamente o arredondamento do script."""
     linhas = []
-    for i, linha in enumerate(tabela.itertuples(index=False), start=1):
-        classe = ' class="destaque"' if i == 1 else ""
+    for linha in df.to_dict("records"):
+        for coluna, n in casas.items():
+            valor = linha.get(coluna)
+            linha[f"{coluna}_txt"] = None if pd.isna(valor) else br(valor, n)
+        # mês sem coleta vira null no JSON (NaN não é JSON válido)
+        linhas.append({k: (None if isinstance(v, float) and pd.isna(v) else v)
+                       for k, v in linha.items()})
+    return linhas
+
+
+def dados_do_painel(r: dict) -> dict:
+    men = r["01_preco_mensal_regiao"]
+    cid = r["02_ranking_cidades"]
+    eta = r["03_etanol_compensa"]
+    dif = r["04_diferenca_na_cidade"]
+    var = r["06_variacao_periodo"]
+    meses = men["mes"].tolist()
+    precos = {"gasolina": 2, "etanol": 2, "etanol_pct_gasolina": 1}
+    serie = {}
+    for cidade, g in eta.groupby("cidade"):
+        g = g.set_index("mes").reindex(meses).reset_index()
+        serie[cidade] = com_texto(g[["mes", "gasolina", "etanol", "etanol_pct_gasolina",
+                                     "etanol_compensou"]], precos)
+    faixa = {}
+    for produto, g in dif.groupby("produto"):
+        faixa[produto.lower()] = com_texto(
+            g.sort_values("diferenca", ascending=False),
+            {"posto_mais_barato": 2, "media_cidade": 2, "posto_mais_caro": 2,
+             "diferenca": 2, "diferenca_pct": 1})
+    variacao = {}
+    for linha in var.itertuples(index=False):
+        variacao.setdefault(linha.cidade, {})[linha.produto.lower()] = {
+            "inicio": rotulo_mes(linha.mes_inicial), "fim": rotulo_mes(linha.mes_final),
+            "pct": linha.variacao_pct, "pct_txt": br(abs(linha.variacao_pct))}
+    return {
+        "meses": [rotulo_mes(m) for m in meses],
+        "regiao": com_texto(men, precos),
+        "cidades": com_texto(cid, precos),
+        "serie": serie,
+        "faixa": faixa,
+        "variacao": variacao,
+    }
+
+
+def celula(valor, texto: str) -> str:
+    return f'<td data-valor="{valor}">{html.escape(texto)}</td>'
+
+
+def tabela_cidades(r: dict) -> str:
+    var = r["06_variacao_periodo"]
+    var = var[var["produto"] == "GASOLINA"].set_index("cidade")["variacao_pct"]
+    linhas = []
+    for c in r["02_ranking_cidades"].itertuples(index=False):
+        v = var.get(c.cidade)
+        sinal = "+" if v >= 0 else "-"
         linhas.append(
-            f"<tr{classe}><td>{i}</td><td>{html.escape(linha.cidade)}</td><td>{linha.postos}</td>"
-            f"<td>{br(linha.gasolina, 2)}</td><td>{br(linha.etanol, 2)}</td>"
-            f"<td>{br(linha.etanol_pct_gasolina)}%</td></tr>")
-    valores["linhas_tabela"] = "\n        ".join(linhas)
-    (PASTA / "painel.html").write_text(PAINEL.substitute(valores), encoding="utf-8")
+            f'<tr data-cidade="{html.escape(c.cidade)}">'
+            f'<td data-valor="{c.posicao_gasolina}">{c.posicao_gasolina}</td>'
+            f'<th scope="row" data-valor="{html.escape(c.cidade)}">{html.escape(c.cidade)}</th>'
+            + celula(c.postos, str(c.postos))
+            + celula(c.gasolina, reais(c.gasolina))
+            + celula(c.etanol, reais(c.etanol))
+            + celula(c.etanol_pct_gasolina, f"{br(c.etanol_pct_gasolina)}%")
+            + celula(v, f"{sinal}{br(abs(v))}%") + "</tr>")
+    return "\n".join(linhas)
+
+
+def tabela_bairros(r: dict) -> str:
+    linhas = []
+    for b in r["05_bairros"].itertuples(index=False):
+        nome = nome_bairro(b.bairro)
+        d = b.diferenca_media_regiao
+        texto_d = f"{reais(abs(d))} {'abaixo' if d < 0 else 'acima'}"
+        linhas.append(
+            f'<tr data-cidade="{html.escape(b.cidade)}" data-busca="{html.escape(sem_acento(nome + " " + b.cidade).lower())}">'
+            f'<td data-valor="{b.posicao}">{b.posicao}</td>'
+            f'<th scope="row" data-valor="{html.escape(nome)}">{html.escape(nome)}</th>'
+            f'<td data-valor="{html.escape(b.cidade)}">{html.escape(b.cidade)}</td>'
+            + celula(b.postos, str(b.postos))
+            + celula(b.gasolina, reais(b.gasolina))
+            + celula(d, texto_d) + "</tr>")
+    return "\n".join(linhas)
+
+
+def tabela_faixa(r: dict) -> str:
+    dif = r["04_diferenca_na_cidade"]
+    dif = dif[dif["produto"] == "GASOLINA"].sort_values("diferenca", ascending=False)
+    linhas = []
+    for d in dif.itertuples(index=False):
+        linhas.append(
+            f'<tr data-cidade="{html.escape(d.cidade)}">'
+            f'<th scope="row" data-valor="{html.escape(d.cidade)}">{html.escape(d.cidade)}</th>'
+            + celula(d.postos, str(d.postos))
+            + celula(d.posto_mais_barato, reais(d.posto_mais_barato))
+            + celula(d.posto_mais_caro, reais(d.posto_mais_caro))
+            + celula(d.diferenca, reais(d.diferenca))
+            + celula(d.economia_tanque_50l, cerca(d.economia_tanque_50l)) + "</tr>")
+    return "\n".join(linhas)
+
+
+def respostas(t: dict) -> dict:
+    """Uma frase por pergunta, montada só com os números do script."""
+    sinal = lambda sentido: "+" if sentido == "subiu" else "-"  # noqa: E731
+    branca_menor = t["branca_dif"] and not t["branca_dif"].startswith("R$ -")
+    return {
+        "kpi_tanque": t["dif_tanque"].replace("cerca de ", ""),
+        "kpi_var": f"{sinal(t['gas_var_sentido'])}{t['gas_var']}%",
+        "kpi_var_eta": f"{sinal(t['eta_var_sentido'])}{t['eta_var']}%",
+        "resp_mensal": (f"A gasolina comum {t['gas_var_sentido']} {t['gas_var']}% na região "
+                        f"({t['gas_inicio']} para {t['gas_fim']}) e o etanol "
+                        f"{t['eta_var_sentido']} {t['eta_var']}%. O mês mais caro da gasolina "
+                        f"foi {t['gas_mes_max']}, com {t['gas_mes_max_valor']}."),
+        "resp_etanol": (f"Na maior parte do tempo: na média da região, o etanol custou até 70% "
+                        f"da gasolina em {t['meses_etanol']} dos {t['meses']} meses (ficaram de "
+                        f"fora: {t['meses_sem_etanol_lista']}). Cidade por cidade, compensou em "
+                        f"{t['celulas_etanol']} meses."),
+        "resp_faixa": (f"Bem mais do que entre cidades: em {t['dif_cidade']}, a média do posto "
+                       f"mais caro ficou {t['dif_valor']} por litro acima da do mais barato, "
+                       f"{t['dif_tanque']} num tanque de 50 litros. Entre a cidade mais barata "
+                       f"e a mais cara, a diferença foi de {t['gas_cidades_dif']} por litro."),
+        "resp_ranking": (f"{t['gas_cidade_barata']}, com a gasolina comum a "
+                         f"{t['gas_cidade_barata_valor']} em média nos últimos 12 meses. A mais "
+                         f"cara foi {t['gas_cidade_cara']}, com {t['gas_cidade_cara_valor']}."),
+        "resp_bairros": (f"{t['bairro_1']} ({t['bairro_1_cidade']}), com {t['bairro_1_valor']} o "
+                         f"litro, {t['bairro_1_abaixo']} abaixo da média da região "
+                         f"({t['media_regiao_gas']}), entre {t['bairros_avaliados']} bairros com "
+                         f"3 postos ou mais pesquisados."),
+        "resp_bandeira": (f"{'Sim, na média' if branca_menor else 'Não, na média'}: os "
+                          f"{t['branca_postos']} postos de bandeira branca cobraram "
+                          f"{t['branca_gas']} pela gasolina comum, contra {t['bandeiradas_gas']} "
+                          f"na média dos postos Ipiranga, Raízen (Shell) e Vibra (BR)."),
+    }
+
+
+def gerar_painel(t: dict, conclusoes: list, r: dict) -> None:
+    trocas = {chave: html.escape(str(valor)) for chave, valor in t.items()}
+    trocas.update({chave: html.escape(valor) for chave, valor in respostas(t).items()})
+    trocas["conclusoes"] = "\n".join(f"<li>{html.escape(c)}</li>" for c in conclusoes)
+    trocas["linhas_cidades"] = tabela_cidades(r)
+    trocas["linhas_bairros"] = tabela_bairros(r)
+    trocas["linhas_faixa"] = tabela_faixa(r)
+    # "</" escapado para o JSON não fechar a tag <script> por engano
+    trocas["dados_json"] = json.dumps(dados_do_painel(r), ensure_ascii=False, allow_nan=False,
+                                      separators=(",", ":")).replace("</", "<\\/")
+    pagina = MODELO.read_text(encoding="utf-8")
+    for chave, valor in trocas.items():
+        pagina = pagina.replace("{{" + chave + "}}", valor)
+    faltando = sorted(set(re.findall(r"\{\{(\w+)\}\}", pagina)))
+    if faltando:
+        raise ValueError(f"Marcadores sem valor no modelo do painel: {faltando}")
+    (PASTA / "painel.html").write_text(pagina, encoding="utf-8")
 
 
 def main() -> None:
@@ -663,7 +712,7 @@ def main() -> None:
     r = rodar_consultas(con)
     con.close()
 
-    t, conclusoes, tabela = calcular_numeros(r, info)
+    t, conclusoes = calcular_numeros(r, info)
     ordem = r["02_ranking_cidades"]["cidade"].tolist()
     grafico_ranking(r["02_ranking_cidades"], t["periodo12"])
     grafico_mensal(r["01_preco_mensal_regiao"])
@@ -678,7 +727,7 @@ def main() -> None:
     (RESULTADOS / "conclusoes.md").write_text(
         "\n".join(f"{i}. {c}" for i, c in enumerate(conclusoes, start=1)) + "\n",
         encoding="utf-8")
-    gerar_painel(t, conclusoes, tabela)
+    gerar_painel(t, conclusoes, r)
 
     print("\nConclusões")
     for i, c in enumerate(conclusoes, start=1):
