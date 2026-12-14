@@ -1,0 +1,14 @@
+# Nenhum segredo neste arquivo: o token do MotherDuck vem SÓ da variável de ambiente MOTHERDUCK_TOKEN.
+# Escolha do alvo: variável DBT_TARGET (padrão "local") ou a opção --target na linha de comando.
+combustivel:
+  target: "{{ env_var('DBT_TARGET', 'local') }}"
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'combustivel.duckdb') }}"
+      threads: 4
+    motherduck:
+      type: duckdb
+      path: "md:{{ env_var('MOTHERDUCK_BANCO', 'combustivel_campinas') }}"
+      motherduck_token: "{{ env_var('MOTHERDUCK_TOKEN') }}"
+      threads: 4

@@ -1,0 +1,178 @@
+version: 2
+
+models:
+  - name: mart_bandeira_semana
+    description: >
+      Preço semanal por tipo de bandeira (BRANCA x BANDEIRADA) e produto, em Campinas.
+      GRÃO: uma linha por semana_inicio + produto + tipo_bandeira.
+      Base para responder se o posto de bandeira branca é mais barato.
+      Só gasolina e etanol (variável `produtos_marts`); diesel fora por causa dos outliers.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "cast(semana_inicio as varchar) || '|' || produto || '|' || tipo_bandeira"
+    columns:
+      - name: semana_inicio
+        description: Segunda-feira da semana ISO.
+        data_tests:
+          - not_null
+      - name: ano_iso
+        description: Ano ISO da semana.
+      - name: semana_iso
+        description: Número da semana ISO.
+      - name: produto
+        description: Produto padronizado.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GASOLINA_COMUM', 'GASOLINA_ADITIVADA', 'ETANOL']
+      - name: tipo_bandeira
+        description: BRANCA ou BANDEIRADA.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BRANCA', 'BANDEIRADA']
+      - name: qtd_postos
+        description: Quantos postos distintos entraram na conta naquela semana.
+      - name: preco_medio
+        description: Média simples dos preços semanais dos postos (cada posto pesa igual).
+        data_tests:
+          - not_null
+          - preco_plausivel
+      - name: preco_mediano
+        description: Mediana dos preços semanais dos postos (menos sensível a posto fora da curva).
+        data_tests:
+          - preco_plausivel
+      - name: preco_minimo
+        description: Menor preço semanal de posto no grupo.
+      - name: preco_maximo
+        description: Maior preço semanal de posto no grupo.
+
+  - name: mart_etanol_paridade
+    description: >
+      Razão semanal entre o preço médio do etanol e o da gasolina comum em Campinas, e se o
+      etanol compensou (razão até 0,70, variável `limite_paridade`).
+      GRÃO: uma linha por semana_inicio (só semanas que têm preço dos dois produtos).
+    columns:
+      - name: semana_inicio
+        description: Segunda-feira da semana ISO.
+        data_tests:
+          - unique
+          - not_null
+      - name: ano_iso
+        description: Ano ISO da semana.
+      - name: semana_iso
+        description: Número da semana ISO.
+      - name: preco_etanol
+        description: Média dos preços semanais de etanol dos postos.
+        data_tests:
+          - not_null
+          - preco_plausivel
+      - name: preco_gasolina
+        description: Média dos preços semanais de gasolina comum dos postos.
+        data_tests:
+          - not_null
+          - preco_plausivel
+      - name: qtd_postos_etanol
+        description: Postos com preço de etanol na semana.
+      - name: qtd_postos_gasolina
+        description: Postos com preço de gasolina comum na semana.
+      - name: razao_etanol_gasolina
+        description: preco_etanol dividido por preco_gasolina (por exemplo, 0,68 = etanol custa 68% da gasolina).
+        data_tests:
+          - not_null
+      - name: etanol_compensa
+        description: Verdadeiro quando a razão é menor ou igual a 0,70.
+        data_tests:
+          - not_null
+
+  - name: mart_bairro_trimestre
+    description: >
+      Preço trimestral por bairro e produto, comparado com a média da cidade no mesmo trimestre.
+      GRÃO: uma linha por trimestre + bairro + produto. Só gasolina e etanol.
+      Cada posto pesa igual (média do posto no trimestre primeiro, depois média do bairro).
+      Só entram bairros com 2 ou mais postos no trimestre (variável `min_postos_bairro`)
+      e bairros informados (sem 'NAO INFORMADO').
+    columns:
+      - name: id_trimestre_bairro_produto
+        description: Chave do grão (trimestre|bairro|produto).
+        data_tests:
+          - unique
+          - not_null
+      - name: trimestre
+        description: Primeiro dia do trimestre.
+        data_tests:
+          - not_null
+      - name: trimestre_rotulo
+        description: Trimestre em texto (por exemplo, 2025-T3).
+      - name: bairro
+        description: Bairro padronizado.
+        data_tests:
+          - not_null
+      - name: produto
+        description: Produto padronizado (só gasolina e etanol).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GASOLINA_COMUM', 'GASOLINA_ADITIVADA', 'ETANOL']
+      - name: qtd_postos
+        description: Quantos postos do bairro tiveram coleta no trimestre (sempre 2 ou mais).
+      - name: preco_medio
+        description: Média dos preços dos postos do bairro no trimestre.
+        data_tests:
+          - not_null
+          - preco_plausivel
+      - name: preco_mediano
+        description: Mediana dos preços dos postos do bairro no trimestre.
+      - name: preco_medio_cidade
+        description: Média dos postos de toda a cidade no mesmo trimestre e produto (inclui bairros pequenos).
+      - name: diferenca_cidade_pct
+        description: Quanto o bairro está acima (+) ou abaixo (-) da média da cidade, em %.
+
+  - name: mart_margem
+    description: >
+      Margem bruta do posto (preço de venda menos preço de compra) por mês, produto e tipo de bandeira.
+      RESTRITO ao período com Valor de Compra publicado pela ANP (até 17/08/2020, variável
+      `data_fim_valor_compra`). Não representa a margem atual.
+      GRÃO: uma linha por mes + produto + tipo_bandeira. Só gasolina e etanol.
+    columns:
+      - name: id_mes_produto_bandeira
+        description: Chave do grão (mes|produto|tipo_bandeira).
+        data_tests:
+          - unique
+          - not_null
+      - name: mes
+        description: Primeiro dia do mês.
+        data_tests:
+          - not_null
+      - name: produto
+        description: Produto padronizado (só gasolina e etanol).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['GASOLINA_COMUM', 'GASOLINA_ADITIVADA', 'ETANOL']
+      - name: tipo_bandeira
+        description: BRANCA ou BANDEIRADA.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['BRANCA', 'BANDEIRADA']
+      - name: qtd_postos
+        description: Postos com venda e compra informadas no mês.
+      - name: preco_venda_medio
+        description: Média do preço de venda dos postos.
+        data_tests:
+          - preco_plausivel
+      - name: preco_compra_medio
+        description: Média do preço de compra dos postos.
+        data_tests:
+          - preco_plausivel
+      - name: margem_media
+        description: Média de (venda - compra) por posto, em R$ por litro.
+        data_tests:
+          - not_null
+      - name: margem_media_pct
+        description: Média de (venda / compra - 1) por posto, em %.

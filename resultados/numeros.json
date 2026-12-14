@@ -1,78 +1,2570 @@
 {
-  "texto": {
-    "periodo": "dez/24 a nov/26",
-    "meses": "24",
-    "periodo12": "dez/25 a nov/26",
-    "coletas": "23.313",
-    "postos": "422",
-    "cidades": "10",
-    "cidades_ausentes": "Amparo",
-    "gas_cidade_barata": "Paulínia",
-    "gas_cidade_barata_valor": "R$ 6,21",
-    "gas_cidade_cara": "Bragança Paulista",
-    "gas_cidade_cara_valor": "R$ 6,46",
-    "gas_cidades_dif": "R$ 0,25",
-    "gas_cidades_tanque": "cerca de R$ 13",
-    "eta_cidade_barata": "Paulínia",
-    "eta_cidade_barata_valor": "R$ 3,99",
-    "eta_cidade_cara": "Vinhedo",
-    "eta_cidade_cara_valor": "R$ 4,22",
-    "meses_etanol": "22",
-    "meses_sem_etanol_lista": "jan/26 e fev/26",
-    "celulas_etanol": "211 de 235",
-    "menor_pct": "58,5",
-    "menor_pct_mes": "ago/26",
-    "maior_pct": "72,2",
-    "maior_pct_mes": "fev/26",
-    "pct_medio_12m": "64,8",
-    "cidade_mais_etanol": "Americana",
-    "cidade_mais_etanol_meses": "22",
-    "cidades_sem_etanol": "0",
-    "dif_cidade": "Campinas",
-    "dif_valor": "R$ 1,12",
-    "dif_pct": "19,4",
-    "dif_tanque": "cerca de R$ 56",
-    "dif_postos": "82",
-    "dif_2_cidade": "Sumaré",
-    "dif_2_valor": "R$ 1,04",
-    "dif_2_tanque": "cerca de R$ 52",
-    "dif_campinas": "R$ 1,12",
-    "dif_campinas_tanque": "cerca de R$ 56",
-    "dif_campinas_postos": "82",
-    "bairro_1": "Ponte Preta",
-    "bairro_1_cidade": "Campinas",
-    "bairro_1_valor": "R$ 5,97",
-    "bairro_1_abaixo": "R$ 0,35",
-    "bairros_avaliados": "16",
-    "top10_bairros_cidades": "4",
-    "media_regiao_gas": "R$ 6,32",
-    "gas_inicio": "R$ 5,93",
-    "gas_fim": "R$ 6,35",
-    "gas_var": "7,1",
-    "gas_var_sentido": "subiu",
-    "eta_inicio": "R$ 3,93",
-    "eta_fim": "R$ 4,11",
-    "eta_var": "4,6",
-    "eta_var_sentido": "subiu",
-    "gas_mes_min": "dez/24",
-    "gas_mes_min_valor": "R$ 5,93",
-    "gas_mes_max": "abr/26",
-    "gas_mes_max_valor": "R$ 6,57",
-    "var_gas_menor_cidade": "Paulínia",
-    "var_gas_menor": "4,0",
-    "var_gas_maior_cidade": "Americana",
-    "var_gas_maior": "8,9",
-    "branca_gas": "R$ 6,16",
-    "branca_postos": "141",
-    "bandeiradas_gas": "R$ 6,41",
-    "branca_dif": "R$ 0,25"
+  "geral": {
+    "semente": {
+      "valor": 20261214,
+      "texto": "20.261.214"
+    },
+    "reamostragens_bootstrap": {
+      "valor": 5000,
+      "texto": "5.000"
+    },
+    "bloco_semanas": {
+      "valor": 26,
+      "texto": "26"
+    },
+    "parametros": {
+      "limite_alta": {
+        "valor": 0.02,
+        "texto": "2%"
+      },
+      "semanas_antes": {
+        "valor": 4,
+        "texto": "4"
+      },
+      "semanas_depois": {
+        "valor": 3,
+        "texto": "3"
+      },
+      "limite_paridade": {
+        "valor": 0.7,
+        "texto": "70%"
+      }
+    },
+    "postos": {
+      "valor": 174,
+      "texto": "174"
+    },
+    "semanas_com_coleta": {
+      "valor": 399,
+      "texto": "399"
+    },
+    "primeira_semana": {
+      "valor": "2018-12-31",
+      "texto": "31/12/2018"
+    },
+    "ultima_semana": {
+      "valor": "2026-11-30",
+      "texto": "30/11/2026"
+    }
   },
-  "conclusoes": [
-    "Cidade mais barata: nos últimos 12 meses (dez/25 a nov/26), Paulínia teve a gasolina comum mais barata, R$ 6,21 o litro em média, e Bragança Paulista a mais cara, R$ 6,46 (R$ 0,25 a mais por litro, cerca de R$ 13 num tanque de 50 litros). No etanol, a mais barata foi Paulínia (R$ 3,99).",
-    "A diferença entre postos da mesma cidade foi bem maior que entre as médias das cidades: em Campinas, entre 82 postos, a média do mais caro ficou R$ 1,12 acima da do mais barato (19,4%, ou cerca de R$ 56 em 50 litros), contra R$ 0,25 entre a cidade mais barata e a mais cara. Em seguida vem Sumaré, com R$ 1,04 por litro (cerca de R$ 52 em 50 litros).",
-    "Etanol x gasolina: na média da região, o etanol ficou em 70% ou menos do preço da gasolina em 22 dos 24 meses (ficaram de fora: jan/26 e fev/26). O melhor mês foi ago/26 (58,5%) e o pior, fev/26 (72,2%). Olhando cada cidade mês a mês, o etanol compensou em 211 de 235 combinações de cidade e mês.",
-    "Bairros: entre 16 bairros com 3 postos ou mais pesquisados, a gasolina mais barata foi em Ponte Preta (Campinas), R$ 5,97 o litro, R$ 0,35 abaixo da média da região (R$ 6,32).",
-    "Variação no período: de dez/24 a nov/26, a gasolina comum subiu 7,1% na região (R$ 5,93 para R$ 6,35) e o etanol subiu 4,6% (R$ 3,93 para R$ 4,11). O mês mais barato da gasolina foi dez/24 (R$ 5,93) e o mais caro, abr/26 (R$ 6,57).",
-    "Bandeira: os 141 postos de bandeira branca (sem distribuidora exclusiva) cobraram em média R$ 6,16 pela gasolina comum, R$ 0,25 a menos que a média dos postos Ipiranga, Raízen (Shell) e Vibra (BR), R$ 6,41."
-  ]
+  "diesel": {
+    "limite_acima_da_mediana": {
+      "valor": 0.25,
+      "texto": "25%"
+    },
+    "desde_2023": {
+      "coletas_fora_da_curva": {
+        "valor": 420,
+        "texto": "420"
+      },
+      "coletas_diesel": {
+        "valor": 5296,
+        "texto": "5.296"
+      },
+      "pct_fora_da_curva": {
+        "valor": 0.079305,
+        "texto": "7,9%"
+      }
+    },
+    "todo_periodo": {
+      "coletas_fora_da_curva": {
+        "valor": 423,
+        "texto": "423"
+      },
+      "coletas_diesel": {
+        "valor": 14415,
+        "texto": "14.415"
+      },
+      "pct_fora_da_curva": {
+        "valor": 0.029344,
+        "texto": "2,9%"
+      }
+    }
+  },
+  "a_bandeira": {
+    "autocorrelacao": {
+      "gasolina": {
+        "defasagem_1_semanas": {
+          "valor": 0.458308,
+          "texto": "0,46"
+        },
+        "defasagem_13_semanas": {
+          "valor": 0.449661,
+          "texto": "0,45"
+        }
+      },
+      "etanol": {
+        "defasagem_1_semanas": {
+          "valor": 0.514475,
+          "texto": "0,51"
+        },
+        "defasagem_13_semanas": {
+          "valor": 0.510329,
+          "texto": "0,51"
+        }
+      }
+    },
+    "mesmo_bairro_semana": {
+      "gasolina": {
+        "total": {
+          "pares": {
+            "valor": 855,
+            "texto": "855"
+          },
+          "semanas": {
+            "valor": 322,
+            "texto": "322"
+          },
+          "diferenca_media": {
+            "valor": -0.22061,
+            "texto": "-R$ 0,22",
+            "texto_sem_sinal": "R$ 0,22"
+          },
+          "ic95_inf": {
+            "valor": -0.285928,
+            "texto": "-R$ 0,29",
+            "texto_sem_sinal": "R$ 0,29"
+          },
+          "ic95_sup": {
+            "valor": -0.185838,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          },
+          "diferenca_pct": {
+            "valor": -0.04328,
+            "texto": "-4,3%",
+            "texto_sem_sinal": "4,3%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.939181,
+            "texto": "94%"
+          },
+          "bairros": {
+            "valor": 25,
+            "texto": "25"
+          }
+        },
+        "2019": {
+          "pares": {
+            "valor": 230,
+            "texto": "230"
+          },
+          "semanas": {
+            "valor": 52,
+            "texto": "52"
+          },
+          "diferenca_media": {
+            "valor": -0.16099,
+            "texto": "-R$ 0,16",
+            "texto_sem_sinal": "R$ 0,16"
+          },
+          "ic95_inf": {
+            "valor": -0.172928,
+            "texto": "-R$ 0,17",
+            "texto_sem_sinal": "R$ 0,17"
+          },
+          "ic95_sup": {
+            "valor": -0.15648,
+            "texto": "-R$ 0,16",
+            "texto_sem_sinal": "R$ 0,16"
+          },
+          "diferenca_pct": {
+            "valor": -0.038787,
+            "texto": "-3,9%",
+            "texto_sem_sinal": "3,9%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.982609,
+            "texto": "98%"
+          }
+        },
+        "2020": {
+          "pares": {
+            "valor": 168,
+            "texto": "168"
+          },
+          "semanas": {
+            "valor": 41,
+            "texto": "41"
+          },
+          "diferenca_media": {
+            "valor": -0.176922,
+            "texto": "-R$ 0,18",
+            "texto_sem_sinal": "R$ 0,18"
+          },
+          "ic95_inf": {
+            "valor": -0.1782,
+            "texto": "-R$ 0,18",
+            "texto_sem_sinal": "R$ 0,18"
+          },
+          "ic95_sup": {
+            "valor": -0.165628,
+            "texto": "-R$ 0,17",
+            "texto_sem_sinal": "R$ 0,17"
+          },
+          "diferenca_pct": {
+            "valor": -0.043128,
+            "texto": "-4,3%",
+            "texto_sem_sinal": "4,3%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.958333,
+            "texto": "96%"
+          }
+        },
+        "2021": {
+          "pares": {
+            "valor": 98,
+            "texto": "98"
+          },
+          "semanas": {
+            "valor": 50,
+            "texto": "50"
+          },
+          "diferenca_media": {
+            "valor": -0.124806,
+            "texto": "-R$ 0,12",
+            "texto_sem_sinal": "R$ 0,12"
+          },
+          "ic95_inf": {
+            "valor": -0.140663,
+            "texto": "-R$ 0,14",
+            "texto_sem_sinal": "R$ 0,14"
+          },
+          "ic95_sup": {
+            "valor": -0.097059,
+            "texto": "-R$ 0,10",
+            "texto_sem_sinal": "R$ 0,10"
+          },
+          "diferenca_pct": {
+            "valor": -0.022875,
+            "texto": "-2,3%",
+            "texto_sem_sinal": "2,3%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.918367,
+            "texto": "92%"
+          }
+        },
+        "2022": {
+          "pares": {
+            "valor": 137,
+            "texto": "137"
+          },
+          "semanas": {
+            "valor": 43,
+            "texto": "43"
+          },
+          "diferenca_media": {
+            "valor": -0.19691,
+            "texto": "-R$ 0,20",
+            "texto_sem_sinal": "R$ 0,20"
+          },
+          "ic95_inf": {
+            "valor": -0.221429,
+            "texto": "-R$ 0,22",
+            "texto_sem_sinal": "R$ 0,22"
+          },
+          "ic95_sup": {
+            "valor": -0.185792,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          },
+          "diferenca_pct": {
+            "valor": -0.032258,
+            "texto": "-3,2%",
+            "texto_sem_sinal": "3,2%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.912409,
+            "texto": "91%"
+          }
+        },
+        "2023": {
+          "pares": {
+            "valor": 28,
+            "texto": "28"
+          },
+          "semanas": {
+            "valor": 24,
+            "texto": "24"
+          },
+          "diferenca_media": {
+            "valor": -0.421786,
+            "texto": "-R$ 0,42",
+            "texto_sem_sinal": "R$ 0,42"
+          },
+          "ic95_inf": {
+            "valor": -0.467568,
+            "texto": "-R$ 0,47",
+            "texto_sem_sinal": "R$ 0,47"
+          },
+          "ic95_sup": {
+            "valor": -0.3084,
+            "texto": "-R$ 0,31",
+            "texto_sem_sinal": "R$ 0,31"
+          },
+          "diferenca_pct": {
+            "valor": -0.077825,
+            "texto": "-7,8%",
+            "texto_sem_sinal": "7,8%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.928571,
+            "texto": "93%"
+          }
+        },
+        "2024": {
+          "pares": {
+            "valor": 61,
+            "texto": "61"
+          },
+          "semanas": {
+            "valor": 35,
+            "texto": "35"
+          },
+          "diferenca_media": {
+            "valor": -0.410164,
+            "texto": "-R$ 0,41",
+            "texto_sem_sinal": "R$ 0,41"
+          },
+          "ic95_inf": {
+            "valor": -0.465882,
+            "texto": "-R$ 0,47",
+            "texto_sem_sinal": "R$ 0,47"
+          },
+          "ic95_sup": {
+            "valor": -0.406826,
+            "texto": "-R$ 0,41",
+            "texto_sem_sinal": "R$ 0,41"
+          },
+          "diferenca_pct": {
+            "valor": -0.069593,
+            "texto": "-7,0%",
+            "texto_sem_sinal": "7,0%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.868852,
+            "texto": "87%"
+          }
+        },
+        "2025": {
+          "pares": {
+            "valor": 77,
+            "texto": "77"
+          },
+          "semanas": {
+            "valor": 42,
+            "texto": "42"
+          },
+          "diferenca_media": {
+            "valor": -0.39619,
+            "texto": "-R$ 0,40",
+            "texto_sem_sinal": "R$ 0,40"
+          },
+          "ic95_inf": {
+            "valor": -0.416387,
+            "texto": "-R$ 0,42",
+            "texto_sem_sinal": "R$ 0,42"
+          },
+          "ic95_sup": {
+            "valor": -0.386707,
+            "texto": "-R$ 0,39",
+            "texto_sem_sinal": "R$ 0,39"
+          },
+          "diferenca_pct": {
+            "valor": -0.06439,
+            "texto": "-6,4%",
+            "texto_sem_sinal": "6,4%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.987013,
+            "texto": "99%"
+          }
+        },
+        "2026": {
+          "pares": {
+            "valor": 56,
+            "texto": "56"
+          },
+          "semanas": {
+            "valor": 35,
+            "texto": "35"
+          },
+          "diferenca_media": {
+            "valor": -0.27369,
+            "texto": "-R$ 0,27",
+            "texto_sem_sinal": "R$ 0,27"
+          },
+          "ic95_inf": {
+            "valor": -0.28388,
+            "texto": "-R$ 0,28",
+            "texto_sem_sinal": "R$ 0,28"
+          },
+          "ic95_sup": {
+            "valor": -0.236909,
+            "texto": "-R$ 0,24",
+            "texto_sem_sinal": "R$ 0,24"
+          },
+          "diferenca_pct": {
+            "valor": -0.042774,
+            "texto": "-4,3%",
+            "texto_sem_sinal": "4,3%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.821429,
+            "texto": "82%"
+          }
+        }
+      },
+      "etanol": {
+        "total": {
+          "pares": {
+            "valor": 853,
+            "texto": "853"
+          },
+          "semanas": {
+            "valor": 320,
+            "texto": "320"
+          },
+          "diferenca_media": {
+            "valor": -0.196343,
+            "texto": "-R$ 0,20",
+            "texto_sem_sinal": "R$ 0,20"
+          },
+          "ic95_inf": {
+            "valor": -0.247468,
+            "texto": "-R$ 0,25",
+            "texto_sem_sinal": "R$ 0,25"
+          },
+          "ic95_sup": {
+            "valor": -0.167662,
+            "texto": "-R$ 0,17",
+            "texto_sem_sinal": "R$ 0,17"
+          },
+          "diferenca_pct": {
+            "valor": -0.055942,
+            "texto": "-5,6%",
+            "texto_sem_sinal": "5,6%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.899179,
+            "texto": "90%"
+          },
+          "bairros": {
+            "valor": 25,
+            "texto": "25"
+          }
+        },
+        "2019": {
+          "pares": {
+            "valor": 230,
+            "texto": "230"
+          },
+          "semanas": {
+            "valor": 52,
+            "texto": "52"
+          },
+          "diferenca_media": {
+            "valor": -0.149882,
+            "texto": "-R$ 0,15",
+            "texto_sem_sinal": "R$ 0,15"
+          },
+          "ic95_inf": {
+            "valor": -0.15424,
+            "texto": "-R$ 0,15",
+            "texto_sem_sinal": "R$ 0,15"
+          },
+          "ic95_sup": {
+            "valor": -0.146381,
+            "texto": "-R$ 0,15",
+            "texto_sem_sinal": "R$ 0,15"
+          },
+          "diferenca_pct": {
+            "valor": -0.054015,
+            "texto": "-5,4%",
+            "texto_sem_sinal": "5,4%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.96087,
+            "texto": "96%"
+          }
+        },
+        "2020": {
+          "pares": {
+            "valor": 169,
+            "texto": "169"
+          },
+          "semanas": {
+            "valor": 41,
+            "texto": "41"
+          },
+          "diferenca_media": {
+            "valor": -0.153988,
+            "texto": "-R$ 0,15",
+            "texto_sem_sinal": "R$ 0,15"
+          },
+          "ic95_inf": {
+            "valor": -0.163939,
+            "texto": "-R$ 0,16",
+            "texto_sem_sinal": "R$ 0,16"
+          },
+          "ic95_sup": {
+            "valor": -0.137524,
+            "texto": "-R$ 0,14",
+            "texto_sem_sinal": "R$ 0,14"
+          },
+          "diferenca_pct": {
+            "valor": -0.056235,
+            "texto": "-5,6%",
+            "texto_sem_sinal": "5,6%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.881657,
+            "texto": "88%"
+          }
+        },
+        "2021": {
+          "pares": {
+            "valor": 99,
+            "texto": "99"
+          },
+          "semanas": {
+            "valor": 50,
+            "texto": "50"
+          },
+          "diferenca_media": {
+            "valor": -0.107545,
+            "texto": "-R$ 0,11",
+            "texto_sem_sinal": "R$ 0,11"
+          },
+          "ic95_inf": {
+            "valor": -0.131373,
+            "texto": "-R$ 0,13",
+            "texto_sem_sinal": "R$ 0,13"
+          },
+          "ic95_sup": {
+            "valor": -0.104415,
+            "texto": "-R$ 0,10",
+            "texto_sem_sinal": "R$ 0,10"
+          },
+          "diferenca_pct": {
+            "valor": -0.025762,
+            "texto": "-2,6%",
+            "texto_sem_sinal": "2,6%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.767677,
+            "texto": "77%"
+          }
+        },
+        "2022": {
+          "pares": {
+            "valor": 135,
+            "texto": "135"
+          },
+          "semanas": {
+            "valor": 42,
+            "texto": "42"
+          },
+          "diferenca_media": {
+            "valor": -0.193309,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          },
+          "ic95_inf": {
+            "valor": -0.220533,
+            "texto": "-R$ 0,22",
+            "texto_sem_sinal": "R$ 0,22"
+          },
+          "ic95_sup": {
+            "valor": -0.194528,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          },
+          "diferenca_pct": {
+            "valor": -0.043815,
+            "texto": "-4,4%",
+            "texto_sem_sinal": "4,4%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.866667,
+            "texto": "87%"
+          }
+        },
+        "2023": {
+          "pares": {
+            "valor": 28,
+            "texto": "28"
+          },
+          "semanas": {
+            "valor": 24,
+            "texto": "24"
+          },
+          "diferenca_media": {
+            "valor": -0.400179,
+            "texto": "-R$ 0,40",
+            "texto_sem_sinal": "R$ 0,40"
+          },
+          "ic95_inf": {
+            "valor": -0.449744,
+            "texto": "-R$ 0,45",
+            "texto_sem_sinal": "R$ 0,45"
+          },
+          "ic95_sup": {
+            "valor": -0.317692,
+            "texto": "-R$ 0,32",
+            "texto_sem_sinal": "R$ 0,32"
+          },
+          "diferenca_pct": {
+            "valor": -0.10836,
+            "texto": "-10,8%",
+            "texto_sem_sinal": "10,8%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.928571,
+            "texto": "93%"
+          }
+        },
+        "2024": {
+          "pares": {
+            "valor": 59,
+            "texto": "59"
+          },
+          "semanas": {
+            "valor": 34,
+            "texto": "34"
+          },
+          "diferenca_media": {
+            "valor": -0.320593,
+            "texto": "-R$ 0,32",
+            "texto_sem_sinal": "R$ 0,32"
+          },
+          "ic95_inf": {
+            "valor": -0.338889,
+            "texto": "-R$ 0,34",
+            "texto_sem_sinal": "R$ 0,34"
+          },
+          "ic95_sup": {
+            "valor": -0.279058,
+            "texto": "-R$ 0,28",
+            "texto_sem_sinal": "R$ 0,28"
+          },
+          "diferenca_pct": {
+            "valor": -0.083108,
+            "texto": "-8,3%",
+            "texto_sem_sinal": "8,3%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.830508,
+            "texto": "83%"
+          }
+        },
+        "2025": {
+          "pares": {
+            "valor": 77,
+            "texto": "77"
+          },
+          "semanas": {
+            "valor": 42,
+            "texto": "42"
+          },
+          "diferenca_media": {
+            "valor": -0.331429,
+            "texto": "-R$ 0,33",
+            "texto_sem_sinal": "R$ 0,33"
+          },
+          "ic95_inf": {
+            "valor": -0.344863,
+            "texto": "-R$ 0,34",
+            "texto_sem_sinal": "R$ 0,34"
+          },
+          "ic95_sup": {
+            "valor": -0.311733,
+            "texto": "-R$ 0,31",
+            "texto_sem_sinal": "R$ 0,31"
+          },
+          "diferenca_pct": {
+            "valor": -0.079222,
+            "texto": "-7,9%",
+            "texto_sem_sinal": "7,9%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.987013,
+            "texto": "99%"
+          }
+        },
+        "2026": {
+          "pares": {
+            "valor": 56,
+            "texto": "56"
+          },
+          "semanas": {
+            "valor": 35,
+            "texto": "35"
+          },
+          "diferenca_media": {
+            "valor": -0.260714,
+            "texto": "-R$ 0,26",
+            "texto_sem_sinal": "R$ 0,26"
+          },
+          "ic95_inf": {
+            "valor": -0.298934,
+            "texto": "-R$ 0,30",
+            "texto_sem_sinal": "R$ 0,30"
+          },
+          "ic95_sup": {
+            "valor": -0.242019,
+            "texto": "-R$ 0,24",
+            "texto_sem_sinal": "R$ 0,24"
+          },
+          "diferenca_pct": {
+            "valor": -0.06325,
+            "texto": "-6,3%",
+            "texto_sem_sinal": "6,3%"
+          },
+          "pct_pares_branca_mais_barata": {
+            "valor": 0.946429,
+            "texto": "95%"
+          }
+        }
+      }
+    },
+    "sensibilidade": {
+      "gasolina": {
+        "bloco_1": {
+          "ic95_inf": {
+            "valor": -0.234809,
+            "texto": "-R$ 0,23",
+            "texto_sem_sinal": "R$ 0,23"
+          },
+          "ic95_sup": {
+            "valor": -0.207162,
+            "texto": "-R$ 0,21",
+            "texto_sem_sinal": "R$ 0,21"
+          }
+        },
+        "bloco_4": {
+          "ic95_inf": {
+            "valor": -0.243123,
+            "texto": "-R$ 0,24",
+            "texto_sem_sinal": "R$ 0,24"
+          },
+          "ic95_sup": {
+            "valor": -0.202165,
+            "texto": "-R$ 0,20",
+            "texto_sem_sinal": "R$ 0,20"
+          }
+        },
+        "bloco_8": {
+          "ic95_inf": {
+            "valor": -0.252584,
+            "texto": "-R$ 0,25",
+            "texto_sem_sinal": "R$ 0,25"
+          },
+          "ic95_sup": {
+            "valor": -0.197858,
+            "texto": "-R$ 0,20",
+            "texto_sem_sinal": "R$ 0,20"
+          }
+        },
+        "bloco_13": {
+          "ic95_inf": {
+            "valor": -0.263574,
+            "texto": "-R$ 0,26",
+            "texto_sem_sinal": "R$ 0,26"
+          },
+          "ic95_sup": {
+            "valor": -0.19376,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          }
+        },
+        "bloco_26": {
+          "ic95_inf": {
+            "valor": -0.285554,
+            "texto": "-R$ 0,29",
+            "texto_sem_sinal": "R$ 0,29"
+          },
+          "ic95_sup": {
+            "valor": -0.187429,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          }
+        },
+        "ingenuo": {
+          "ic95_inf": {
+            "valor": -0.23247,
+            "texto": "-R$ 0,23",
+            "texto_sem_sinal": "R$ 0,23"
+          },
+          "ic95_sup": {
+            "valor": -0.208749,
+            "texto": "-R$ 0,21",
+            "texto_sem_sinal": "R$ 0,21"
+          }
+        }
+      },
+      "etanol": {
+        "bloco_1": {
+          "ic95_inf": {
+            "valor": -0.207928,
+            "texto": "-R$ 0,21",
+            "texto_sem_sinal": "R$ 0,21"
+          },
+          "ic95_sup": {
+            "valor": -0.1851,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          }
+        },
+        "bloco_4": {
+          "ic95_inf": {
+            "valor": -0.215792,
+            "texto": "-R$ 0,22",
+            "texto_sem_sinal": "R$ 0,22"
+          },
+          "ic95_sup": {
+            "valor": -0.180591,
+            "texto": "-R$ 0,18",
+            "texto_sem_sinal": "R$ 0,18"
+          }
+        },
+        "bloco_8": {
+          "ic95_inf": {
+            "valor": -0.223037,
+            "texto": "-R$ 0,22",
+            "texto_sem_sinal": "R$ 0,22"
+          },
+          "ic95_sup": {
+            "valor": -0.176518,
+            "texto": "-R$ 0,18",
+            "texto_sem_sinal": "R$ 0,18"
+          }
+        },
+        "bloco_13": {
+          "ic95_inf": {
+            "valor": -0.22973,
+            "texto": "-R$ 0,23",
+            "texto_sem_sinal": "R$ 0,23"
+          },
+          "ic95_sup": {
+            "valor": -0.172363,
+            "texto": "-R$ 0,17",
+            "texto_sem_sinal": "R$ 0,17"
+          }
+        },
+        "bloco_26": {
+          "ic95_inf": {
+            "valor": -0.245404,
+            "texto": "-R$ 0,25",
+            "texto_sem_sinal": "R$ 0,25"
+          },
+          "ic95_sup": {
+            "valor": -0.167383,
+            "texto": "-R$ 0,17",
+            "texto_sem_sinal": "R$ 0,17"
+          }
+        },
+        "ingenuo": {
+          "ic95_inf": {
+            "valor": -0.206815,
+            "texto": "-R$ 0,21",
+            "texto_sem_sinal": "R$ 0,21"
+          },
+          "ic95_sup": {
+            "valor": -0.185871,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          }
+        }
+      }
+    },
+    "trocas": {
+      "postos_que_trocaram": {
+        "valor": 43,
+        "texto": "43"
+      },
+      "trocas_registradas": {
+        "valor": 77,
+        "texto": "77"
+      },
+      "para_branca": {
+        "valor": 42,
+        "texto": "42"
+      },
+      "para_bandeirada": {
+        "valor": 35,
+        "texto": "35"
+      }
+    },
+    "efeito_fixo": {
+      "gasolina": {
+        "coeficiente": {
+          "valor": -0.108347,
+          "texto": "-R$ 0,11",
+          "texto_sem_sinal": "R$ 0,11"
+        },
+        "ic95_inf": {
+          "valor": -0.166711,
+          "texto": "-R$ 0,17",
+          "texto_sem_sinal": "R$ 0,17"
+        },
+        "ic95_sup": {
+          "valor": -0.049983,
+          "texto": "-R$ 0,05",
+          "texto_sem_sinal": "R$ 0,05"
+        },
+        "p_valor": {
+          "valor": 0.000274,
+          "texto": "< 0,001"
+        },
+        "ic95_bootstrap_inf": {
+          "valor": -0.163361,
+          "texto": "-R$ 0,16",
+          "texto_sem_sinal": "R$ 0,16"
+        },
+        "ic95_bootstrap_sup": {
+          "valor": -0.054032,
+          "texto": "-R$ 0,05",
+          "texto_sem_sinal": "R$ 0,05"
+        },
+        "observacoes": {
+          "valor": 12772,
+          "texto": "12.772"
+        },
+        "postos_que_trocaram": {
+          "valor": 43,
+          "texto": "43"
+        }
+      },
+      "etanol": {
+        "coeficiente": {
+          "valor": -0.101186,
+          "texto": "-R$ 0,10",
+          "texto_sem_sinal": "R$ 0,10"
+        },
+        "ic95_inf": {
+          "valor": -0.144662,
+          "texto": "-R$ 0,14",
+          "texto_sem_sinal": "R$ 0,14"
+        },
+        "ic95_sup": {
+          "valor": -0.057709,
+          "texto": "-R$ 0,06",
+          "texto_sem_sinal": "R$ 0,06"
+        },
+        "p_valor": {
+          "valor": 5e-06,
+          "texto": "< 0,001"
+        },
+        "ic95_bootstrap_inf": {
+          "valor": -0.143624,
+          "texto": "-R$ 0,14",
+          "texto_sem_sinal": "R$ 0,14"
+        },
+        "ic95_bootstrap_sup": {
+          "valor": -0.053303,
+          "texto": "-R$ 0,05",
+          "texto_sem_sinal": "R$ 0,05"
+        },
+        "observacoes": {
+          "valor": 12782,
+          "texto": "12.782"
+        },
+        "postos_que_trocaram": {
+          "valor": 43,
+          "texto": "43"
+        }
+      }
+    }
+  },
+  "b_etanol": {
+    "total": {
+      "semanas": {
+        "valor": 399,
+        "texto": "399"
+      },
+      "semanas_compensou": {
+        "valor": 263,
+        "texto": "263"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.659148,
+        "texto": "66%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 263,
+        "texto": "263"
+      },
+      "semanas_com_folga": {
+        "valor": 232,
+        "texto": "232"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 74,
+        "texto": "74"
+      },
+      "razao_mediana": {
+        "valor": 0.6764,
+        "texto": "67,6%"
+      }
+    },
+    "2019": {
+      "semanas": {
+        "valor": 52,
+        "texto": "52"
+      },
+      "semanas_compensou": {
+        "valor": 47,
+        "texto": "47"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.903846,
+        "texto": "90%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 47,
+        "texto": "47"
+      },
+      "semanas_com_folga": {
+        "valor": 45,
+        "texto": "45"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 6,
+        "texto": "6"
+      },
+      "razao_mediana": {
+        "valor": 0.66055,
+        "texto": "66,1%"
+      }
+    },
+    "2020": {
+      "semanas": {
+        "valor": 43,
+        "texto": "43"
+      },
+      "semanas_compensou": {
+        "valor": 31,
+        "texto": "31"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.72093,
+        "texto": "72%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 31,
+        "texto": "31"
+      },
+      "semanas_com_folga": {
+        "valor": 27,
+        "texto": "27"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 15,
+        "texto": "15"
+      },
+      "razao_mediana": {
+        "valor": 0.6828,
+        "texto": "68,3%"
+      }
+    },
+    "2021": {
+      "semanas": {
+        "valor": 52,
+        "texto": "52"
+      },
+      "semanas_compensou": {
+        "valor": 3,
+        "texto": "3"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.057692,
+        "texto": "6%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 3,
+        "texto": "3"
+      },
+      "semanas_com_folga": {
+        "valor": 0,
+        "texto": "0"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 12,
+        "texto": "12"
+      },
+      "razao_mediana": {
+        "valor": 0.7651,
+        "texto": "76,5%"
+      }
+    },
+    "2022": {
+      "semanas": {
+        "valor": 49,
+        "texto": "49"
+      },
+      "semanas_compensou": {
+        "valor": 11,
+        "texto": "11"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.22449,
+        "texto": "22%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 11,
+        "texto": "11"
+      },
+      "semanas_com_folga": {
+        "valor": 8,
+        "texto": "8"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 11,
+        "texto": "11"
+      },
+      "razao_mediana": {
+        "valor": 0.7184,
+        "texto": "71,8%"
+      }
+    },
+    "2023": {
+      "semanas": {
+        "valor": 51,
+        "texto": "51"
+      },
+      "semanas_compensou": {
+        "valor": 29,
+        "texto": "29"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.568627,
+        "texto": "57%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 29,
+        "texto": "29"
+      },
+      "semanas_com_folga": {
+        "valor": 22,
+        "texto": "22"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 14,
+        "texto": "14"
+      },
+      "razao_mediana": {
+        "valor": 0.6905,
+        "texto": "69,0%"
+      }
+    },
+    "2024": {
+      "semanas": {
+        "valor": 51,
+        "texto": "51"
+      },
+      "semanas_compensou": {
+        "valor": 51,
+        "texto": "51"
+      },
+      "pct_semanas_compensou": {
+        "valor": 1.0,
+        "texto": "100%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 51,
+        "texto": "51"
+      },
+      "semanas_com_folga": {
+        "valor": 51,
+        "texto": "51"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 0,
+        "texto": "0"
+      },
+      "razao_mediana": {
+        "valor": 0.6586,
+        "texto": "65,9%"
+      }
+    },
+    "2025": {
+      "semanas": {
+        "valor": 52,
+        "texto": "52"
+      },
+      "semanas_compensou": {
+        "valor": 51,
+        "texto": "51"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.980769,
+        "texto": "98%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 51,
+        "texto": "51"
+      },
+      "semanas_com_folga": {
+        "valor": 42,
+        "texto": "42"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 10,
+        "texto": "10"
+      },
+      "razao_mediana": {
+        "valor": 0.67555,
+        "texto": "67,6%"
+      }
+    },
+    "2026": {
+      "semanas": {
+        "valor": 49,
+        "texto": "49"
+      },
+      "semanas_compensou": {
+        "valor": 40,
+        "texto": "40"
+      },
+      "pct_semanas_compensou": {
+        "valor": 0.816327,
+        "texto": "82%"
+      },
+      "semanas_compensou_pareada": {
+        "valor": 40,
+        "texto": "40"
+      },
+      "semanas_com_folga": {
+        "valor": 37,
+        "texto": "37"
+      },
+      "semanas_perto_do_limite": {
+        "valor": 6,
+        "texto": "6"
+      },
+      "razao_mediana": {
+        "valor": 0.6317,
+        "texto": "63,2%"
+      }
+    }
+  },
+  "c_bairros": {
+    "bairros_regulares": {
+      "valor": 14,
+      "texto": "14"
+    },
+    "trimestres": {
+      "valor": 32,
+      "texto": "32"
+    },
+    "minimo_postos_para_leitura": {
+      "valor": 4,
+      "texto": "4"
+    },
+    "gasolina": {
+      "acima_da_mediana": {
+        "valor": 0,
+        "texto": "0"
+      },
+      "abaixo_da_mediana": {
+        "valor": 4,
+        "texto": "4"
+      },
+      "nao_da_para_afirmar": {
+        "valor": 4,
+        "texto": "4"
+      },
+      "poucos_postos": {
+        "valor": 6,
+        "texto": "6"
+      },
+      "com_leitura": {
+        "valor": 8,
+        "texto": "8"
+      },
+      "abaixo_postos_min": {
+        "valor": 4,
+        "texto": "4"
+      },
+      "abaixo_postos_max": {
+        "valor": 6,
+        "texto": "6"
+      },
+      "ranking": {
+        "01": {
+          "bairro": "B04",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": 0.031021,
+            "texto": "3,1%"
+          },
+          "ic95_inf_pct": {
+            "valor": 0.02978,
+            "texto": "3,0%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.036475,
+            "texto": "3,6%"
+          },
+          "diferenca_reais": {
+            "valor": 0.163593,
+            "texto": "R$ 0,16"
+          }
+        },
+        "02": {
+          "bairro": "B02",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 5,
+          "diferenca_pct": {
+            "valor": 0.014881,
+            "texto": "1,5%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.009533,
+            "texto": "-1,0%",
+            "texto_sem_sinal": "1,0%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.029175,
+            "texto": "2,9%"
+          },
+          "diferenca_reais": {
+            "valor": 0.088828,
+            "texto": "R$ 0,09"
+          }
+        },
+        "03": {
+          "bairro": "B10",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": 6e-05,
+            "texto": "0,0%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.012252,
+            "texto": "-1,2%",
+            "texto_sem_sinal": "1,2%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.015456,
+            "texto": "1,5%"
+          },
+          "diferenca_reais": {
+            "valor": 0.009842,
+            "texto": "R$ 0,01"
+          }
+        },
+        "04": {
+          "bairro": "B13",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 8,
+          "diferenca_pct": {
+            "valor": -0.003277,
+            "texto": "-0,3%",
+            "texto_sem_sinal": "0,3%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.03118,
+            "texto": "-3,1%",
+            "texto_sem_sinal": "3,1%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.018412,
+            "texto": "1,8%"
+          },
+          "diferenca_reais": {
+            "valor": -0.017881,
+            "texto": "-R$ 0,02",
+            "texto_sem_sinal": "R$ 0,02"
+          }
+        },
+        "05": {
+          "bairro": "B05",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": -0.005174,
+            "texto": "-0,5%",
+            "texto_sem_sinal": "0,5%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.008147,
+            "texto": "-0,8%",
+            "texto_sem_sinal": "0,8%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.001722,
+            "texto": "-0,2%",
+            "texto_sem_sinal": "0,2%"
+          },
+          "diferenca_reais": {
+            "valor": -0.027187,
+            "texto": "-R$ 0,03",
+            "texto_sem_sinal": "R$ 0,03"
+          }
+        },
+        "06": {
+          "bairro": "B08",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 4,
+          "diferenca_pct": {
+            "valor": -0.010497,
+            "texto": "-1,0%",
+            "texto_sem_sinal": "1,0%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.050401,
+            "texto": "-5,0%",
+            "texto_sem_sinal": "5,0%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.006086,
+            "texto": "0,6%"
+          },
+          "diferenca_reais": {
+            "valor": -0.054728,
+            "texto": "-R$ 0,05",
+            "texto_sem_sinal": "R$ 0,05"
+          }
+        },
+        "07": {
+          "bairro": "B01",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": -0.021035,
+            "texto": "-2,1%",
+            "texto_sem_sinal": "2,1%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.063885,
+            "texto": "-6,4%",
+            "texto_sem_sinal": "6,4%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.021919,
+            "texto": "2,2%"
+          },
+          "diferenca_reais": {
+            "valor": -0.114938,
+            "texto": "-R$ 0,11",
+            "texto_sem_sinal": "R$ 0,11"
+          }
+        },
+        "08": {
+          "bairro": "B07",
+          "leitura": "poucos_postos",
+          "postos": 3,
+          "diferenca_pct": {
+            "valor": -0.022222,
+            "texto": "-2,2%",
+            "texto_sem_sinal": "2,2%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.050895,
+            "texto": "-5,1%",
+            "texto_sem_sinal": "5,1%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.00977,
+            "texto": "1,0%"
+          },
+          "diferenca_reais": {
+            "valor": -0.117853,
+            "texto": "-R$ 0,12",
+            "texto_sem_sinal": "R$ 0,12"
+          }
+        },
+        "09": {
+          "bairro": "B11",
+          "leitura": "abaixo",
+          "postos": 4,
+          "diferenca_pct": {
+            "valor": -0.025826,
+            "texto": "-2,6%",
+            "texto_sem_sinal": "2,6%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.043939,
+            "texto": "-4,4%",
+            "texto_sem_sinal": "4,4%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.003257,
+            "texto": "-0,3%",
+            "texto_sem_sinal": "0,3%"
+          },
+          "diferenca_reais": {
+            "valor": -0.138908,
+            "texto": "-R$ 0,14",
+            "texto_sem_sinal": "R$ 0,14"
+          }
+        },
+        "10": {
+          "bairro": "B06",
+          "leitura": "abaixo",
+          "postos": 6,
+          "diferenca_pct": {
+            "valor": -0.026154,
+            "texto": "-2,6%",
+            "texto_sem_sinal": "2,6%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.038003,
+            "texto": "-3,8%",
+            "texto_sem_sinal": "3,8%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.003296,
+            "texto": "-0,3%",
+            "texto_sem_sinal": "0,3%"
+          },
+          "diferenca_reais": {
+            "valor": -0.148423,
+            "texto": "-R$ 0,15",
+            "texto_sem_sinal": "R$ 0,15"
+          }
+        },
+        "11": {
+          "bairro": "B14",
+          "leitura": "abaixo",
+          "postos": 5,
+          "diferenca_pct": {
+            "valor": -0.028071,
+            "texto": "-2,8%",
+            "texto_sem_sinal": "2,8%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.054281,
+            "texto": "-5,4%",
+            "texto_sem_sinal": "5,4%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.004708,
+            "texto": "-0,5%",
+            "texto_sem_sinal": "0,5%"
+          },
+          "diferenca_reais": {
+            "valor": -0.150018,
+            "texto": "-R$ 0,15",
+            "texto_sem_sinal": "R$ 0,15"
+          }
+        },
+        "12": {
+          "bairro": "B03",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 12,
+          "diferenca_pct": {
+            "valor": -0.032219,
+            "texto": "-3,2%",
+            "texto_sem_sinal": "3,2%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.049799,
+            "texto": "-5,0%",
+            "texto_sem_sinal": "5,0%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.01816,
+            "texto": "1,8%"
+          },
+          "diferenca_reais": {
+            "valor": -0.187779,
+            "texto": "-R$ 0,19",
+            "texto_sem_sinal": "R$ 0,19"
+          }
+        },
+        "13": {
+          "bairro": "B09",
+          "leitura": "poucos_postos",
+          "postos": 3,
+          "diferenca_pct": {
+            "valor": -0.039532,
+            "texto": "-4,0%",
+            "texto_sem_sinal": "4,0%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.047838,
+            "texto": "-4,8%",
+            "texto_sem_sinal": "4,8%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.032023,
+            "texto": "-3,2%",
+            "texto_sem_sinal": "3,2%"
+          },
+          "diferenca_reais": {
+            "valor": -0.204348,
+            "texto": "-R$ 0,20",
+            "texto_sem_sinal": "R$ 0,20"
+          }
+        },
+        "14": {
+          "bairro": "B12",
+          "leitura": "abaixo",
+          "postos": 4,
+          "diferenca_pct": {
+            "valor": -0.043528,
+            "texto": "-4,4%",
+            "texto_sem_sinal": "4,4%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.056166,
+            "texto": "-5,6%",
+            "texto_sem_sinal": "5,6%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.020684,
+            "texto": "-2,1%",
+            "texto_sem_sinal": "2,1%"
+          },
+          "diferenca_reais": {
+            "valor": -0.227454,
+            "texto": "-R$ 0,23",
+            "texto_sem_sinal": "R$ 0,23"
+          }
+        }
+      },
+      "estabilidade_2019a2022_x_2023a2026": {
+        "bairros": {
+          "valor": 14,
+          "texto": "14"
+        },
+        "spearman": {
+          "valor": 0.850549,
+          "texto": "0,85"
+        },
+        "p_valor": {
+          "valor": 0.0005,
+          "texto": "< 0,001"
+        },
+        "ic95_inf": {
+          "valor": 0.553558,
+          "texto": "0,55"
+        },
+        "ic95_sup": {
+          "valor": 0.973034,
+          "texto": "0,97"
+        }
+      },
+      "anos_seguidos": {
+        "comparacoes": {
+          "valor": 7,
+          "texto": "7"
+        },
+        "spearman_mediano": {
+          "valor": 0.753846,
+          "texto": "0,75"
+        },
+        "com_p_abaixo_de_5pct": {
+          "valor": 4,
+          "texto": "4"
+        }
+      }
+    },
+    "etanol": {
+      "acima_da_mediana": {
+        "valor": 0,
+        "texto": "0"
+      },
+      "abaixo_da_mediana": {
+        "valor": 1,
+        "texto": "1"
+      },
+      "nao_da_para_afirmar": {
+        "valor": 7,
+        "texto": "7"
+      },
+      "poucos_postos": {
+        "valor": 6,
+        "texto": "6"
+      },
+      "com_leitura": {
+        "valor": 8,
+        "texto": "8"
+      },
+      "abaixo_postos_min": {
+        "valor": 4,
+        "texto": "4"
+      },
+      "abaixo_postos_max": {
+        "valor": 4,
+        "texto": "4"
+      },
+      "ranking": {
+        "01": {
+          "bairro": "B04",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": 0.043433,
+            "texto": "4,3%"
+          },
+          "ic95_inf_pct": {
+            "valor": 0.037994,
+            "texto": "3,8%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.05254,
+            "texto": "5,3%"
+          },
+          "diferenca_reais": {
+            "valor": 0.149351,
+            "texto": "R$ 0,15"
+          }
+        },
+        "02": {
+          "bairro": "B02",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 5,
+          "diferenca_pct": {
+            "valor": 0.025152,
+            "texto": "2,5%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.014329,
+            "texto": "-1,4%",
+            "texto_sem_sinal": "1,4%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.043446,
+            "texto": "4,3%"
+          },
+          "diferenca_reais": {
+            "valor": 0.096288,
+            "texto": "R$ 0,10"
+          }
+        },
+        "03": {
+          "bairro": "B10",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": 0.003788,
+            "texto": "0,4%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.016684,
+            "texto": "-1,7%",
+            "texto_sem_sinal": "1,7%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.026017,
+            "texto": "2,6%"
+          },
+          "diferenca_reais": {
+            "valor": 0.02182,
+            "texto": "R$ 0,02"
+          }
+        },
+        "04": {
+          "bairro": "B13",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 9,
+          "diferenca_pct": {
+            "valor": 0.002887,
+            "texto": "0,3%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.027818,
+            "texto": "-2,8%",
+            "texto_sem_sinal": "2,8%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.028187,
+            "texto": "2,8%"
+          },
+          "diferenca_reais": {
+            "valor": 0.010855,
+            "texto": "R$ 0,01"
+          }
+        },
+        "05": {
+          "bairro": "B08",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 4,
+          "diferenca_pct": {
+            "valor": -0.009062,
+            "texto": "-0,9%",
+            "texto_sem_sinal": "0,9%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.049435,
+            "texto": "-4,9%",
+            "texto_sem_sinal": "4,9%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.011237,
+            "texto": "1,1%"
+          },
+          "diferenca_reais": {
+            "valor": -0.030395,
+            "texto": "-R$ 0,03",
+            "texto_sem_sinal": "R$ 0,03"
+          }
+        },
+        "06": {
+          "bairro": "B05",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": -0.011071,
+            "texto": "-1,1%",
+            "texto_sem_sinal": "1,1%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.021112,
+            "texto": "-2,1%",
+            "texto_sem_sinal": "2,1%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.002479,
+            "texto": "-0,2%",
+            "texto_sem_sinal": "0,2%"
+          },
+          "diferenca_reais": {
+            "valor": -0.039687,
+            "texto": "-R$ 0,04",
+            "texto_sem_sinal": "R$ 0,04"
+          }
+        },
+        "07": {
+          "bairro": "B01",
+          "leitura": "poucos_postos",
+          "postos": 2,
+          "diferenca_pct": {
+            "valor": -0.011362,
+            "texto": "-1,1%",
+            "texto_sem_sinal": "1,1%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.071419,
+            "texto": "-7,1%",
+            "texto_sem_sinal": "7,1%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.051303,
+            "texto": "5,1%"
+          },
+          "diferenca_reais": {
+            "valor": -0.046728,
+            "texto": "-R$ 0,05",
+            "texto_sem_sinal": "R$ 0,05"
+          }
+        },
+        "08": {
+          "bairro": "B06",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 6,
+          "diferenca_pct": {
+            "valor": -0.018478,
+            "texto": "-1,8%",
+            "texto_sem_sinal": "1,8%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.037513,
+            "texto": "-3,8%",
+            "texto_sem_sinal": "3,8%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.007444,
+            "texto": "0,7%"
+          },
+          "diferenca_reais": {
+            "valor": -0.074767,
+            "texto": "-R$ 0,07",
+            "texto_sem_sinal": "R$ 0,07"
+          }
+        },
+        "09": {
+          "bairro": "B14",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 5,
+          "diferenca_pct": {
+            "valor": -0.020673,
+            "texto": "-2,1%",
+            "texto_sem_sinal": "2,1%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.06189,
+            "texto": "-6,2%",
+            "texto_sem_sinal": "6,2%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.011159,
+            "texto": "1,1%"
+          },
+          "diferenca_reais": {
+            "valor": -0.069402,
+            "texto": "-R$ 0,07",
+            "texto_sem_sinal": "R$ 0,07"
+          }
+        },
+        "10": {
+          "bairro": "B11",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 4,
+          "diferenca_pct": {
+            "valor": -0.021319,
+            "texto": "-2,1%",
+            "texto_sem_sinal": "2,1%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.050189,
+            "texto": "-5,0%",
+            "texto_sem_sinal": "5,0%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.003954,
+            "texto": "0,4%"
+          },
+          "diferenca_reais": {
+            "valor": -0.068549,
+            "texto": "-R$ 0,07",
+            "texto_sem_sinal": "R$ 0,07"
+          }
+        },
+        "11": {
+          "bairro": "B07",
+          "leitura": "poucos_postos",
+          "postos": 3,
+          "diferenca_pct": {
+            "valor": -0.026698,
+            "texto": "-2,7%",
+            "texto_sem_sinal": "2,7%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.062668,
+            "texto": "-6,3%",
+            "texto_sem_sinal": "6,3%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.017371,
+            "texto": "1,7%"
+          },
+          "diferenca_reais": {
+            "valor": -0.0923,
+            "texto": "-R$ 0,09",
+            "texto_sem_sinal": "R$ 0,09"
+          }
+        },
+        "12": {
+          "bairro": "B03",
+          "leitura": "nao_da_para_afirmar",
+          "postos": 12,
+          "diferenca_pct": {
+            "valor": -0.032472,
+            "texto": "-3,2%",
+            "texto_sem_sinal": "3,2%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.058357,
+            "texto": "-5,8%",
+            "texto_sem_sinal": "5,8%"
+          },
+          "ic95_sup_pct": {
+            "valor": 0.045938,
+            "texto": "4,6%"
+          },
+          "diferenca_reais": {
+            "valor": -0.125534,
+            "texto": "-R$ 0,13",
+            "texto_sem_sinal": "R$ 0,13"
+          }
+        },
+        "13": {
+          "bairro": "B09",
+          "leitura": "poucos_postos",
+          "postos": 3,
+          "diferenca_pct": {
+            "valor": -0.034908,
+            "texto": "-3,5%",
+            "texto_sem_sinal": "3,5%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.048696,
+            "texto": "-4,9%",
+            "texto_sem_sinal": "4,9%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.031736,
+            "texto": "-3,2%",
+            "texto_sem_sinal": "3,2%"
+          },
+          "diferenca_reais": {
+            "valor": -0.124051,
+            "texto": "-R$ 0,12",
+            "texto_sem_sinal": "R$ 0,12"
+          }
+        },
+        "14": {
+          "bairro": "B12",
+          "leitura": "abaixo",
+          "postos": 4,
+          "diferenca_pct": {
+            "valor": -0.044898,
+            "texto": "-4,5%",
+            "texto_sem_sinal": "4,5%"
+          },
+          "ic95_inf_pct": {
+            "valor": -0.055396,
+            "texto": "-5,5%",
+            "texto_sem_sinal": "5,5%"
+          },
+          "ic95_sup_pct": {
+            "valor": -0.007703,
+            "texto": "-0,8%",
+            "texto_sem_sinal": "0,8%"
+          },
+          "diferenca_reais": {
+            "valor": -0.152797,
+            "texto": "-R$ 0,15",
+            "texto_sem_sinal": "R$ 0,15"
+          }
+        }
+      },
+      "estabilidade_2019a2022_x_2023a2026": {
+        "bairros": {
+          "valor": 14,
+          "texto": "14"
+        },
+        "spearman": {
+          "valor": 0.604396,
+          "texto": "0,60"
+        },
+        "p_valor": {
+          "valor": 0.026097,
+          "texto": "0,026"
+        },
+        "ic95_inf": {
+          "valor": 0.076225,
+          "texto": "0,08"
+        },
+        "ic95_sup": {
+          "valor": 0.872742,
+          "texto": "0,87"
+        }
+      },
+      "anos_seguidos": {
+        "comparacoes": {
+          "valor": 7,
+          "texto": "7"
+        },
+        "spearman_mediano": {
+          "valor": 0.654545,
+          "texto": "0,65"
+        },
+        "com_p_abaixo_de_5pct": {
+          "valor": 4,
+          "texto": "4"
+        }
+      }
+    },
+    "holm": {
+      "testes": {
+        "valor": 16,
+        "texto": "16"
+      },
+      "gasolina": {
+        "acima": {
+          "valor": 0,
+          "texto": "0"
+        },
+        "abaixo": {
+          "valor": 1,
+          "texto": "1"
+        },
+        "menor_p_ajustado": {
+          "valor": 0.015992,
+          "texto": "0,016"
+        }
+      },
+      "etanol": {
+        "acima": {
+          "valor": 0,
+          "texto": "0"
+        },
+        "abaixo": {
+          "valor": 1,
+          "texto": "1"
+        },
+        "menor_p_ajustado": {
+          "valor": 0.015992,
+          "texto": "0,016"
+        }
+      }
+    }
+  },
+  "d_repasse": {
+    "mudancas": {
+      "gasolina": {
+        "visitas_em_semanas_seguidas": {
+          "valor": 6185,
+          "texto": "6.185"
+        },
+        "pct_com_mudanca": {
+          "valor": 0.348747,
+          "texto": "35%"
+        },
+        "variacao_mediana_quando_mudou": {
+          "valor": 0.1,
+          "texto": "R$ 0,10"
+        }
+      },
+      "etanol": {
+        "visitas_em_semanas_seguidas": {
+          "valor": 6212,
+          "texto": "6.212"
+        },
+        "pct_com_mudanca": {
+          "valor": 0.463619,
+          "texto": "46%"
+        },
+        "variacao_mediana_quando_mudou": {
+          "valor": 0.1,
+          "texto": "R$ 0,10"
+        }
+      }
+    },
+    "gasolina": {
+      "semanas_com_alta_media_simples": {
+        "valor": 36,
+        "texto": "36"
+      },
+      "maior_distancia_indice_media_simples": {
+        "valor": 0.114506,
+        "texto": "R$ 0,11"
+      },
+      "semanas_com_alta_indice_ajustado": {
+        "valor": 26,
+        "texto": "26"
+      },
+      "eventos": {
+        "valor": 16,
+        "texto": "16"
+      },
+      "semana_0": {
+        "eventos_usados": {
+          "valor": 15,
+          "texto": "15"
+        },
+        "fracao_media": {
+          "valor": 0.982867,
+          "texto": "98%"
+        },
+        "ic95_inf": {
+          "valor": 0.839706,
+          "texto": "84%"
+        },
+        "ic95_sup": {
+          "valor": 1.13621,
+          "texto": "114%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.8227,
+          "texto": "82%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.706574,
+          "texto": "71%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.920056,
+          "texto": "92%"
+        }
+      },
+      "semana_1": {
+        "eventos_usados": {
+          "valor": 16,
+          "texto": "16"
+        },
+        "fracao_media": {
+          "valor": 1.210489,
+          "texto": "121%"
+        },
+        "ic95_inf": {
+          "valor": 0.674776,
+          "texto": "67%"
+        },
+        "ic95_sup": {
+          "valor": 1.746549,
+          "texto": "175%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.820535,
+          "texto": "82%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.676327,
+          "texto": "68%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.929332,
+          "texto": "93%"
+        }
+      },
+      "semana_2": {
+        "eventos_usados": {
+          "valor": 16,
+          "texto": "16"
+        },
+        "fracao_media": {
+          "valor": 0.87798,
+          "texto": "88%"
+        },
+        "ic95_inf": {
+          "valor": -0.118339,
+          "texto": "-12%",
+          "texto_sem_sinal": "12%"
+        },
+        "ic95_sup": {
+          "valor": 1.72685,
+          "texto": "173%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.738331,
+          "texto": "74%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.569797,
+          "texto": "57%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.882463,
+          "texto": "88%"
+        }
+      },
+      "semana_3": {
+        "eventos_usados": {
+          "valor": 15,
+          "texto": "15"
+        },
+        "fracao_media": {
+          "valor": 1.14909,
+          "texto": "115%"
+        },
+        "ic95_inf": {
+          "valor": -0.162932,
+          "texto": "-16%",
+          "texto_sem_sinal": "16%"
+        },
+        "ic95_sup": {
+          "valor": 2.143844,
+          "texto": "214%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.783787,
+          "texto": "78%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.609761,
+          "texto": "61%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.927155,
+          "texto": "93%"
+        }
+      },
+      "semanas_calmas": {
+        "semanas": {
+          "valor": 145,
+          "texto": "145"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.111289,
+          "texto": "11%"
+        },
+        "ic95_inf": {
+          "valor": 0.090292,
+          "texto": "9%"
+        },
+        "ic95_sup": {
+          "valor": 0.134897,
+          "texto": "13%"
+        }
+      }
+    },
+    "etanol": {
+      "semanas_com_alta_media_simples": {
+        "valor": 75,
+        "texto": "75"
+      },
+      "maior_distancia_indice_media_simples": {
+        "valor": 0.094897,
+        "texto": "R$ 0,09"
+      },
+      "semanas_com_alta_indice_ajustado": {
+        "valor": 50,
+        "texto": "50"
+      },
+      "eventos": {
+        "valor": 27,
+        "texto": "27"
+      },
+      "semana_0": {
+        "eventos_usados": {
+          "valor": 26,
+          "texto": "26"
+        },
+        "fracao_media": {
+          "valor": 0.82088,
+          "texto": "82%"
+        },
+        "ic95_inf": {
+          "valor": 0.470968,
+          "texto": "47%"
+        },
+        "ic95_sup": {
+          "valor": 1.09337,
+          "texto": "109%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.710376,
+          "texto": "71%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.603238,
+          "texto": "60%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.80213,
+          "texto": "80%"
+        }
+      },
+      "semana_1": {
+        "eventos_usados": {
+          "valor": 27,
+          "texto": "27"
+        },
+        "fracao_media": {
+          "valor": 1.208732,
+          "texto": "121%"
+        },
+        "ic95_inf": {
+          "valor": 0.792292,
+          "texto": "79%"
+        },
+        "ic95_sup": {
+          "valor": 1.584927,
+          "texto": "158%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.755369,
+          "texto": "76%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.64032,
+          "texto": "64%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.856434,
+          "texto": "86%"
+        }
+      },
+      "semana_2": {
+        "eventos_usados": {
+          "valor": 27,
+          "texto": "27"
+        },
+        "fracao_media": {
+          "valor": 1.35401,
+          "texto": "135%"
+        },
+        "ic95_inf": {
+          "valor": 0.915078,
+          "texto": "92%"
+        },
+        "ic95_sup": {
+          "valor": 1.791887,
+          "texto": "179%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.751506,
+          "texto": "75%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.633274,
+          "texto": "63%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.854024,
+          "texto": "85%"
+        }
+      },
+      "semana_3": {
+        "eventos_usados": {
+          "valor": 25,
+          "texto": "25"
+        },
+        "fracao_media": {
+          "valor": 1.596476,
+          "texto": "160%"
+        },
+        "ic95_inf": {
+          "valor": 0.97787,
+          "texto": "98%"
+        },
+        "ic95_sup": {
+          "valor": 2.212217,
+          "texto": "221%"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.76315,
+          "texto": "76%"
+        },
+        "pct_subiram_ic95_inf": {
+          "valor": 0.63319,
+          "texto": "63%"
+        },
+        "pct_subiram_ic95_sup": {
+          "valor": 0.873386,
+          "texto": "87%"
+        }
+      },
+      "semanas_calmas": {
+        "semanas": {
+          "valor": 70,
+          "texto": "70"
+        },
+        "pct_postos_que_subiram": {
+          "valor": 0.111818,
+          "texto": "11%"
+        },
+        "ic95_inf": {
+          "valor": 0.08198,
+          "texto": "8%"
+        },
+        "ic95_sup": {
+          "valor": 0.146812,
+          "texto": "15%"
+        }
+      }
+    }
+  },
+  "e_margem": {
+    "etanol": {
+      "bandeirada": {
+        "postos": {
+          "valor": 111,
+          "texto": "111"
+        },
+        "mediana": {
+          "valor": 0.3455,
+          "texto": "R$ 0,35"
+        },
+        "p25": {
+          "valor": 0.28975,
+          "texto": "R$ 0,29"
+        },
+        "p75": {
+          "valor": 0.432625,
+          "texto": "R$ 0,43"
+        }
+      },
+      "branca": {
+        "postos": {
+          "valor": 64,
+          "texto": "64"
+        },
+        "mediana": {
+          "valor": 0.299,
+          "texto": "R$ 0,30"
+        },
+        "p25": {
+          "valor": 0.2395,
+          "texto": "R$ 0,24"
+        },
+        "p75": {
+          "valor": 0.369,
+          "texto": "R$ 0,37"
+        }
+      },
+      "todos": {
+        "postos": {
+          "valor": 159,
+          "texto": "159"
+        },
+        "mediana": {
+          "valor": 0.333,
+          "texto": "R$ 0,33"
+        },
+        "p25": {
+          "valor": 0.272,
+          "texto": "R$ 0,27"
+        },
+        "p75": {
+          "valor": 0.419,
+          "texto": "R$ 0,42"
+        }
+      }
+    },
+    "gasolina": {
+      "bandeirada": {
+        "postos": {
+          "valor": 111,
+          "texto": "111"
+        },
+        "mediana": {
+          "valor": 0.416,
+          "texto": "R$ 0,42"
+        },
+        "p25": {
+          "valor": 0.347,
+          "texto": "R$ 0,35"
+        },
+        "p75": {
+          "valor": 0.494,
+          "texto": "R$ 0,49"
+        }
+      },
+      "branca": {
+        "postos": {
+          "valor": 63,
+          "texto": "63"
+        },
+        "mediana": {
+          "valor": 0.399,
+          "texto": "R$ 0,40"
+        },
+        "p25": {
+          "valor": 0.344,
+          "texto": "R$ 0,34"
+        },
+        "p75": {
+          "valor": 0.474,
+          "texto": "R$ 0,47"
+        }
+      },
+      "todos": {
+        "postos": {
+          "valor": 159,
+          "texto": "159"
+        },
+        "mediana": {
+          "valor": 0.41,
+          "texto": "R$ 0,41"
+        },
+        "p25": {
+          "valor": 0.347,
+          "texto": "R$ 0,35"
+        },
+        "p75": {
+          "valor": 0.489,
+          "texto": "R$ 0,49"
+        }
+      }
+    },
+    "periodo": {
+      "valor": [
+        "2019-01-01",
+        "2020-08-01"
+      ],
+      "texto": "01/2019 a 08/2020"
+    }
+  }
 }

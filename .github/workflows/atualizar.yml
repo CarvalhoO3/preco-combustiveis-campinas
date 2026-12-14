@@ -1,0 +1,151 @@
+name: Atualizar dados e publicar
+
+on:
+  schedule:
+    # Toda terça às 09:37 UTC (06:37 em Brasília). Minuto "quebrado" para fugir do pico do GitHub.
+    - cron: "37 9 * * 2"
+  workflow_dispatch:
+  pull_request:
+
+# Padrão: só leitura. Cada job pede apenas o que precisa.
+permissions:
+  contents: read
+
+concurrency:
+  group: atualizar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Em pull request: testa o dbt com dados sintéticos (não baixa da ANP, não grava, não publica).
+  testar:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+      DBT_TARGET: local
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Gerar dados sintéticos de teste
+        run: python scripts/gerar_parquet_teste.py teste/dados_sinteticos/precos_teste.parquet
+
+      - name: dbt build (dados sintéticos)
+        working-directory: dbt
+        run: |
+          dbt build --vars "{caminho_parquet: '${GITHUB_WORKSPACE}/teste/dados_sinteticos/*.parquet'}"
+
+  # Agendado ou manual: baixa da ANP, roda o dbt e monta o site.
+  atualizar:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      pages: read       # configure-pages lê a configuração do Pages
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      # Os dados não ficam no repositório (dados/ está no .gitignore). O cache guarda os arquivos
+      # já baixados entre execuções; o baixar.py pula o que já existe e só busca o que é novo.
+      - name: Restaurar dados já baixados
+        uses: actions/cache@v4
+        with:
+          path: dados
+          key: dados-anp-${{ github.run_id }}
+          restore-keys: dados-anp-
+
+      - name: Baixar dados da ANP
+        run: python -I baixar.py   # -I: modo isolado (não carrega módulos da pasta atual por acidente)
+
+      - name: Escolher alvo do dbt (MotherDuck se o secret existir, senão local)
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+        run: |
+          if [ -n "$MOTHERDUCK_TOKEN" ]; then
+            echo "DBT_TARGET=motherduck" >> "$GITHUB_ENV"
+            # cria o banco no MotherDuck na primeira execução (token lido da variável, nunca impresso)
+            python -c "import os, duckdb; c = duckdb.connect('md:', config={'motherduck_token': os.environ['MOTHERDUCK_TOKEN']}); c.execute('create database if not exists combustivel_campinas')"
+            echo "Alvo: motherduck"
+          else
+            echo "DBT_TARGET=local" >> "$GITHUB_ENV"
+            echo "Alvo: local (secret MOTHERDUCK_TOKEN não configurado)"
+          fi
+
+      - name: dbt build (modelos + testes)
+        working-directory: dbt
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+        run: |
+          dbt build --vars "{caminho_parquet: '${GITHUB_WORKSPACE}/dados/parquet/*.parquet'}"
+
+      - name: Gerar documentação do dbt
+        working-directory: dbt
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+        run: |
+          dbt docs generate --static --vars "{caminho_parquet: '${GITHUB_WORKSPACE}/dados/parquet/*.parquet'}"
+
+      - name: Exportar marts (Parquet e CSV para painel e Power BI)
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+        run: python scripts/exportar_marts.py _site/dados
+
+      - name: Montar o site (painel + docs + dados)
+        run: |
+          mkdir -p _site/docs
+          cp dbt/target/static_index.html _site/docs/index.html
+          # painel.html é gerado pelo painel.py a partir de resultados/ (versionado) e vai para o mesmo endereço de antes
+          cp painel.html index.html _site/
+          if [ ! -f _site/index.html ]; then
+            printf '%s\n' '<!doctype html><meta charset="utf-8"><title>Combustível em Campinas</title>' \
+              '<h1>Preço de combustível em Campinas</h1>' \
+              '<p><a href="docs/">Documentação do dbt</a> · <a href="dados/">Dados exportados</a></p>' > _site/index.html
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publicar:
+    needs: atualizar
+    # O ambiente github-pages só aceita a branch padrão.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

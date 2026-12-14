@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_precos
+    description: >
+      Coletas de preço da ANP em Campinas, uma linha por coleta, com tipos corretos (data, decimal),
+      nomes padronizados: CNPJ só com dígitos, bairro sem abreviação, produto padronizado,
+      bandeira com Petrobras Distribuidora/Vibra Energia/Vibra unificadas em VIBRA,
+      tipo de bandeira (BRANCA x BANDEIRADA), unidade padronizada e a semana ISO de cada coleta.
+      Linhas de outros municípios da RMC são descartadas aqui (variável `municipio`).
+      A codificação dos arquivos (Latin-1 em 2021/2, UTF-8 nos demais) é resolvida no baixar.py,
+      antes do Parquet.
+    columns:
+      - name: cnpj
+        description: CNPJ do posto só com os 14 dígitos (chega com e sem máscara).
+        data_tests:
+          - not_null
+      - name: revenda
+        description: Razão social do posto, em maiúsculas.
+      - name: municipio
+        description: Município sem acento e em maiúsculas.
+      - name: bairro
+        description: >
+          Bairro sem acento, maiúsculo, com abreviações por extenso (JD, PQ, VL, STA...) e
+          correções manuais da seed de_para_bairro; 'NAO INFORMADO' quando vazio.
+        data_tests:
+          - not_null
+      - name: cep
+        description: CEP só com dígitos.
+      - name: produto
+        description: Produto padronizado (GASOLINA_COMUM, GASOLINA_ADITIVADA, ETANOL, DIESEL_S500, DIESEL_S10, DIESEL_S50, GNV).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GASOLINA_COMUM', 'GASOLINA_ADITIVADA', 'ETANOL', 'DIESEL_S500', 'DIESEL_S10', 'DIESEL_S50', 'GNV']
+      - name: produto_original
+        description: Produto exatamente como a ANP escreveu (para auditoria).
+      - name: bandeira
+        description: Rede do posto. PETROBRAS DISTRIBUIDORA S.A., VIBRA ENERGIA e VIBRA viram VIBRA; BRANCA fica separada.
+        data_tests:
+          - not_null
+      - name: bandeira_original
+        description: Bandeira sem acento e em maiúsculas, como veio da ANP (para auditoria).
+      - name: tipo_bandeira
+        description: BRANCA quando o posto não tem distribuidora exclusiva; BANDEIRADA nos demais casos.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BRANCA', 'BANDEIRADA']
+      - name: data_coleta
+        description: Dia em que a ANP coletou o preço. Há um buraco sem coleta de 24/08 a 26/10/2020.
+        data_tests:
+          - not_null
+      - name: semana_inicio
+        description: Segunda-feira da semana ISO da coleta.
+        data_tests:
+          - not_null
+      - name: ano_iso
+        description: Ano ISO da semana (pode ser diferente do ano civil no fim/começo do ano).
+      - name: semana_iso
+        description: Número da semana ISO (1 a 53).
+      - name: mes
+        description: Primeiro dia do mês da coleta.
+      - name: trimestre
+        description: Primeiro dia do trimestre da coleta.
+      - name: preco_venda
+        description: Preço de venda ao consumidor (R$ por litro; R$ por m³ no GNV).
+        data_tests:
+          - not_null
+          - preco_plausivel
+      - name: preco_compra
+        description: Preço de compra do posto. A ANP só publicou até 17/08/2020; depois vem vazio.
+        data_tests:
+          - preco_plausivel
+      - name: unidade
+        description: Unidade padronizada (R$/LITRO ou R$/M3; a ANP escreve m3 e m³).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['R$/LITRO', 'R$/M3']
+      - name: arquivo_origem
+        description: Arquivo da ANP de onde a linha veio.

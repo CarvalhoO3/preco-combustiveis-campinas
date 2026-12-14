@@ -1,99 +1,149 @@
-# Onde abastecer mais barato em Campinas e região
+# Preço da bomba em Campinas
 
-Projeto de portfólio de análise de dados com os preços de combustíveis que a ANP coleta nos postos, de dez/2024 a nov/2026.
+Português · [English](README.en.md)
 
-**[Ver o painel](https://carvalhoo3.github.io/preco-combustiveis-campinas/painel.html)**
+Num mesmo bairro e na mesma semana, o posto de bandeira branca de Campinas cobrou em média **R$ 0,22 a menos** pelo litro da gasolina comum que o posto bandeirado (intervalo de 95%: R$ 0,19 a R$ 0,29 a menos). A conta usa a pesquisa semanal da ANP de 31/12/2018 a 30/11/2026, com 174 postos e 399 semanas de coleta. No mesmo período, o etanol custou até 70% da gasolina em 263 das 399 semanas.
 
-![Preço médio por cidade](graficos/ranking_cidades.png)
+Painel: https://carvalhoo3.github.io/preco-combustiveis-campinas/painel.html
 
-## Pergunta de negócio
+Este repositório começou como uma análise em SQLite dos preços de Campinas e cidades vizinhas. Esta versão refaz o projeto como pipeline: baixa os arquivos da ANP toda semana, monta as tabelas com dbt e testa os dados antes de qualquer número sair.
 
-Quem mora em Campinas ou numa cidade vizinha e quer gastar menos no posto: onde e quando sai mais barato abastecer?
-
-1. Quanto custou o litro da gasolina comum e do etanol, mês a mês.
-2. Quais cidades e quais bairros foram mais baratos.
-3. Quanto muda o preço entre o posto mais caro e o mais barato da mesma cidade.
-4. Em que meses o etanol compensou (regra dos 70% do preço da gasolina).
-5. Quanto o preço subiu ou caiu no período.
-6. Se posto de bandeira branca cobra menos.
-
-## Dados
-
-- Fonte: [Série Histórica de Preços de Combustíveis e de GLP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis), da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP). Uma empresa contratada pela ANP faz uma pesquisa semanal de preços numa amostra de postos.
-- Licença: Creative Commons Attribution (CC BY), conforme a [página do conjunto no dados.gov.br](https://dados.gov.br/dados/conjuntos-dados/serie-historica-de-precos-de-combustiveis-e-de-glp); uso com crédito à fonte (ANP).
-- Arquivos usados: os 24 CSVs mensais de "Etanol Hidratado + Gasolina C", de dez/2024 a nov/2026 (nov/2026 era o mês completo mais recente quando a análise foi feita). São cerca de 1,1 milhão de linhas no Brasil inteiro.
-- Filtros: estado de SP; cidades Campinas, Jundiaí, Valinhos, Vinhedo, Indaiatuba, Sumaré, Hortolândia, Americana, Paulínia e Bragança Paulista; produtos gasolina comum e etanol (a gasolina aditivada ficou de fora). Amparo também foi pedida, mas não aparece na pesquisa da ANP.
-- Depois do filtro: 23.313 preços coletados em 422 postos de 10 cidades.
-
-Os CSVs não estão no repositório (são cerca de 190 MB). O `analise.py` baixa os arquivos direto do site da ANP na primeira vez que roda.
-
-## O que foi feito
-
-1. Conferência dos dados: o script conta as linhas de cada arquivo, confere se as datas caem no mês do arquivo, procura campos vazios e coletas repetidas (o mesmo posto, produto e dia) e mostra o menor e o maior preço. Não houve campo vazio nem coleta repetida, e nenhum preço fora do normal (gasolina entre R$ 4,99 e R$ 7,19; etanol entre R$ 2,95 e R$ 6,39), então nenhuma linha foi descartada.
-2. Banco SQLite: as coletas da região viram uma tabela num banco SQLite em memória, montado com pandas. O CNPJ do posto vira um número, e o nome do posto não entra no banco.
-3. 7 consultas SQL comentadas na pasta [`sql/`](sql/):
-   - `01_preco_mensal_regiao.sql`: preço médio mensal na região
-   - `02_ranking_cidades.sql`: ranking das cidades nos últimos 12 meses
-   - `03_etanol_compensa.sql`: etanol como % da gasolina, por cidade e mês
-   - `04_diferenca_na_cidade.sql`: posto mais barato x mais caro dentro de cada cidade
-   - `05_bairros.sql`: bairros com a gasolina mais barata
-   - `06_variacao_periodo.sql`: variação do primeiro para o último mês, por cidade
-   - `07_bandeira.sql`: bandeira branca x grandes distribuidoras
-4. Gráficos em [`graficos/`](graficos/), feitos com matplotlib.
-5. Painel de uma página: [`painel.html`](painel.html), gerado pelo `analise.py` a partir do modelo `painel_modelo.html`, com os resultados dos CSVs embutidos. Dá para escolher a cidade e ver o preço médio, a faixa entre postos e os meses em que o etanol compensou; tem gráficos interativos (desenhados em SVG, sem biblioteca), uma calculadora de quanto se economiza por tanque e tabelas que ordenam por coluna. Funciona no celular e, sem JavaScript, mostra os gráficos em PNG e as tabelas.
-6. O resultado de cada consulta fica em CSV na pasta `resultados/`.
-
-Cuidados nas contas:
-- O mesmo posto pode ser visitado várias vezes no mês. Para ele não pesar mais que os outros, tiro primeiro a média de cada posto e depois a média entre postos.
-- Ranking de cidades, bairros, diferença entre postos e bandeira usam os últimos 12 meses (dez/2025 a nov/2026), para refletir os preços mais recentes. A série mensal e a variação usam os 24 meses.
-- Na diferença entre postos, só entram postos com pelo menos 3 coletas no período, para um preço isolado não decidir o resultado.
-- No ranking de bairros, só entram bairros com pelo menos 3 postos pesquisados, para o resultado não apontar um posto específico. Os nomes de bairro vêm escritos de vários jeitos ("JD.", "JARDIM", com e sem acento), então o script escreve as abreviações por extenso e agrupa ignorando acentos; o nome exibido mantém o acento. Anhangabaú e Cambuí só aparecem sem acento na base, e o acento foi corrigido no nome exibido. Algumas grafias muito diferentes do mesmo bairro podem ter ficado separadas.
-- A regra dos 70% é aproximada: o etanol rende cerca de 70% da gasolina, mas isso muda de carro para carro.
-- A pesquisa da ANP é uma amostra: nem todo posto é visitado todo mês. Em alguns meses faltou coleta em Bragança Paulista (4 meses) e Paulínia (1 mês); essas células aparecem como "sem dado" no gráfico do etanol.
-- Na comparação por bandeira, um posto que trocou de bandeira no período conta nos dois grupos.
-
-## Conclusões
-
-Números gerados pelo `analise.py` (também em `resultados/conclusoes.md` e `resultados/numeros.json`):
-
-1. Cidade mais barata: nos últimos 12 meses (dez/25 a nov/26), Paulínia teve a gasolina comum mais barata, R$ 6,21 o litro em média, e Bragança Paulista a mais cara, R$ 6,46 (R$ 0,25 a mais por litro, cerca de R$ 13 num tanque de 50 litros). No etanol, a mais barata foi Paulínia (R$ 3,99).
-2. A diferença entre postos da mesma cidade foi bem maior que entre as médias das cidades: em Campinas, entre 82 postos, a média do mais caro ficou R$ 1,12 acima da do mais barato (19,4%, ou cerca de R$ 56 em 50 litros), contra R$ 0,25 entre a cidade mais barata e a mais cara. Em seguida vem Sumaré, com R$ 1,04 por litro (cerca de R$ 52 em 50 litros).
-3. Etanol x gasolina: na média da região, o etanol ficou em 70% ou menos do preço da gasolina em 22 dos 24 meses (ficaram de fora: jan/26 e fev/26). O melhor mês foi ago/26 (58,5%) e o pior, fev/26 (72,2%). Olhando cada cidade mês a mês, o etanol compensou em 211 de 235 combinações de cidade e mês.
-4. Bairros: entre 16 bairros com 3 postos ou mais pesquisados, a gasolina mais barata foi em Ponte Preta (Campinas), R$ 5,97 o litro, R$ 0,35 abaixo da média da região (R$ 6,32).
-5. Variação no período: de dez/24 a nov/26, a gasolina comum subiu 7,1% na região (R$ 5,93 para R$ 6,35) e o etanol subiu 4,6% (R$ 3,93 para R$ 4,11). O mês mais barato da gasolina foi dez/24 (R$ 5,93) e o mais caro, abr/26 (R$ 6,57).
-6. Bandeira: os 141 postos de bandeira branca (sem distribuidora exclusiva) cobraram em média R$ 6,16 pela gasolina comum, R$ 0,25 a menos que a média dos postos Ipiranga, Raízen (Shell) e Vibra (BR), R$ 6,41.
-
-Na prática: a diferença entre cidades é pequena perto da diferença entre postos da mesma cidade, e em quase todo o período o etanol ficou abaixo dos 70% da gasolina. São dados históricos; o preço de hoje pode ser outro.
-
-![Etanol como % da gasolina](graficos/etanol_compensa.png)
-
-![Posto mais barato x mais caro](graficos/diferenca_na_cidade.png)
-
-## Como rodar
-
-Precisa de Python 3.10 ou mais novo, com pandas, matplotlib e requests:
+## Caminho dos dados
 
 ```
-python -m pip install pandas matplotlib requests
+ANP: CSV semestrais e mensais (gov.br)
+   │  baixar.py  (Python: baixa, confere, padroniza)
+   ▼
+dados/parquet/*.parquet
+   │  dbt build  (DuckDB local, ou MotherDuck quando há token)
+   ▼
+staging ─► intermediate ─► marts      + testes do dbt
+   │  analise.py  (consultas de sql/ + bootstrap em numpy)
+   ▼
+resultados/*.csv  e  resultados/numeros.json
+   │  painel.py  (painel_modelo.html + dados agregados)
+   ▼
+painel.html no GitHub Pages, com a documentação do dbt em /docs
+
+GitHub Actions: toda terça baixa o que é novo, roda dbt build e publica o site.
+Em pull request, o mesmo dbt roda sobre dados sintéticos.
 ```
 
-Depois, dentro da pasta do projeto:
+## O que os dados respondem
+
+### a) Bandeira branca cobra menos?
+
+Só comparo postos do mesmo bairro, na mesma semana e com o mesmo produto: 855 pares de bairro e semana na gasolina, em 322 semanas. O posto branco cobrou R$ 0,22 a menos por litro (4,3%) e foi o mais barato em 94% dos pares. No etanol, R$ 0,20 a menos (intervalo de R$ 0,17 a R$ 0,25).
+
+Conferi de um jeito mais duro com os 43 postos que trocaram entre branca e bandeirada no período. Com efeito fixo de posto e de semana, cada posto é comparado com ele mesmo: a gasolina saiu R$ 0,11 mais barata nas semanas como branca (intervalo de R$ 0,05 a R$ 0,17, p < 0,001, erro-padrão agrupado por posto). A diferença dentro do mesmo posto fica na metade da diferença entre postos diferentes.
+
+Por ano, a diferença da gasolina foi de R$ 0,12 em 2021 a R$ 0,42 em 2023.
+
+### b) Em quantas semanas o etanol valeu a pena?
+
+Em 263 das 399 semanas (66%) a média do etanol ficou em até 70% da média da gasolina. Sorteando de novo os postos de cada semana, em 232 semanas o intervalo inteiro ficou abaixo de 70% e em 74 ele cruzou a linha. O ano pesa muito: 3 de 52 semanas em 2021, 51 de 51 em 2024.
+
+### c) Existe bairro mais caro?
+
+Só 14 bairros têm coleta regular (2 postos ou mais em pelo menos metade dos 32 trimestres). Seis deles têm menos de 4 postos no período inteiro e ficam sem leitura. Nos 8 restantes, nenhum fica acima da cidade com intervalo longe de zero. Na gasolina, 4 aparecem abaixo, com 4 a 6 postos cada. Como são 16 testes ao mesmo tempo (os 8 bairros na gasolina e no etanol), refiz a conta com a correção de Holm para comparações múltiplas: um deles continua abaixo mesmo assim, nos dois combustíveis (p ajustado de no máximo 0,016). Só que, com tão poucos postos, não dá para separar o efeito do bairro dos postos que a ANP visitou nele. Por isso não cito bairro por nome, e nos arquivos do repositório cada um aparece só com um código.
+
+O que se repete é a ordem. A diferença de cada bairro para a cidade em 2019 a 2022 e em 2023 a 2026 tem correlação de Spearman de 0,85 na gasolina (intervalo de 0,55 a 0,97, p < 0,001 por permutação) e 0,60 no etanol.
+
+### d) Quando o preço sobe, quantos postos acompanham?
+
+Marquei como alta a semana em que o índice da cidade subiu 2% ou mais. Na semana da alta, 82% dos postos de gasolina visitados já cobravam mais que na visita anterior (intervalo de 71% a 92%), contra 11% em semanas calmas. No etanol, 71% contra 11%.
+
+Esse número tem limite e eu deixo escrito. Ele mostra quantos postos já sobem o preço na semana da alta. Não mede atraso em dias, porque a coleta é semanal, nem atraso em relação ao custo da distribuidora, porque a ANP só publicou o preço de compra até 2020. E a semana 0 é em parte circular: a alta é detectada com os mesmos postos que depois aparecem subindo.
+
+## Uma consulta do pipeline
+
+A primeira versão da pergunta d usava esta consulta (`sql/05_media_semanal_cidade.sql`), que o `analise.py` ainda roda. Ela tira a média da cidade por semana e usa `LAG` para comparar com a semana anterior, só quando ela existe de fato:
+
+```sql
+with media as (
+    select produto, semana_inicio, avg(preco_medio::double) as media_cidade, count(*) as qtd_postos
+    from main.int_preco_posto_semana
+    where produto in ('GASOLINA_COMUM', 'ETANOL')
+    group by produto, semana_inicio
+),
+
+com_anterior as (
+    select
+        *,
+        lag(media_cidade)  over (partition by produto order by semana_inicio) as media_anterior,
+        lag(semana_inicio) over (partition by produto order by semana_inicio) as semana_anterior
+    from media
+)
+
+select
+    produto,
+    semana_inicio,
+    qtd_postos,
+    media_cidade,
+    media_anterior,
+    media_cidade / media_anterior - 1                  as variacao_pct,
+    semana_anterior = semana_inicio - interval 7 day   as anterior_e_consecutiva
+from com_anterior
+order by produto, semana_inicio
+```
+
+O `anterior_e_consecutiva` existe por causa do buraco de coleta do fim de agosto a outubro de 2020: sem ele, a primeira semana depois do buraco viraria uma alta falsa. Mesmo assim essa média me enganou, como conto mais abaixo.
+
+## Testes do dbt
+
+Os modelos ficam em três camadas: `stg_precos` limpa e padroniza (CNPJ só com dígitos, bandeira Petrobras Distribuidora e Vibra unidas, bairro com abreviações escritas por extenso), `int_preco_posto_semana` deixa um preço por posto, produto e semana, e os marts respondem às perguntas. Cada modelo declara o grão e testa:
+
+- `unique` e `not_null` na chave do grão;
+- `accepted_values` em produto e tipo de bandeira;
+- um teste genérico próprio, `preco_plausivel`, com a faixa de preço em variável do projeto;
+- testes singulares: CNPJ completo depois da limpeza, nenhum bairro do mart abaixo do mínimo de postos, margem só até a data em que a ANP parou de publicar o preço de compra, e coleta mais recente dentro do prazo definido em variável (é este que avisa quando a ANP atrasa);
+- um aviso, sem quebrar o pipeline, que lista o diesel fora da curva.
+
+## Decisões que tomei
+
+Comecei a pergunta d com a média simples dos postos coletados. Antes de confiar nela, contei quantos postos de uma semana aparecem na semana anterior, e em 2019 quase nenhum: a ANP roda a amostra. A média subia quando entravam postos mais caros, sem posto nenhum mudar o preço. Troquei por um índice com efeito de posto e efeito de semana, e as semanas de alta de 2% na gasolina caíram de 36 para 26.
+
+No intervalo da pergunta a, usei primeiro blocos de 8 semanas no bootstrap. Depois medi a autocorrelação da diferença semanal entre branca e bandeirada na gasolina: 0,46 de uma semana para a seguinte e ainda 0,45 com 13 semanas de distância. Passei o número principal para blocos de 26 semanas. Rodei também com 1, 4, 8 e 13: o intervalo da gasolina vai de R$ 0,21 a R$ 0,23 a menos (bloco de 1) até R$ 0,19 a R$ 0,29 a menos (bloco de 26), sempre longe de zero. Por ano mostro só a média, porque um ano tem dois blocos de 26 semanas.
+
+Nos bairros, um bairro com 2 ou 3 postos tem pouquíssimas amostras possíveis no bootstrap e sai com um intervalo estreito que não merece. Fixei o mínimo em 4 postos para dar leitura, e mesmo acima disso preferi não apontar bairro.
+
+Deixei o diesel fora dos marts: 7,9% das coletas desde 2023 estão mais de 25% acima da mediana do mês, e eu não descobri o motivo. Ficou um aviso no dbt.
+
+Com semente fixa, duas rodadas ainda davam diferença no último dígito de uma coluna: o DuckDB soma em paralelo e a ordem das somas muda. Fixei a conexão da análise em uma thread e as rodadas passaram a gerar arquivos idênticos. O registro completo está em [DECISOES.md](DECISOES.md) e o perfil dos dados em [PERFIL.md](PERFIL.md).
+
+## Limites
+
+- A ANP pesquisa uma amostra, que caiu para cerca da metade dos postos por semana a partir de 2023. Não houve coleta do fim de agosto a outubro de 2020.
+- O bairro é o que o pesquisador anotou. Padronizei as abreviações, mas a maioria dos bairros tem um posto só.
+- A regra dos 70% é uma média de rendimento e a conta usa o preço médio da cidade.
+- As comparações são de preço no mesmo lugar e na mesma semana. Elas não dizem por que o branco cobra menos.
+- O painel e este texto não identificam posto por nome nem por CNPJ.
+
+## Fonte e licença
+
+[Série Histórica de Preços de Combustíveis](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis), da ANP. A página do conjunto não traz licença própria para os dados, e o rodapé genérico do site gov.br diz que o conteúdo do site está sob Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada. Por isso o projeto se apoia no [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm), que trata o dado aberto federal como de livre utilização, citando a fonte. Os dados baixados ficam fora do Git; o repositório guarda só os resultados agregados. O código está sob a [licença MIT](LICENSE).
+
+## Rodar na sua máquina
+
+Python 3.10 ou mais novo:
 
 ```
+python -m venv .venv
+.venv\Scripts\activate            (no Linux/Mac: source .venv/bin/activate)
+pip install -r requirements.txt
+python -I baixar.py
+cd dbt
+dbt build --profiles-dir .
+cd ..
 python -I analise.py
+python -I painel.py
 ```
 
-Na primeira vez o script baixa os 24 CSVs da ANP para a pasta `dados/` (cerca de 190 MB). Em seguida gera `graficos/`, `resultados/` e `painel.html`.
+O `baixar.py` guarda os arquivos em `dados/` e pula o que já baixou. O `analise.py` lê o banco `dbt/combustivel.duckdb`, e o `painel.py` gera o `painel.html`.
 
-O `-I` faz o Python ignorar pacotes instalados só para o seu usuário. Se aparecer "No module named pandas", instale num ambiente virtual (`python -m venv .venv`, ative e rode o pip de novo) ou rode sem o `-I`.
+## Próximos passos
 
-Para baixar os arquivos à mão (PowerShell), use os links que estão no dicionário `ARQUIVOS`, no começo do `analise.py`. Exemplo:
-
-```powershell
-mkdir dados
-curl.exe -L -o dados\gasolina-etanol-2026-11.csv "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/11-gasolina-etanol.csv"
-```
-
-## Ferramentas
-
-SQL (SQLite), Python, pandas, matplotlib, HTML/CSS, JavaScript e SVG.
+- Ligar o MotherDuck com o token em Secret do Actions e publicar os marts em Parquet para o Power BI.
+- Usar as datas de reajuste da Petrobras como gatilho da pergunta d, no lugar da alta medida nos próprios postos.
+- Estender para os outros municípios da região que já estão nos arquivos baixados.
+- Investigar o diesel antes de colocá-lo nos marts.

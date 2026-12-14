@@ -1,0 +1,42 @@
+name: combustivel_campinas
+version: "1.0.0"
+config-version: 2
+profile: combustivel
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Onde estão os Parquet gerados pelo baixar.py (aceita curinga *).
+  # Caminho relativo é resolvido a partir da pasta onde o dbt roda (esta pasta dbt/).
+  caminho_parquet: "../dados/parquet/*.parquet"
+  # Município analisado (o baixar.py guarda Campinas e a RMC; nome sem acento, maiúsculo).
+  municipio: "CAMPINAS"
+  # Limite do teste de atualização: o último dado precisa ter menos de N dias.
+  dias_max_sem_dado: 45
+  # Faixa de preço plausível (R$ por litro ou por m³), usada no teste preco_plausivel.
+  preco_minimo: 1.5
+  preco_maximo: 15.0
+  # Etanol compensa quando custa até 70% da gasolina (regra de rendimento).
+  limite_paridade: 0.70
+  # Produtos que entram nos marts. Diesel fica fora por enquanto (ver int_diesel_outliers).
+  produtos_marts: ['GASOLINA_COMUM', 'GASOLINA_ADITIVADA', 'ETANOL']
+  # Diesel acima da mediana do mês por mais que isso (0.25 = 25%) é marcado como fora da curva.
+  limite_outlier_diesel: 0.25
+  # Bairro só entra no mart_bairro_trimestre com pelo menos N postos no trimestre.
+  min_postos_bairro: 2
+  # Última data em que a ANP publicou o Valor de Compra.
+  data_fim_valor_compra: "2020-08-17"
+
+models:
+  combustivel_campinas:
+    staging:
+      # Tabela (e não view): no MotherDuck uma view guardaria o caminho do Parquet local do robô.
+      +materialized: table
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

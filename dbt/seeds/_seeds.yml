@@ -1,0 +1,21 @@
+version: 2
+
+seeds:
+  - name: de_para_bairro
+    description: >
+      Correções manuais de bairro que a macro padronizar_bairro não resolve sozinha
+      (nome cortado, grafia diferente do mesmo bairro). Uma linha por grafia a corrigir.
+    config:
+      column_types:
+        bairro_padronizado: varchar
+        bairro_final: varchar
+    columns:
+      - name: bairro_padronizado
+        description: Bairro já passado pela macro padronizar_bairro.
+        data_tests:
+          - unique
+          - not_null
+      - name: bairro_final
+        description: Nome que deve ser usado nas análises.
+        data_tests:
+          - not_null

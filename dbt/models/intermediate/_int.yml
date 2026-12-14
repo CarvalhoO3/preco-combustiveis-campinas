@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_preco_posto_semana
+    description: >
+      Preço semanal de cada posto. GRÃO: uma linha por CNPJ + produto + semana ISO (semana_inicio).
+      Quando há mais de uma coleta do mesmo posto e produto na semana, o preço é a média delas.
+      Bairro e bandeira vêm da coleta mais recente da semana.
+    columns:
+      - name: id_posto_produto_semana
+        description: Chave do grão (cnpj|produto|semana_inicio). Única por construção.
+        data_tests:
+          - unique
+          - not_null
+      - name: cnpj
+        description: CNPJ do posto só com dígitos.
+        data_tests:
+          - not_null
+      - name: produto
+        description: Produto padronizado.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GASOLINA_COMUM', 'GASOLINA_ADITIVADA', 'ETANOL', 'DIESEL_S500', 'DIESEL_S10', 'DIESEL_S50', 'GNV']
+      - name: semana_inicio
+        description: Segunda-feira da semana ISO.
+        data_tests:
+          - not_null
+      - name: ano_iso
+        description: Ano ISO da semana.
+      - name: semana_iso
+        description: Número da semana ISO.
+      - name: revenda
+        description: Razão social do posto na coleta mais recente da semana.
+      - name: bairro
+        description: Bairro do posto na coleta mais recente da semana.
+      - name: bandeira
+        description: Bandeira do posto na coleta mais recente da semana.
+      - name: tipo_bandeira
+        description: BRANCA ou BANDEIRADA.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BRANCA', 'BANDEIRADA']
+      - name: preco_medio
+        description: Média dos preços de venda coletados na semana (R$).
+        data_tests:
+          - not_null
+          - preco_plausivel
+      - name: qtd_coletas
+        description: Quantas coletas entraram na média.
+      - name: ultima_coleta
+        description: Data da coleta mais recente da semana.
+
+  - name: int_diesel_outliers
+    description: >
+      Coletas de diesel com marcação de fora da curva. GRÃO: uma linha por coleta de diesel.
+      Regra: preço mais de 25% acima da mediana do mesmo produto no mesmo mês em Campinas
+      (variável `limite_outlier_diesel`). Por causa desses casos o diesel está fora dos marts.
+      O teste aviso_diesel_outliers lista as linhas marcadas (só avisa, não quebra).
+    columns:
+      - name: cnpj
+        description: CNPJ do posto.
+      - name: revenda
+        description: Razão social do posto.
+      - name: bairro
+        description: Bairro padronizado.
+      - name: bandeira
+        description: Rede do posto.
+      - name: produto
+        description: DIESEL_S500, DIESEL_S10 ou DIESEL_S50.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['DIESEL_S500', 'DIESEL_S10', 'DIESEL_S50']
+      - name: data_coleta
+        description: Data da coleta.
+      - name: mes
+        description: Primeiro dia do mês da coleta.
+      - name: preco_venda
+        description: Preço coletado.
+      - name: arquivo_origem
+        description: Arquivo da ANP de origem.
+      - name: mediana_mes
+        description: Mediana do preço do mesmo produto no mês.
+      - name: acima_mediana_pct
+        description: Quanto o preço está acima (+) ou abaixo (-) da mediana do mês (0.30 = 30%).
+      - name: eh_outlier
+        description: Verdadeiro quando o preço passa da mediana do mês em mais de 25%.
+        data_tests:
+          - not_null

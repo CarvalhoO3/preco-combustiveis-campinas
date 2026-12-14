@@ -1,7 +1,30 @@
-# CSVs da ANP (cerca de 190 MB; o analise.py baixa de novo)
-dados/
-__pycache__/
+# Ambiente Python
 .venv/
-.playwright-mcp/
+__pycache__/
+
+# Dados baixados da ANP e gerados pelo baixar.py (dados/brutos, dados/parquet, manifesto).
+# Não vão para o repositório: o GitHub Actions baixa de novo a cada execução.
+dados/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/*.duckdb
+dbt/*.duckdb.wal
+dbt/.user.yml
+
+# Saídas montadas na hora
+_site/
+publicar/
+teste/saida_exportada/
+teste/dados_sinteticos/
+
+# Outros
+.env
 linkedin.txt
-prints-v2/
+
+# dbt rodado da raiz do projeto e bancos locais
+logs/
+*.duckdb
+*.duckdb.wal

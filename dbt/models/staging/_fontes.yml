@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: anp
+    description: >
+      Série Histórica de Preços de Combustíveis da ANP (levantamento de preços nos postos),
+      já filtrada para SP + Região Metropolitana de Campinas pelo baixar.py e gravada em Parquet.
+      Todas as colunas originais chegam como texto; os tipos são definidos no staging.
+    tables:
+      - name: precos_brutos
+        description: Uma linha por coleta (posto + produto + data), exatamente como veio da ANP.
+        config:
+          external_location: "read_parquet('{{ var('caminho_parquet') }}', union_by_name = true)"
+        columns:
+          - name: regiao
+            description: Sigla da região (Regiao - Sigla).
+          - name: estado
+            description: Sigla do estado (Estado - Sigla).
+          - name: municipio
+            description: Município como veio da ANP (com acento ou não, depende do ano).
+          - name: municipio_norm
+            description: Município sem acento e em maiúsculas, criado pelo baixar.py.
+          - name: revenda
+            description: Razão social do posto.
+          - name: cnpj
+            description: CNPJ da revenda, formatado (00.000.000/0000-00).
+          - name: rua
+            description: Nome da rua.
+          - name: numero
+            description: Número do endereço.
+          - name: complemento
+            description: Complemento do endereço.
+          - name: bairro
+            description: Bairro como veio da ANP.
+          - name: cep
+            description: CEP como veio da ANP.
+          - name: produto
+            description: Produto como veio da ANP (por exemplo, GASOLINA, ETANOL, DIESEL S10).
+          - name: data_coleta
+            description: Data da coleta em texto dd/mm/aaaa.
+          - name: valor_venda
+            description: Preço de venda em texto com vírgula decimal.
+          - name: valor_compra
+            description: Preço de compra em texto (vazio na maior parte dos anos recentes).
+          - name: unidade
+            description: Unidade de medida (R$ / litro ou R$ / m³).
+          - name: bandeira
+            description: Bandeira (distribuidora) do posto; BRANCA quando não tem.
+          - name: arquivo_origem
+            description: Identificador do arquivo da ANP de onde a linha veio (criado pelo baixar.py).
